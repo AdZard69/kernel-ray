@@ -1,5 +1,8 @@
 use serde::{Deserialize, Serialize};
 use std::fmt;
+use std::str::FromStr;
+
+use crate::CoreError;
 
 /// Classifies the provenance of every datum surfaced by `kernel-ray`.
 ///
@@ -18,6 +21,16 @@ pub enum EpistemicTag {
 }
 
 impl EpistemicTag {
+    /// Canonical lowercase storage identifier.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Observed => "observed",
+            Self::Inferred => "inferred",
+            Self::Explained => "explained",
+        }
+    }
+
     /// Short uppercase badge label suitable for CLI and UI tags.
     #[must_use]
     pub const fn badge(self) -> &'static str {
@@ -35,8 +48,23 @@ impl fmt::Display for EpistemicTag {
     }
 }
 
+impl FromStr for EpistemicTag {
+    type Err = CoreError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value.trim().to_ascii_lowercase().as_str() {
+            "observed" => Ok(Self::Observed),
+            "inferred" => Ok(Self::Inferred),
+            "explained" => Ok(Self::Explained),
+            other => Err(CoreError::Storage(format!("unknown epistemic tag: {other}"))),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    use std::str::FromStr;
+
     use super::EpistemicTag;
 
     #[test]
@@ -45,5 +73,9 @@ mod tests {
         assert_eq!(json, "\"observed\"");
         assert_eq!(EpistemicTag::Inferred.to_string(), "INFERRED");
         assert_eq!(EpistemicTag::Explained.badge(), "EXPLAINED");
+        assert_eq!(
+            EpistemicTag::from_str("observed").expect("parse tag"),
+            EpistemicTag::Observed
+        );
     }
 }
