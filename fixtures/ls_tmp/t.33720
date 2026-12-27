@@ -1,0 +1,539 @@
+1798376010.991404 execve("/usr/bin/ls", ["ls", "-la", "/tmp"], 0x7ffdd505b020 /* 95 vars */) = 0 <0.000397>
+1798376010.991981 brk(NULL)             = 0x55d97342d000 <0.000019>
+1798376010.992090 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f36aaff1000 <0.000028>
+1798376010.992159 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000013>
+1798376010.992269 openat(AT_FDCWD</home/demo>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000016>
+1798376010.992386 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=105787, ...}) = 0 <0.000011>
+1798376010.992439 mmap(NULL, 105787, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f36aafd7000 <0.000015>
+1798376010.992485 close(3</etc/ld.so.cache>) = 0 <0.000010>
+1798376010.992536 openat(AT_FDCWD</home/demo>, "/lib64/libselinux.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libselinux.so.1> <0.000015>
+1798376010.992587 read(3</usr/lib64/libselinux.so.1>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20(\3\0\0\0\0\0\0\0\0\0@\08\0\f\0@\0\"\0!\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0}\37\2\0\0\0\0\0}\37\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000011>
+1798376010.992633 fstat(3</usr/lib64/libselinux.so.1>, {st_mode=S_IFREG|0755, st_size=209040, ...}) = 0 <0.000010>
+1798376010.992677 mmap(NULL, 210384, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libselinux.so.1>, 0) = 0x7f36aafa3000 <0.000015>
+1798376010.992725 mmap(0x7f36aafc5000, 57344, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libselinux.so.1>, 0x22000) = 0x7f36aafc5000 <0.000020>
+1798376010.992774 mmap(0x7f36aafd3000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libselinux.so.1>, 0x30000) = 0x7f36aafd3000 <0.000011>
+1798376010.992818 mmap(0x7f36aafd5000, 5584, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f36aafd5000 <0.000010>
+1798376010.992860 close(3</usr/lib64/libselinux.so.1>) = 0 <0.000017>
+1798376010.992923 openat(AT_FDCWD</home/demo>, "/lib64/libcap.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libcap.so.2.78> <0.000024>
+1798376010.992982 read(3</usr/lib64/libcap.so.2.78>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0 ^\0\0\0\0\0\0@\0\0\0\0\0\0\0\220\267\0\0\0\0\0\0\0\0\0\0@\08\0\r\0@\0\37\0\36\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\330\2\0\0\0\0\0\0\330\2\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0"..., 832) = 832 <0.000037>
+1798376010.993080 fstat(3</usr/lib64/libcap.so.2.78>, {st_mode=S_IFREG|0755, st_size=48976, ...}) = 0 <0.000012>
+1798376010.993162 mmap(NULL, 49224, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libcap.so.2.78>, 0) = 0x7f36aaf96000 <0.000019>
+1798376010.993231 mmap(0x7f36aaf9d000, 16384, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libcap.so.2.78>, 0x7000) = 0x7f36aaf9d000 <0.000024>
+1798376010.993302 mmap(0x7f36aafa1000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libcap.so.2.78>, 0xa000) = 0x7f36aafa1000 <0.000016>
+1798376010.993377 close(3</usr/lib64/libcap.so.2.78>) = 0 <0.000011>
+1798376010.993437 openat(AT_FDCWD</home/demo>, "/lib64/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libc.so.6> <0.000014>
+1798376010.993507 read(3</usr/lib64/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\2408\0\0\0\0\0\0@\0\0\0\0\0\0\0\260\316%\0\0\0\0\0\0\0\0\0@\08\0\16\0@\0D\0C\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0"..., 832) = 832 <0.000011>
+1798376010.993568 pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000011>
+1798376010.993629 fstat(3</usr/lib64/libc.so.6>, {st_mode=S_IFREG|0755, st_size=2482096, ...}) = 0 <0.000011>
+1798376010.993702 pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000011>
+1798376010.993769 mmap(NULL, 2067312, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libc.so.6>, 0) = 0x7f36aad9d000 <0.000014>
+1798376010.993829 mmap(0x7f36aaf0f000, 495616, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libc.so.6>, 0x172000) = 0x7f36aaf0f000 <0.000016>
+1798376010.993892 mmap(0x7f36aaf88000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libc.so.6>, 0x1eb000) = 0x7f36aaf88000 <0.000018>
+1798376010.993959 mmap(0x7f36aaf8e000, 31600, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f36aaf8e000 <0.000013>
+1798376010.994020 close(3</usr/lib64/libc.so.6>) = 0 <0.000008>
+1798376010.994062 openat(AT_FDCWD</home/demo>, "/lib64/libpcre2-8.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libpcre2-8.so.0.15.0> <0.000011>
+1798376010.994106 read(3</usr/lib64/libpcre2-8.so.0.15.0>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0x\5\v\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0\37\0\36\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\t\10\0\0\0\0\0\1\t\10\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000008>
+1798376010.994144 fstat(3</usr/lib64/libpcre2-8.so.0.15.0>, {st_mode=S_IFREG|0755, st_size=724280, ...}) = 0 <0.000008>
+1798376010.994182 mmap(NULL, 721368, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libpcre2-8.so.0.15.0>, 0) = 0x7f36aacec000 <0.000011>
+1798376010.994222 mmap(0x7f36aad6d000, 188416, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libpcre2-8.so.0.15.0>, 0x81000) = 0x7f36aad6d000 <0.000015>
+1798376010.994266 mmap(0x7f36aad9b000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libpcre2-8.so.0.15.0>, 0xae000) = 0x7f36aad9b000 <0.000011>
+1798376010.994321 close(3</usr/lib64/libpcre2-8.so.0.15.0>) = 0 <0.000008>
+1798376010.994360 openat(AT_FDCWD</home/demo>, "/lib64/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libgcc_s-16-20260819.so.1> <0.000011>
+1798376010.994404 read(3</usr/lib64/libgcc_s-16-20260819.so.1>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\220\320\2\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0 \0\37\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3258\2\0\0\0\0\0\3258\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000008>
+1798376010.994442 fstat(3</usr/lib64/libgcc_s-16-20260819.so.1>, {st_mode=S_IFREG|0755, st_size=186512, ...}) = 0 <0.000008>
+1798376010.994482 mmap(NULL, 180680, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libgcc_s-16-20260819.so.1>, 0) = 0x7f36aacbf000 <0.000015>
+1798376010.994531 mmap(0x7f36aace3000, 28672, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libgcc_s-16-20260819.so.1>, 0x24000) = 0x7f36aace3000 <0.000015>
+1798376010.994577 mmap(0x7f36aacea000, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libgcc_s-16-20260819.so.1>, 0x2b000) = 0x7f36aacea000 <0.000011>
+1798376010.994616 mmap(0x7f36aaceb000, 456, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f36aaceb000 <0.000010>
+1798376010.994660 close(3</usr/lib64/libgcc_s-16-20260819.so.1>) = 0 <0.000008>
+1798376010.994704 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f36aacbd000 <0.000010>
+1798376010.994744 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f36aacba000 <0.000009>
+1798376010.994781 arch_prctl(ARCH_SET_FS, 0x7f36aacba840) = 0 <0.000008>
+1798376010.994813 set_tid_address(0x7f36aacbae68) = 33720 <0.000007>
+1798376010.994848 set_robust_list(0x7f36aacbab20, 24) = 0 <0.000007>
+1798376010.994880 rseq({cpu_id_start=0, cpu_id=RSEQ_CPU_ID_UNINITIALIZED, rseq_cs=NULL, flags=0, node_id=0, mm_cid=0, slice_ctrl={request=0, granted=0, __reserved=0}, __reserved=0}, 33, 0, 0x53053053) = 0 <0.000007>
+1798376010.994963 mprotect(0x7f36aaf88000, 16384, PROT_READ) = 0 <0.000012>
+1798376010.995012 mprotect(0x7f36aacea000, 4096, PROT_READ) = 0 <0.000012>
+1798376010.995053 mprotect(0x7f36aad9b000, 4096, PROT_READ) = 0 <0.000011>
+1798376010.995096 mprotect(0x7f36aafa1000, 4096, PROT_READ) = 0 <0.000010>
+1798376010.995149 mprotect(0x7f36aafd3000, 4096, PROT_READ) = 0 <0.000010>
+1798376010.995207 mprotect(0x55d956f53000, 8192, PROT_READ) = 0 <0.000015>
+1798376010.995253 mprotect(0x7f36ab032000, 8192, PROT_READ) = 0 <0.000018>
+1798376010.995312 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0 <0.000010>
+1798376010.995373 getrandom("\x35\x6c\xc1\x06\x36\x5f\xa9\x88", 8, GRND_NONBLOCK) = 8 <0.000011>
+1798376010.995418 munmap(0x7f36aafd7000, 105787) = 0 <0.000023>
+1798376010.995483 prctl(PR_CAPBSET_READ, CAP_MAC_OVERRIDE) = 1 <0.000010>
+1798376010.995520 prctl(PR_CAPBSET_READ, 0x30 /* CAP_??? */) = -1 EINVAL (Invalid argument) <0.000010>
+1798376010.995559 prctl(PR_CAPBSET_READ, CAP_CHECKPOINT_RESTORE) = 1 <0.000009>
+1798376010.995595 prctl(PR_CAPBSET_READ, 0x2c /* CAP_??? */) = -1 EINVAL (Invalid argument) <0.000010>
+1798376010.995632 prctl(PR_CAPBSET_READ, 0x2a /* CAP_??? */) = -1 EINVAL (Invalid argument) <0.000009>
+1798376010.995668 prctl(PR_CAPBSET_READ, 0x29 /* CAP_??? */) = -1 EINVAL (Invalid argument) <0.000010>
+1798376010.995705 statfs("/sys/fs/selinux", {f_type=SELINUX_MAGIC, f_bsize=4096, f_blocks=0, f_bfree=0, f_bavail=0, f_files=0, f_ffree=0, f_fsid={val=[0x17, 0]}, f_namelen=255, f_frsize=4096, f_flags=ST_VALID|ST_NOSUID|ST_NOEXEC|ST_RELATIME}) = 0 <0.000017>
+1798376010.995756 statfs("/sys/fs/selinux", {f_type=SELINUX_MAGIC, f_bsize=4096, f_blocks=0, f_bfree=0, f_bavail=0, f_files=0, f_ffree=0, f_fsid={val=[0x17, 0]}, f_namelen=255, f_frsize=4096, f_flags=ST_VALID|ST_NOSUID|ST_NOEXEC|ST_RELATIME}) = 0 <0.000013>
+1798376010.995800 brk(NULL)             = 0x55d97342d000 <0.000010>
+1798376010.995838 brk(0x55d97344e000)   = 0x55d97344e000 <0.000014>
+1798376010.995883 access("/etc/selinux/config", F_OK) = 0 <0.000013>
+1798376010.995933 openat(AT_FDCWD</home/demo>, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/locale-archive> <0.000016>
+1798376010.995989 fstat(3</usr/lib/locale/locale-archive>, {st_mode=S_IFREG|0644, st_size=233380912, ...}) = 0 <0.000010>
+1798376010.996036 mmap(NULL, 233380912, PROT_READ, MAP_PRIVATE, 3</usr/lib/locale/locale-archive>, 0) = 0x7f369ce00000 <0.000011>
+1798376010.996080 close(3</usr/lib/locale/locale-archive>) = 0 <0.000008>
+1798376010.996153 ioctl(1</dev/null<char 1:3>>, TCGETS2, 0x7ffc77eecab0) = -1 ENOTTY (Inappropriate ioctl for device) <0.000008>
+1798376010.996213 openat(AT_FDCWD</home/demo>, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = 3</usr/share/locale/locale.alias> <0.000011>
+1798376010.996258 fstat(3</usr/share/locale/locale.alias>, {st_mode=S_IFREG|0644, st_size=2998, ...}) = 0 <0.000008>
+1798376010.996299 read(3</usr/share/locale/locale.alias>, "# Locale name alias data base.\n# Copyright (C) 1996-2026 Free Software Foundation, Inc.\n#\n# This program is free software; you c"..., 4096) = 2998 <0.000009>
+1798376010.996347 read(3</usr/share/locale/locale.alias>, "", 4096) = 0 <0.000008>
+1798376010.996384 close(3</usr/share/locale/locale.alias>) = 0 <0.000008>
+1798376010.996431 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en_US.UTF-8/LC_TIME/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000013>
+1798376010.996476 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en_US.utf8/LC_TIME/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000012>
+1798376010.996519 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en_US/LC_TIME/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000013>
+1798376010.996564 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en.UTF-8/LC_TIME/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000012>
+1798376010.996611 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en.utf8/LC_TIME/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000012>
+1798376010.996656 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en/LC_TIME/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000012>
+1798376010.996718 statx(AT_FDCWD</home/demo>, "/tmp", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=560, ...}) = 0 <0.000013>
+1798376010.996768 llistxattr("/tmp", "security.selinux\0", 152) = 17 <0.000015>
+1798376010.996817 lgetxattr("/tmp", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000015>
+1798376010.996875 access("/var/run/setrans/.setrans-unix", F_OK) = -1 ENOENT (No such file or directory) <0.000081>
+1798376010.996985 futex(0x7f36aafd65a0, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000014>
+1798376010.997040 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000015>
+1798376010.997095 newfstatat(AT_FDCWD</home/demo>, "/", {st_mode=S_IFDIR|0555, st_size=164, ...}, 0) = 0 <0.000016>
+1798376010.997148 openat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", O_RDONLY|O_CLOEXEC) = 3</etc/authselect/nsswitch.conf> <0.000022>
+1798376010.997211 fstat(3</etc/authselect/nsswitch.conf>, {st_mode=S_IFREG|0644, st_size=687, ...}) = 0 <0.000013>
+1798376010.997263 read(3</etc/authselect/nsswitch.conf>, "# Generated by authselect\n# Do not modify this file manually, use authselect instead. Any user changes will be overwritten.\n# Yo"..., 4096) = 687 <0.000012>
+1798376010.997319 read(3</etc/authselect/nsswitch.conf>, "", 4096) = 0 <0.000010>
+1798376010.997362 fstat(3</etc/authselect/nsswitch.conf>, {st_mode=S_IFREG|0644, st_size=687, ...}) = 0 <0.000011>
+1798376010.997407 close(3</etc/authselect/nsswitch.conf>) = 0 <0.000012>
+1798376010.997452 openat(AT_FDCWD</home/demo>, "/etc/passwd", O_RDONLY|O_CLOEXEC) = 3</etc/passwd> <0.000014>
+1798376010.997504 fstat(3</etc/passwd>, {st_mode=S_IFREG|0644, st_size=3055, ...}) = 0 <0.000010>
+1798376010.997560 lseek(3</etc/passwd>, 0, SEEK_SET) = 0 <0.000012>
+1798376010.997613 read(3</etc/passwd>, "root:x:0:0:Super User:/root:/bin/bash\nbin:x:1:1:bin:/bin:/usr/sbin/nologin\ndaemon:x:2:2:daemon:/sbin:/usr/sbin/nologin\nadm:x:3:4"..., 4096) = 3055 <0.000013>
+1798376010.997667 lseek(3</etc/passwd>, 38, SEEK_SET) = 38 <0.000011>
+1798376010.997712 close(3</etc/passwd>) = 0 <0.000010>
+1798376010.997752 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000010>
+1798376010.997796 openat(AT_FDCWD</home/demo>, "/etc/group", O_RDONLY|O_CLOEXEC) = 3</etc/group> <0.000011>
+1798376010.997841 fstat(3</etc/group>, {st_mode=S_IFREG|0644, st_size=1088, ...}) = 0 <0.000008>
+1798376010.997885 lseek(3</etc/group>, 0, SEEK_SET) = 0 <0.000009>
+1798376010.997925 read(3</etc/group>, "root:x:0:\nsys:x:3:\nadm:x:4:\ntty:x:5:\ndisk:x:6:\nlp:x:7:\nmem:x:8:\nkmem:x:9:\nwheel:x:10:adzard\ncdrom:x:11:\nmail:x:12:\nman:x:15:\ndia"..., 4096) = 1088 <0.000009>
+1798376010.997964 lseek(3</etc/group>, 10, SEEK_SET) = 10 <0.000009>
+1798376010.998008 close(3</etc/group>)  = 0 <0.000008>
+1798376010.998050 openat(AT_FDCWD</home/demo>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000009>
+1798376010.998095 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=105787, ...}) = 0 <0.000008>
+1798376010.998135 mmap(NULL, 105787, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f36aafd7000 <0.000013>
+1798376010.998177 close(3</etc/ld.so.cache>) = 0 <0.000008>
+1798376010.998219 openat(AT_FDCWD</home/demo>, "/lib64/libnss_systemd.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libnss_systemd.so.2> <0.000011>
+1798376010.998263 read(3</usr/lib64/libnss_systemd.so.2>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\260U\7\0\0\0\0\0\0\0\0\0@\08\0\f\0@\0\"\0!\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0}\f\5\0\0\0\0\0}\f\5\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000008>
+1798376010.998307 fstat(3</usr/lib64/libnss_systemd.so.2>, {st_mode=S_IFREG|0755, st_size=482864, ...}) = 0 <0.000008>
+1798376010.998350 mmap(NULL, 477888, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libnss_systemd.so.2>, 0) = 0x7f369cd8b000 <0.000012>
+1798376010.998390 mmap(0x7f369cddc000, 114688, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libnss_systemd.so.2>, 0x51000) = 0x7f369cddc000 <0.000015>
+1798376010.998434 mmap(0x7f369cdf8000, 32768, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libnss_systemd.so.2>, 0x6c000) = 0x7f369cdf8000 <0.000010>
+1798376010.998490 close(3</usr/lib64/libnss_systemd.so.2>) = 0 <0.000008>
+1798376010.998530 openat(AT_FDCWD</home/demo>, "/lib64/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libm.so.6> <0.000010>
+1798376010.998573 read(3</usr/lib64/libm.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\08\223\21\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0 \0\37\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\251\351\10\0\0\0\0\0\251\351\10\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000008>
+1798376010.998611 fstat(3</usr/lib64/libm.so.6>, {st_mode=S_IFREG|0755, st_size=1153848, ...}) = 0 <0.000008>
+1798376010.998655 mmap(NULL, 1138704, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libm.so.6>, 0) = 0x7f369cc74000 <0.000012>
+1798376010.998695 mmap(0x7f369cd03000, 548864, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libm.so.6>, 0x8f000) = 0x7f369cd03000 <0.000018>
+1798376010.998742 mmap(0x7f369cd89000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libm.so.6>, 0x114000) = 0x7f369cd89000 <0.000011>
+1798376010.998793 close(3</usr/lib64/libm.so.6>) = 0 <0.000008>
+1798376010.998877 mprotect(0x7f369cd89000, 4096, PROT_READ) = 0 <0.000013>
+1798376010.998987 mprotect(0x7f369cdf8000, 28672, PROT_READ) = 0 <0.000025>
+1798376010.999042 munmap(0x7f36aafd7000, 105787) = 0 <0.000019>
+1798376010.999118 futex(0x7f369cdffa78, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000010>
+1798376010.999153 rt_sigprocmask(SIG_BLOCK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], [], 8) = 0 <0.000009>
+1798376010.999206 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0 <0.000007>
+1798376010.999248 openat(AT_FDCWD</home/demo>, "/tmp", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</tmp> <0.000013>
+1798376010.999299 fstat(3</tmp>, {st_mode=S_IFDIR|S_ISVTX|0777, st_size=560, ...}) = 0 <0.000008>
+1798376010.999342 getdents64(3</tmp>, 0x55d973438a20 /* 28 entries */, 32768) = 1856 <0.000074>
+1798376010.999451 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=560, ...}) = 0 <0.000009>
+1798376010.999495 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000012>
+1798376010.999534 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000012>
+1798376010.999577 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_ALL|STATX_MNT_ID|STATX_SUBVOL, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFDIR|0555, stx_size=164, ...}) = 0 <0.000009>
+1798376010.999617 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000029>
+1798376010.999673 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:root_t:s0", 255) = 28 <0.000012>
+1798376010.999716 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=40, ...}) = 0 <0.000011>
+1798376010.999764 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376010.999803 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000010>
+1798376010.999842 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000010>
+1798376010.999890 openat(AT_FDCWD</home/demo>, "/etc/passwd", O_RDONLY|O_CLOEXEC) = 4</etc/passwd> <0.000011>
+1798376010.999939 fstat(4</etc/passwd>, {st_mode=S_IFREG|0644, st_size=3055, ...}) = 0 <0.000008>
+1798376010.999979 lseek(4</etc/passwd>, 0, SEEK_SET) = 0 <0.000011>
+1798376011.000026 read(4</etc/passwd>, "root:x:0:0:Super User:/root:/bin/bash\nbin:x:1:1:bin:/bin:/usr/sbin/nologin\ndaemon:x:2:2:daemon:/sbin:/usr/sbin/nologin\nadm:x:3:4"..., 4096) = 3055 <0.000010>
+1798376011.000074 lseek(4</etc/passwd>, 2955, SEEK_SET) = 2955 <0.000008>
+1798376011.000110 close(4</etc/passwd>) = 0 <0.000009>
+1798376011.000165 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000012>
+1798376011.000210 openat(AT_FDCWD</home/demo>, "/etc/group", O_RDONLY|O_CLOEXEC) = 4</etc/group> <0.000011>
+1798376011.000255 fstat(4</etc/group>, {st_mode=S_IFREG|0644, st_size=1088, ...}) = 0 <0.000008>
+1798376011.000293 lseek(4</etc/group>, 0, SEEK_SET) = 0 <0.000008>
+1798376011.000329 read(4</etc/group>, "root:x:0:\nsys:x:3:\nadm:x:4:\ntty:x:5:\ndisk:x:6:\nlp:x:7:\nmem:x:8:\nkmem:x:9:\nwheel:x:10:adzard\ncdrom:x:11:\nmail:x:12:\nman:x:15:\ndia"..., 4096) = 1088 <0.000009>
+1798376011.000374 lseek(4</etc/group>, 1053, SEEK_SET) = 1053 <0.000008>
+1798376011.000411 close(4</etc/group>)  = 0 <0.000009>
+1798376011.000448 rt_sigprocmask(SIG_BLOCK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], [], 8) = 0 <0.000008>
+1798376011.000485 futex(0x7f369cdff960, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000008>
+1798376011.000532 openat(AT_FDCWD</home/demo>, "/run/systemd/userdb/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4</run/systemd/userdb> <0.000013>
+1798376011.000578 fstat(4</run/systemd/userdb>, {st_mode=S_IFDIR|0755, st_size=140, ...}) = 0 <0.000008>
+1798376011.000622 getdents64(4</run/systemd/userdb>, 0x55d973440b20 /* 7 entries */, 32768) = 272 <0.000011>
+1798376011.000665 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 6<UNIX-STREAM:[97825]> <0.000024>
+1798376011.000785 connect(6<UNIX-STREAM:[97825]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.Home"}, 38) = 0 <0.000041>
+1798376011.000913 rt_sigprocmask(SIG_BLOCK, ~[], [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], 8) = 0 <0.000012>
+1798376011.000989 mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_DROPPABLE|MAP_ANONYMOUS, -1, 0) = 0x7f36aaff0000 <0.000022>
+1798376011.001061 mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f36aafef000 <0.000015>
+1798376011.001123 rt_sigprocmask(SIG_SETMASK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], NULL, 8) = 0 <0.000011>
+1798376011.001186 getrandom("\x28\x12\xf4\x7f\x9e\x1d\x1d\x48\x24\xb8\xaf\x8e\x8a\x93\xf9\x64\xee\x51\x55\x05\x50\xf7\x2b\x93\x91\x40\x32\x0c\xc5\x47\xeb\x74", 32, 0) = 32 <0.000013>
+1798376011.001242 futex(0x7f369cdffab8, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000012>
+1798376011.001294 getpid()              = 33720 <0.000012>
+1798376011.001351 epoll_create1(EPOLL_CLOEXEC) = 7<anon_inode:[eventpoll]> <0.000018>
+1798376011.001432 timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK) = 9<anon_inode:[timerfd]> <0.000017>
+1798376011.001504 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 9<anon_inode:[timerfd]>, {events=EPOLLIN, data=0x55d973448d00}) = 0 <0.000018>
+1798376011.001592 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 6<UNIX-STREAM:[97825->109120]>, {events=0, data=0x55d973449790}) = 0 <0.000022>
+1798376011.001812 futex(0x7f369cdffa94, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000014>
+1798376011.001864 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 10<UNIX-STREAM:[105054]> <0.000021>
+1798376011.001973 connect(10<UNIX-STREAM:[105054]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DropIn"}, 40) = 0 <0.000034>
+1798376011.002072 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 10<UNIX-STREAM:[105054->103279]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000016>
+1798376011.002163 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 11<UNIX-STREAM:[105055]> <0.000020>
+1798376011.002237 connect(11<UNIX-STREAM:[105055]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DynamicUser"}, 45) = 0 <0.000430>
+1798376011.002713 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 11<UNIX-STREAM:[105055]>, {events=0, data=0x55d97344ab50}) = 0 <0.000010>
+1798376011.002779 getdents64(4</run/systemd/userdb>, 0x55d973440b20 /* 0 entries */, 32768) = 0 <0.000008>
+1798376011.002819 close(4</run/systemd/userdb>) = 0 <0.000008>
+1798376011.002858 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[97825->109120]>, {events=EPOLLIN|EPOLLOUT, data=0x55d973449790}) = 0 <0.000008>
+1798376011.002899 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[105054->103279]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344a5d0}) = 0 <0.000008>
+1798376011.002938 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[105055->101859]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344ab50}) = 0 <0.000007>
+1798376011.002996 openat(AT_FDCWD</home/demo>, "/proc/sys/kernel/random/boot_id", O_RDONLY|O_NOCTTY|O_CLOEXEC) = 4</proc/sys/kernel/random/boot_id> <0.000027>
+1798376011.003069 read(4</proc/sys/kernel/random/boot_id>, "d9ade4e9-70e4-4b98-ad73-207186a7d4ea\n", 38) = 37 <0.000012>
+1798376011.003113 read(4</proc/sys/kernel/random/boot_id>, "", 1) = 0 <0.000009>
+1798376011.003153 close(4</proc/sys/kernel/random/boot_id>) = 0 <0.000008>
+1798376011.003190 timerfd_settime(9<anon_inode:[timerfd]>, TFD_TIMER_ABSTIME, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=3082, tv_nsec=333652000}}, NULL) = 0 <0.000010>
+1798376011.003232 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data=0x55d973449790}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000008>
+1798376011.003274 sendto(6<UNIX-STREAM:[97825->109120]>, "{\"method\":\"io.systemd.UserDatabase.GetGroupRecord\",\"parameters\":{\"gid\":1000,\"service\":\"io.systemd.Home\"}}\0", 106, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 106 <0.000019>
+1798376011.003355 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[97825->109120]>, {events=EPOLLIN, data=0x55d973449790}) = 0 <0.000012>
+1798376011.003444 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000011>
+1798376011.003510 sendto(10<UNIX-STREAM:[105054->103279]>, "{\"method\":\"io.systemd.UserDatabase.GetGroupRecord\",\"parameters\":{\"gid\":1000,\"service\":\"io.systemd.DropIn\"}}\0", 108, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 108 <0.000016>
+1798376011.003582 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[105054->103279]>, {events=EPOLLIN, data=0x55d97344a5d0}) = 0 <0.000011>
+1798376011.003645 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}, {events=EPOLLOUT, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000011>
+1798376011.003708 sendto(11<UNIX-STREAM:[105055->101859]>, "{\"method\":\"io.systemd.UserDatabase.GetGroupRecord\",\"parameters\":{\"gid\":1000,\"service\":\"io.systemd.DynamicUser\"}}\0", 113, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 113 <0.000014>
+1798376011.003776 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[105055->101859]>, {events=EPOLLIN, data=0x55d97344ab50}) = 0 <0.000011>
+1798376011.003837 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}, {events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d97344a5d0}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000010>
+1798376011.003908 mmap(NULL, 135168, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f36aac99000 <0.000016>
+1798376011.003973 recvfrom(6<UNIX-STREAM:[97825->109120]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 135144, MSG_DONTWAIT, NULL, NULL) = 50 <0.000016>
+1798376011.004042 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[97825->109120]>, {events=0, data=0x55d973449790}) = 0 <0.000011>
+1798376011.004107 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d97344a5d0}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000010>
+1798376011.004167 mmap(NULL, 135168, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f369cc53000 <0.000015>
+1798376011.004225 recvfrom(10<UNIX-STREAM:[105054->103279]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 135144, MSG_DONTWAIT, NULL, NULL) = 50 <0.000014>
+1798376011.004291 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[105054->103279]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000011>
+1798376011.004352 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 <0.000011>
+1798376011.004411 mmap(NULL, 135168, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f369cc32000 <0.000013>
+1798376011.004466 recvfrom(11<UNIX-STREAM:[105055->101859]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 135144, MSG_DONTWAIT, NULL, NULL) = 50 <0.000011>
+1798376011.004528 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[105055->101859]>, {events=0, data=0x55d97344ab50}) = 0 <0.000011>
+1798376011.004589 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000011>
+1798376011.004650 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000011>
+1798376011.004708 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000011>
+1798376011.004766 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.004805 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 6<UNIX-STREAM:[97825->109120]>, NULL) = 0 <0.000009>
+1798376011.004846 close(6<UNIX-STREAM:[97825->109120]>) = 0 <0.000013>
+1798376011.004886 munmap(0x7f36aac99000, 135168) = 0 <0.000022>
+1798376011.004932 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.004968 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 10<UNIX-STREAM:[105054->103279]>, NULL) = 0 <0.000008>
+1798376011.005017 close(10<UNIX-STREAM:[105054->103279]>) = 0 <0.000009>
+1798376011.005052 munmap(0x7f369cc53000, 135168) = 0 <0.000014>
+1798376011.005090 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000008>
+1798376011.005127 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 11<UNIX-STREAM:[105055->101859]>, NULL) = 0 <0.000008>
+1798376011.005165 close(11<UNIX-STREAM:[105055->101859]>) = 0 <0.000009>
+1798376011.005200 munmap(0x7f369cc32000, 135168) = 0 <0.000010>
+1798376011.005233 close(7<anon_inode:[eventpoll]>) = 0 <0.000009>
+1798376011.005269 close(9<anon_inode:[timerfd]>) = 0 <0.000009>
+1798376011.005305 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000011>
+1798376011.005351 openat(AT_FDCWD</home/demo>, "/etc/group", O_RDONLY|O_CLOEXEC) = 4</etc/group> <0.000011>
+1798376011.005395 fstat(4</etc/group>, {st_mode=S_IFREG|0644, st_size=1088, ...}) = 0 <0.000008>
+1798376011.005438 lseek(4</etc/group>, 0, SEEK_SET) = 0 <0.000008>
+1798376011.005474 read(4</etc/group>, "root:x:0:\nsys:x:3:\nadm:x:4:\ntty:x:5:\ndisk:x:6:\nlp:x:7:\nmem:x:8:\nkmem:x:9:\nwheel:x:10:adzard\ncdrom:x:11:\nmail:x:12:\nman:x:15:\ndia"..., 4096) = 1088 <0.000009>
+1798376011.005520 lseek(4</etc/group>, 1053, SEEK_SET) = 1053 <0.000007>
+1798376011.005555 close(4</etc/group>)  = 0 <0.000008>
+1798376011.005591 rt_sigprocmask(SIG_BLOCK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], 8) = 0 <0.000007>
+1798376011.005633 rt_sigprocmask(SIG_SETMASK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], NULL, 8) = 0 <0.000007>
+1798376011.005671 openat(AT_FDCWD</home/demo>, "/run/systemd/userdb/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4</run/systemd/userdb> <0.000010>
+1798376011.005714 fstat(4</run/systemd/userdb>, {st_mode=S_IFDIR|0755, st_size=140, ...}) = 0 <0.000012>
+1798376011.005760 brk(0x55d973473000)   = 0x55d973473000 <0.000011>
+1798376011.005801 getdents64(4</run/systemd/userdb>, 0x55d97344adf0 /* 7 entries */, 32768) = 272 <0.000011>
+1798376011.005844 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 6<UNIX-STREAM:[118846]> <0.000019>
+1798376011.005965 connect(6<UNIX-STREAM:[118846]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.Home"}, 38) = 0 <0.000024>
+1798376011.006068 epoll_create1(EPOLL_CLOEXEC) = 7<anon_inode:[eventpoll]> <0.000013>
+1798376011.006113 timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK) = 9<anon_inode:[timerfd]> <0.000012>
+1798376011.006154 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 9<anon_inode:[timerfd]>, {events=EPOLLIN, data=0x55d973448d00}) = 0 <0.000012>
+1798376011.006203 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 6<UNIX-STREAM:[118846->109130]>, {events=0, data=0x55d97344ab50}) = 0 <0.000015>
+1798376011.006325 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 10<UNIX-STREAM:[118847]> <0.000020>
+1798376011.006408 connect(10<UNIX-STREAM:[118847]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DropIn"}, 40) = 0 <0.000026>
+1798376011.006496 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 10<UNIX-STREAM:[118847->109809]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000012>
+1798376011.006580 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 11<UNIX-STREAM:[118848]> <0.000017>
+1798376011.006648 connect(11<UNIX-STREAM:[118848]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DynamicUser"}, 45) = 0 <0.000021>
+1798376011.006725 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 11<UNIX-STREAM:[118848->101860]>, {events=0, data=0x55d973449790}) = 0 <0.000012>
+1798376011.006827 getdents64(4</run/systemd/userdb>, 0x55d97344adf0 /* 0 entries */, 32768) = 0 <0.000013>
+1798376011.006880 close(4</run/systemd/userdb>) = 0 <0.000012>
+1798376011.006925 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[118846->109130]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344ab50}) = 0 <0.000010>
+1798376011.006970 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[118847->109809]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344a5d0}) = 0 <0.000010>
+1798376011.007021 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[118848->101860]>, {events=EPOLLIN|EPOLLOUT, data=0x55d973449790}) = 0 <0.000010>
+1798376011.007065 timerfd_settime(9<anon_inode:[timerfd]>, TFD_TIMER_ABSTIME, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=3082, tv_nsec=333652000}}, NULL) = 0 <0.000011>
+1798376011.007111 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data=0x55d97344ab50}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000011>
+1798376011.007158 sendto(6<UNIX-STREAM:[118846->109130]>, "{\"method\":\"io.systemd.UserDatabase.GetMemberships\",\"parameters\":{\"groupName\":\"adzard\",\"service\":\"io.systemd.Home\"},\"more\":true}\0", 128, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 128 <0.000014>
+1798376011.007205 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[118846->109130]>, {events=EPOLLIN, data=0x55d97344ab50}) = 0 <0.000008>
+1798376011.007245 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000008>
+1798376011.007285 sendto(10<UNIX-STREAM:[118847->109809]>, "{\"method\":\"io.systemd.UserDatabase.GetMemberships\",\"parameters\":{\"groupName\":\"adzard\",\"service\":\"io.systemd.DropIn\"},\"more\":true"..., 130, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 130 <0.000010>
+1798376011.007336 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[118847->109809]>, {events=EPOLLIN, data=0x55d97344a5d0}) = 0 <0.000015>
+1798376011.007400 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLOUT, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000012>
+1798376011.007449 sendto(11<UNIX-STREAM:[118848->101860]>, "{\"method\":\"io.systemd.UserDatabase.GetMemberships\",\"parameters\":{\"groupName\":\"adzard\",\"service\":\"io.systemd.DynamicUser\"},\"more\""..., 135, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 135 <0.000015>
+1798376011.007501 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[118848->101860]>, {events=EPOLLIN, data=0x55d973449790}) = 0 <0.000011>
+1798376011.007547 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000010>
+1798376011.007601 recvfrom(6<UNIX-STREAM:[118846->109130]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000012>
+1798376011.007649 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[118846->109130]>, {events=0, data=0x55d97344ab50}) = 0 <0.000010>
+1798376011.007695 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}, {events=EPOLLIN, data=0x55d97344a5d0}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000010>
+1798376011.007740 brk(0x55d9734ab000)   = 0x55d9734ab000 <0.000013>
+1798376011.007788 recvfrom(10<UNIX-STREAM:[118847->109809]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000012>
+1798376011.007846 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[118847->109809]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000010>
+1798376011.007903 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 <0.000009>
+1798376011.007951 recvfrom(11<UNIX-STREAM:[118848->101860]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000010>
+1798376011.007997 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[118848->101860]>, {events=0, data=0x55d973449790}) = 0 <0.000009>
+1798376011.008045 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000008>
+1798376011.008085 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000008>
+1798376011.008123 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.008161 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.008202 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 6<UNIX-STREAM:[118846->109130]>, NULL) = 0 <0.000009>
+1798376011.008243 close(6<UNIX-STREAM:[118846->109130]>) = 0 <0.000011>
+1798376011.008281 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.008320 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 10<UNIX-STREAM:[118847->109809]>, NULL) = 0 <0.000008>
+1798376011.008358 close(10<UNIX-STREAM:[118847->109809]>) = 0 <0.000009>
+1798376011.008394 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.008430 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 11<UNIX-STREAM:[118848->101860]>, NULL) = 0 <0.000008>
+1798376011.008467 close(11<UNIX-STREAM:[118848->101860]>) = 0 <0.000009>
+1798376011.008502 brk(0x55d97346b000)   = 0x55d97346b000 <0.000021>
+1798376011.008547 close(7<anon_inode:[eventpoll]>) = 0 <0.000010>
+1798376011.008584 close(9<anon_inode:[timerfd]>) = 0 <0.000008>
+1798376011.008619 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0 <0.000008>
+1798376011.008655 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=40, ...}) = 0 <0.000016>
+1798376011.008710 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000011>
+1798376011.008750 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000011>
+1798376011.008792 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.008832 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.008868 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000009>
+1798376011.008906 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000010>
+1798376011.008946 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.008980 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000014>
+1798376011.009023 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=0, ...}) = 0 <0.000009>
+1798376011.009063 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.009098 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000009>
+1798376011.009135 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0755, stx_size=60, ...}) = 0 <0.000011>
+1798376011.009176 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.009212 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000009>
+1798376011.009249 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=40, ...}) = 0 <0.000009>
+1798376011.009288 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.009323 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000008>
+1798376011.009359 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFREG|0644, stx_size=11, ...}) = 0 <0.000009>
+1798376011.009398 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.009433 lgetxattr("/tmp/sample", "security.selinux", "unconfined_u:object_r:user_tmp_t:s0", 255) = 36 <0.000009>
+1798376011.009469 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFSOCK|0700, stx_size=0, ...}) = 0 <0.000244>
+1798376011.009751 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.009787 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:user_tmp_t:s0", 255) = 32 <0.000010>
+1798376011.009826 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000011>
+1798376011.009871 openat(AT_FDCWD</home/demo>, "/etc/passwd", O_RDONLY|O_CLOEXEC) = 4</etc/passwd> <0.000012>
+1798376011.009917 fstat(4</etc/passwd>, {st_mode=S_IFREG|0644, st_size=3055, ...}) = 0 <0.000008>
+1798376011.009955 lseek(4</etc/passwd>, 0, SEEK_SET) = 0 <0.000007>
+1798376011.009992 read(4</etc/passwd>, "root:x:0:0:Super User:/root:/bin/bash\nbin:x:1:1:bin:/bin:/usr/sbin/nologin\ndaemon:x:2:2:daemon:/sbin:/usr/sbin/nologin\nadm:x:3:4"..., 4096) = 3055 <0.000009>
+1798376011.010040 lseek(4</etc/passwd>, 2325, SEEK_SET) = 2325 <0.000007>
+1798376011.010076 close(4</etc/passwd>) = 0 <0.000008>
+1798376011.010112 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000009>
+1798376011.010152 openat(AT_FDCWD</home/demo>, "/etc/group", O_RDONLY|O_CLOEXEC) = 4</etc/group> <0.000020>
+1798376011.010210 fstat(4</etc/group>, {st_mode=S_IFREG|0644, st_size=1088, ...}) = 0 <0.000011>
+1798376011.010256 lseek(4</etc/group>, 0, SEEK_SET) = 0 <0.000011>
+1798376011.010298 read(4</etc/group>, "root:x:0:\nsys:x:3:\nadm:x:4:\ntty:x:5:\ndisk:x:6:\nlp:x:7:\nmem:x:8:\nkmem:x:9:\nwheel:x:10:adzard\ncdrom:x:11:\nmail:x:12:\nman:x:15:\ndia"..., 4096) = 1088 <0.000013>
+1798376011.010350 lseek(4</etc/group>, 853, SEEK_SET) = 853 <0.000010>
+1798376011.010392 close(4</etc/group>)  = 0 <0.000011>
+1798376011.010436 rt_sigprocmask(SIG_BLOCK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], [], 8) = 0 <0.000010>
+1798376011.010482 openat(AT_FDCWD</home/demo>, "/run/systemd/userdb/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4</run/systemd/userdb> <0.000014>
+1798376011.010532 fstat(4</run/systemd/userdb>, {st_mode=S_IFDIR|0755, st_size=140, ...}) = 0 <0.000011>
+1798376011.010579 getdents64(4</run/systemd/userdb>, 0x55d97344adf0 /* 7 entries */, 32768) = 272 <0.000013>
+1798376011.010626 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 6<UNIX-STREAM:[109131]> <0.000022>
+1798376011.010701 connect(6<UNIX-STREAM:[109131]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.Home"}, 38) = 0 <0.000021>
+1798376011.010770 epoll_create1(EPOLL_CLOEXEC) = 7<anon_inode:[eventpoll]> <0.000012>
+1798376011.010813 timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK) = 9<anon_inode:[timerfd]> <0.000012>
+1798376011.010854 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 9<anon_inode:[timerfd]>, {events=EPOLLIN, data=0x55d973448d00}) = 0 <0.000011>
+1798376011.010901 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 6<UNIX-STREAM:[109131->85355]>, {events=0, data=0x55d973449790}) = 0 <0.000011>
+1798376011.010975 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 10<UNIX-STREAM:[109132]> <0.000022>
+1798376011.011046 connect(10<UNIX-STREAM:[109132]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DropIn"}, 40) = 0 <0.000024>
+1798376011.011118 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 10<UNIX-STREAM:[109132->97822]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000013>
+1798376011.011190 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 11<UNIX-STREAM:[109133]> <0.000019>
+1798376011.011273 connect(11<UNIX-STREAM:[109133]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DynamicUser"}, 45) = 0 <0.000020>
+1798376011.011349 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 11<UNIX-STREAM:[109133->101861]>, {events=0, data=0x55d97344ab50}) = 0 <0.000012>
+1798376011.011425 getdents64(4</run/systemd/userdb>, 0x55d97344adf0 /* 0 entries */, 32768) = 0 <0.000010>
+1798376011.011467 close(4</run/systemd/userdb>) = 0 <0.000011>
+1798376011.011519 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[109131->85355]>, {events=EPOLLIN|EPOLLOUT, data=0x55d973449790}) = 0 <0.000011>
+1798376011.011567 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[109132->97822]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344a5d0}) = 0 <0.000010>
+1798376011.011614 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[109133->101861]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344ab50}) = 0 <0.000010>
+1798376011.011661 timerfd_settime(9<anon_inode:[timerfd]>, TFD_TIMER_ABSTIME, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=3082, tv_nsec=333652000}}, NULL) = 0 <0.000013>
+1798376011.011706 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data=0x55d973449790}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000011>
+1798376011.011752 sendto(6<UNIX-STREAM:[109131->85355]>, "{\"method\":\"io.systemd.UserDatabase.GetGroupRecord\",\"parameters\":{\"gid\":981,\"service\":\"io.systemd.Home\"}}\0", 105, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 105 <0.000014>
+1798376011.011803 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[109131->85355]>, {events=EPOLLIN, data=0x55d973449790}) = 0 <0.000010>
+1798376011.011849 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000011>
+1798376011.011893 sendto(10<UNIX-STREAM:[109132->97822]>, "{\"method\":\"io.systemd.UserDatabase.GetGroupRecord\",\"parameters\":{\"gid\":981,\"service\":\"io.systemd.DropIn\"}}\0", 107, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 107 <0.000012>
+1798376011.011940 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[109132->97822]>, {events=EPOLLIN, data=0x55d97344a5d0}) = 0 <0.000010>
+1798376011.011983 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000013>
+1798376011.012027 sendto(11<UNIX-STREAM:[109133->101861]>, "{\"method\":\"io.systemd.UserDatabase.GetGroupRecord\",\"parameters\":{\"gid\":981,\"service\":\"io.systemd.DynamicUser\"}}\0", 112, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 112 <0.000010>
+1798376011.012069 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[109133->101861]>, {events=EPOLLIN, data=0x55d97344ab50}) = 0 <0.000008>
+1798376011.012109 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000008>
+1798376011.012148 recvfrom(6<UNIX-STREAM:[109131->85355]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000009>
+1798376011.012188 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[109131->85355]>, {events=0, data=0x55d973449790}) = 0 <0.000008>
+1798376011.012228 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d97344a5d0}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000007>
+1798376011.012266 brk(0x55d9734ab000)   = 0x55d9734ab000 <0.000011>
+1798376011.012307 recvfrom(10<UNIX-STREAM:[109132->97822]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000009>
+1798376011.012349 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[109132->97822]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000008>
+1798376011.012389 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 <0.000008>
+1798376011.012444 recvfrom(11<UNIX-STREAM:[109133->101861]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000009>
+1798376011.012484 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[109133->101861]>, {events=0, data=0x55d97344ab50}) = 0 <0.000008>
+1798376011.012525 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000009>
+1798376011.012574 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000008>
+1798376011.012612 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.012648 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.012685 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 6<UNIX-STREAM:[109131->85355]>, NULL) = 0 <0.000009>
+1798376011.012725 close(6<UNIX-STREAM:[109131->85355]>) = 0 <0.000011>
+1798376011.012763 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.012799 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 10<UNIX-STREAM:[109132->97822]>, NULL) = 0 <0.000008>
+1798376011.012838 close(10<UNIX-STREAM:[109132->97822]>) = 0 <0.000009>
+1798376011.012873 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.012909 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 11<UNIX-STREAM:[109133->101861]>, NULL) = 0 <0.000007>
+1798376011.012946 close(11<UNIX-STREAM:[109133->101861]>) = 0 <0.000009>
+1798376011.012981 brk(0x55d97346b000)   = 0x55d97346b000 <0.000033>
+1798376011.013049 close(7<anon_inode:[eventpoll]>) = 0 <0.000010>
+1798376011.013095 close(9<anon_inode:[timerfd]>) = 0 <0.000009>
+1798376011.013133 newfstatat(AT_FDCWD</home/demo>, "/etc/nsswitch.conf", {st_mode=S_IFREG|0644, st_size=687, ...}, 0) = 0 <0.000012>
+1798376011.013181 openat(AT_FDCWD</home/demo>, "/etc/group", O_RDONLY|O_CLOEXEC) = 4</etc/group> <0.000011>
+1798376011.013225 fstat(4</etc/group>, {st_mode=S_IFREG|0644, st_size=1088, ...}) = 0 <0.000008>
+1798376011.013263 lseek(4</etc/group>, 0, SEEK_SET) = 0 <0.000007>
+1798376011.013299 read(4</etc/group>, "root:x:0:\nsys:x:3:\nadm:x:4:\ntty:x:5:\ndisk:x:6:\nlp:x:7:\nmem:x:8:\nkmem:x:9:\nwheel:x:10:adzard\ncdrom:x:11:\nmail:x:12:\nman:x:15:\ndia"..., 4096) = 1088 <0.000009>
+1798376011.013342 lseek(4</etc/group>, 853, SEEK_SET) = 853 <0.000008>
+1798376011.013378 close(4</etc/group>)  = 0 <0.000008>
+1798376011.013414 rt_sigprocmask(SIG_BLOCK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], 8) = 0 <0.000015>
+1798376011.013465 rt_sigprocmask(SIG_SETMASK, [HUP USR1 USR2 PIPE ALRM CHLD TSTP URG VTALRM PROF WINCH IO], NULL, 8) = 0 <0.000011>
+1798376011.013514 openat(AT_FDCWD</home/demo>, "/run/systemd/userdb/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4</run/systemd/userdb> <0.000017>
+1798376011.013568 fstat(4</run/systemd/userdb>, {st_mode=S_IFDIR|0755, st_size=140, ...}) = 0 <0.000011>
+1798376011.013614 getdents64(4</run/systemd/userdb>, 0x55d97344adf0 /* 7 entries */, 32768) = 272 <0.000013>
+1798376011.013661 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 6<UNIX-STREAM:[118849]> <0.000022>
+1798376011.013755 connect(6<UNIX-STREAM:[118849]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.Home"}, 38) = 0 <0.000022>
+1798376011.013841 epoll_create1(EPOLL_CLOEXEC) = 7<anon_inode:[eventpoll]> <0.000012>
+1798376011.013884 timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK) = 9<anon_inode:[timerfd]> <0.000011>
+1798376011.013925 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 9<anon_inode:[timerfd]>, {events=EPOLLIN, data=0x55d973448d00}) = 0 <0.000012>
+1798376011.013972 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 6<UNIX-STREAM:[118849->85356]>, {events=0, data=0x55d97344ab50}) = 0 <0.000012>
+1798376011.014061 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 10<UNIX-STREAM:[118850]> <0.000016>
+1798376011.014123 connect(10<UNIX-STREAM:[118850]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DropIn"}, 40) = 0 <0.000021>
+1798376011.014190 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 10<UNIX-STREAM:[118850->103287]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000011>
+1798376011.014258 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 11<UNIX-STREAM:[118851]> <0.000016>
+1798376011.014336 connect(11<UNIX-STREAM:[118851]>, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DynamicUser"}, 45) = 0 <0.000017>
+1798376011.014407 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_ADD, 11<UNIX-STREAM:[118851->101862]>, {events=0, data=0x55d973449790}) = 0 <0.000011>
+1798376011.014474 getdents64(4</run/systemd/userdb>, 0x55d97344adf0 /* 0 entries */, 32768) = 0 <0.000008>
+1798376011.014512 close(4</run/systemd/userdb>) = 0 <0.000008>
+1798376011.014548 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[118849->85356]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344ab50}) = 0 <0.000008>
+1798376011.014588 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[118850->103287]>, {events=EPOLLIN|EPOLLOUT, data=0x55d97344a5d0}) = 0 <0.000007>
+1798376011.014626 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[118851->101862]>, {events=EPOLLIN|EPOLLOUT, data=0x55d973449790}) = 0 <0.000007>
+1798376011.014664 timerfd_settime(9<anon_inode:[timerfd]>, TFD_TIMER_ABSTIME, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=3082, tv_nsec=333652000}}, NULL) = 0 <0.000008>
+1798376011.014700 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLOUT, data=0x55d97344ab50}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000008>
+1798376011.014739 sendto(6<UNIX-STREAM:[118849->85356]>, "{\"method\":\"io.systemd.UserDatabase.GetMemberships\",\"parameters\":{\"groupName\":\"plasmalogin\",\"service\":\"io.systemd.Home\"},\"more\":t"..., 133, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 133 <0.000010>
+1798376011.014782 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[118849->85356]>, {events=EPOLLIN, data=0x55d97344ab50}) = 0 <0.000008>
+1798376011.014821 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLOUT, data=0x55d97344a5d0}, {events=EPOLLOUT, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 3 <0.000008>
+1798376011.014860 sendto(10<UNIX-STREAM:[118850->103287]>, "{\"method\":\"io.systemd.UserDatabase.GetMemberships\",\"parameters\":{\"groupName\":\"plasmalogin\",\"service\":\"io.systemd.DropIn\"},\"more\""..., 135, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 135 <0.000009>
+1798376011.014901 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[118850->103287]>, {events=EPOLLIN, data=0x55d97344a5d0}) = 0 <0.000007>
+1798376011.014939 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLOUT, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000007>
+1798376011.014976 sendto(11<UNIX-STREAM:[118851->101862]>, "{\"method\":\"io.systemd.UserDatabase.GetMemberships\",\"parameters\":{\"groupName\":\"plasmalogin\",\"service\":\"io.systemd.DynamicUser\"},\""..., 140, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 140 <0.000012>
+1798376011.015020 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[118851->101862]>, {events=EPOLLIN, data=0x55d973449790}) = 0 <0.000008>
+1798376011.015059 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d97344ab50}, {events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 2 <0.000010>
+1798376011.015103 recvfrom(6<UNIX-STREAM:[118849->85356]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000010>
+1798376011.015157 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 6<UNIX-STREAM:[118849->85356]>, {events=0, data=0x55d97344ab50}) = 0 <0.000009>
+1798376011.015210 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 <0.000008>
+1798376011.015251 brk(0x55d9734ab000)   = 0x55d9734ab000 <0.000010>
+1798376011.015287 recvfrom(10<UNIX-STREAM:[118850->103287]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000010>
+1798376011.015330 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 10<UNIX-STREAM:[118850->103287]>, {events=0, data=0x55d97344a5d0}) = 0 <0.000008>
+1798376011.015378 epoll_pwait2(7<anon_inode:[eventpoll]>, [{events=EPOLLIN, data=0x55d973449790}], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 <0.000008>
+1798376011.015419 recvfrom(11<UNIX-STREAM:[118851->101862]>, "{\"error\":\"io.systemd.UserDatabase.NoRecordFound\"}\0", 131080, MSG_DONTWAIT, NULL, NULL) = 50 <0.000009>
+1798376011.015460 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_MOD, 11<UNIX-STREAM:[118851->101862]>, {events=0, data=0x55d973449790}) = 0 <0.000008>
+1798376011.015498 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.015536 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.015574 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.015610 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000007>
+1798376011.015647 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 6<UNIX-STREAM:[118849->85356]>, NULL) = 0 <0.000011>
+1798376011.015697 close(6<UNIX-STREAM:[118849->85356]>) = 0 <0.000013>
+1798376011.015753 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000011>
+1798376011.015809 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 10<UNIX-STREAM:[118850->103287]>, NULL) = 0 <0.000011>
+1798376011.015867 close(10<UNIX-STREAM:[118850->103287]>) = 0 <0.000013>
+1798376011.015923 epoll_pwait2(7<anon_inode:[eventpoll]>, [], 24, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 <0.000011>
+1798376011.015979 epoll_ctl(7<anon_inode:[eventpoll]>, EPOLL_CTL_DEL, 11<UNIX-STREAM:[118851->101862]>, NULL) = 0 <0.000010>
+1798376011.016043 close(11<UNIX-STREAM:[118851->101862]>) = 0 <0.000012>
+1798376011.016098 brk(0x55d97346b000)   = 0x55d97346b000 <0.000019>
+1798376011.016154 close(7<anon_inode:[eventpoll]>) = 0 <0.000013>
+1798376011.016209 close(9<anon_inode:[timerfd]>) = 0 <0.000011>
+1798376011.016262 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0 <0.000010>
+1798376011.016316 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFSOCK|0755, stx_size=0, ...}) = 0 <0.000014>
+1798376011.016382 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000013>
+1798376011.016441 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:user_tmp_t:s0", 255) = 32 <0.000013>
+1798376011.016504 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000013>
+1798376011.016566 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000013>
+1798376011.016622 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000013>
+1798376011.016680 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000012>
+1798376011.016740 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000012>
+1798376011.016795 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.016848 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.016887 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.016923 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.016961 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017000 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.017040 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017077 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017116 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.017151 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017189 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017228 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.017263 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017300 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017339 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.017374 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000008>
+1798376011.017410 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017449 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.017496 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017533 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017571 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.017607 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017644 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000020>
+1798376011.017694 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.017729 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017766 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017805 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.017840 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017876 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|0700, stx_size=60, ...}) = 0 <0.000009>
+1798376011.017916 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.017952 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.017990 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=40, ...}) = 0 <0.000103>
+1798376011.018128 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000013>
+1798376011.018169 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:user_fonts_t:s0", 255) = 34 <0.000010>
+1798376011.018208 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=40, ...}) = 0 <0.000011>
+1798376011.018249 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.018284 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:tmp_t:s0", 255) = 27 <0.000009>
+1798376011.018328 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=60, ...}) = 0 <0.000009>
+1798376011.018367 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000008>
+1798376011.018402 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:user_tmp_t:s0", 255) = 32 <0.000009>
+1798376011.018439 statx(AT_FDCWD</home/demo>, "/tmp/sample", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_MTIME|STATX_SIZE, {stx_mask=STATX_BASIC_STATS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=60, ...}) = 0 <0.000008>
+1798376011.018477 llistxattr("/tmp/sample", "security.selinux\0", 152) = 17 <0.000009>
+1798376011.018512 lgetxattr("/tmp/sample", "security.selinux", "system_u:object_r:user_tmp_t:s0", 255) = 32 <0.000009>
+1798376011.018549 getdents64(3</tmp>, 0x55d973438a20 /* 0 entries */, 32768) = 0 <0.000008>
+1798376011.018587 close(3</tmp>)        = 0 <0.000008>
+1798376011.018655 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en_US.UTF-8/LC_MESSAGES/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.018696 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en_US.utf8/LC_MESSAGES/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.018734 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en_US/LC_MESSAGES/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.018773 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en.UTF-8/LC_MESSAGES/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.018809 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en.utf8/LC_MESSAGES/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.018844 openat(AT_FDCWD</home/demo>, "/usr/share/locale/en/LC_MESSAGES/coreutils.mo", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.018882 fstat(1</dev/null<char 1:3>>, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0 <0.000008>
+1798376011.018924 ioctl(1</dev/null<char 1:3>>, TCGETS2, 0x7ffc77eec5e0) = -1 ENOTTY (Inappropriate ioctl for device) <0.000008>
+1798376011.018966 openat(AT_FDCWD</home/demo>, "/etc/localtime", O_RDONLY|O_CLOEXEC) = 3</usr/share/zoneinfo/Asia/Kolkata> <0.000013>
+1798376011.019020 fstat(3</usr/share/zoneinfo/Asia/Kolkata>, {st_mode=S_IFREG|0644, st_size=285, ...}) = 0 <0.000008>
+1798376011.019058 fstat(3</usr/share/zoneinfo/Asia/Kolkata>, {st_mode=S_IFREG|0644, st_size=285, ...}) = 0 <0.000008>
+1798376011.019096 read(3</usr/share/zoneinfo/Asia/Kolkata>, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\4\0\0\0\22\200\0\0\0\207\235\274\272\312\333\214(\314\5q\30\314\2252\250\322t\22\230\1\2\3\2\3\2\0\0R\330\0\0\0\0KF\0\4\0\0MX\0\10\0\0[h\1\fLMT\0MMT\0IST\0+0630\0TZif2\0\0\0\0\0\0\0"..., 4096) = 285 <0.000009>
+1798376011.019138 lseek(3</usr/share/zoneinfo/Asia/Kolkata>, -169, SEEK_CUR) = 116 <0.000008>
+1798376011.019175 read(3</usr/share/zoneinfo/Asia/Kolkata>, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\7\0\0\0\5\0\0\0\26\377\377\377\377&\272\30(\377\377\377\377C\347\3530\377\377\377\377\207\235\274\272\377\377\377\377\312\333\214(\377\377\377\377\314\5q\30\377\377\377\377\314\2252\250\377\377\377\377\322t\22\230\1\2\3\4\3\4\3\0\0R\330\0\0\0\0R\320\0\4\0\0KF\0\10\0\0M"..., 4096) = 169 <0.000007>
+1798376011.019213 lseek(3</usr/share/zoneinfo/Asia/Kolkata>, 284, SEEK_SET) = 284 <0.000007>
+1798376011.019248 close(3</usr/share/zoneinfo/Asia/Kolkata>) = 0 <0.000008>
+1798376011.019328 write(1</dev/null<char 1:3>>, "total 4\ndrwxrwxrwt. 24 root        root        560 Dec 27 18:23 .\ndr-xr-xr-x.  1 root        root        164 Sep 17 01:40 ..\ndrw"..., 2809) = 2809 <0.000008>
+1798376011.019369 close(1</dev/null<char 1:3>>) = 0 <0.000007>
+1798376011.019405 close(2</dev/null<char 1:3>>) = 0 <0.000007>
+1798376011.019469 exit_group(0)         = ?
+1798376011.019718 +++ exited with 0 +++

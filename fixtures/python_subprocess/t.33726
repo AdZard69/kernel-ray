@@ -1,0 +1,700 @@
+1798376011.031169 execve("/usr/bin/python3", ["python3", "-c", "import subprocess; subprocess.run(['true'], check=True)"], 0x7ffd64db6c80 /* 95 vars */) = 0 <0.000309>
+1798376011.031600 brk(NULL)             = 0x55940ef57000 <0.000012>
+1798376011.031668 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b62f000 <0.000013>
+1798376011.031714 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.031793 openat(AT_FDCWD</home/demo>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000015>
+1798376011.031901 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=105787, ...}) = 0 <0.000011>
+1798376011.031956 mmap(NULL, 105787, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f4e7b615000 <0.000026>
+1798376011.032026 close(3</etc/ld.so.cache>) = 0 <0.000012>
+1798376011.032092 openat(AT_FDCWD</home/demo>, "/lib64/libpython3.14.so.1.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libpython3.14.so.1.0> <0.000018>
+1798376011.032151 read(3</usr/lib64/libpython3.14.so.1.0>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\270le\0\0\0\0\0\0\0\0\0@\08\0\f\0@\0$\0#\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\221\3176\0\0\0\0\0\221\3176\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000013>
+1798376011.032204 fstat(3</usr/lib64/libpython3.14.so.1.0>, {st_mode=S_IFREG|0755, st_size=6649272, ...}) = 0 <0.000011>
+1798376011.032251 mmap(NULL, 6998320, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libpython3.14.so.1.0>, 0) = 0x7f4e7ae00000 <0.000016>
+1798376011.032306 mmap(0x7f4e7b16d000, 1978368, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libpython3.14.so.1.0>, 0x36d000) = 0x7f4e7b16d000 <0.000022>
+1798376011.032362 mmap(0x7f4e7b350000, 962560, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libpython3.14.so.1.0>, 0x54f000) = 0x7f4e7b350000 <0.000017>
+1798376011.032416 mmap(0x7f4e7b43b000, 465200, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b43b000 <0.000010>
+1798376011.032468 close(3</usr/lib64/libpython3.14.so.1.0>) = 0 <0.000008>
+1798376011.032515 openat(AT_FDCWD</home/demo>, "/lib64/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libc.so.6> <0.000010>
+1798376011.032560 read(3</usr/lib64/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\2408\0\0\0\0\0\0@\0\0\0\0\0\0\0\260\316%\0\0\0\0\0\0\0\0\0@\08\0\16\0@\0D\0C\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0"..., 832) = 832 <0.000008>
+1798376011.032599 pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000008>
+1798376011.032639 fstat(3</usr/lib64/libc.so.6>, {st_mode=S_IFREG|0755, st_size=2482096, ...}) = 0 <0.000008>
+1798376011.032679 pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\20\3\0\0\0\0\0\0\20\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\0\360\33\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000008>
+1798376011.032718 mmap(NULL, 2067312, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libc.so.6>, 0) = 0x7f4e7ac07000 <0.000011>
+1798376011.032758 mmap(0x7f4e7ad79000, 495616, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libc.so.6>, 0x172000) = 0x7f4e7ad79000 <0.000016>
+1798376011.032803 mmap(0x7f4e7adf2000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libc.so.6>, 0x1eb000) = 0x7f4e7adf2000 <0.000012>
+1798376011.032851 mmap(0x7f4e7adf8000, 31600, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f4e7adf8000 <0.000010>
+1798376011.032895 close(3</usr/lib64/libc.so.6>) = 0 <0.000008>
+1798376011.032948 openat(AT_FDCWD</home/demo>, "/lib64/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libm.so.6> <0.000011>
+1798376011.032994 read(3</usr/lib64/libm.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\08\223\21\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0 \0\37\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\251\351\10\0\0\0\0\0\251\351\10\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000009>
+1798376011.033040 fstat(3</usr/lib64/libm.so.6>, {st_mode=S_IFREG|0755, st_size=1153848, ...}) = 0 <0.000008>
+1798376011.033083 mmap(NULL, 1138704, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/libm.so.6>, 0) = 0x7f4e7b4fe000 <0.000014>
+1798376011.033127 mmap(0x7f4e7b58d000, 548864, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libm.so.6>, 0x8f000) = 0x7f4e7b58d000 <0.000021>
+1798376011.033177 mmap(0x7f4e7b613000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/libm.so.6>, 0x114000) = 0x7f4e7b613000 <0.000015>
+1798376011.033240 close(3</usr/lib64/libm.so.6>) = 0 <0.000008>
+1798376011.033294 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b4fc000 <0.000017>
+1798376011.033343 arch_prctl(ARCH_SET_FS, 0x7f4e7b4fcbc0) = 0 <0.000008>
+1798376011.033376 set_tid_address(0x7f4e7b4fd1e8) = 33726 <0.000008>
+1798376011.033412 set_robust_list(0x7f4e7b4fcea0, 24) = 0 <0.000007>
+1798376011.033448 rseq({cpu_id_start=0, cpu_id=RSEQ_CPU_ID_UNINITIALIZED, rseq_cs=NULL, flags=0, node_id=0, mm_cid=0, slice_ctrl={request=0, granted=0, __reserved=0}, __reserved=0}, 33, 0, 0x53053053) = 0 <0.000008>
+1798376011.033539 mprotect(0x7f4e7adf2000, 16384, PROT_READ) = 0 <0.000012>
+1798376011.033605 mprotect(0x7f4e7b613000, 4096, PROT_READ) = 0 <0.000012>
+1798376011.034598 mprotect(0x7f4e7b350000, 385024, PROT_READ) = 0 <0.000021>
+1798376011.034648 mprotect(0x5593de58e000, 4096, PROT_READ) = 0 <0.000011>
+1798376011.034686 mprotect(0x7f4e7b670000, 8192, PROT_READ) = 0 <0.000013>
+1798376011.034735 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0 <0.000008>
+1798376011.034784 getrandom("\x1d\x9c\xfa\xcb\x7c\x15\x3d\x58", 8, GRND_NONBLOCK) = 8 <0.000008>
+1798376011.034822 munmap(0x7f4e7b615000, 105787) = 0 <0.000019>
+1798376011.034874 getrandom("\xc8\xb9\xb1\xe3\xb3\x87\x1e\x8a\xd2\x4f\xd1\xfa\xe3\xc7\x52\x56\x52\x1d\xee\x5a\xb1\x07\x30\x1d\xa5\xd4\x51\xec\x60\xe2\x17\xe2", 32, GRND_NONBLOCK) = 32 <0.000008>
+1798376011.034930 open("/proc/sys/vm/overcommit_memory", O_RDONLY) = 3</proc/sys/vm/overcommit_memory> <0.000015>
+1798376011.034982 read(3</proc/sys/vm/overcommit_memory>, "0\n", 32) = 2 <0.000018>
+1798376011.035034 close(3</proc/sys/vm/overcommit_memory>) = 0 <0.000008>
+1798376011.035091 brk(NULL)             = 0x55940ef57000 <0.000008>
+1798376011.035124 brk(0x55940ef78000)   = 0x55940ef78000 <0.000009>
+1798376011.035165 openat(AT_FDCWD</home/demo>, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/locale-archive> <0.000011>
+1798376011.035213 fstat(3</usr/lib/locale/locale-archive>, {st_mode=S_IFREG|0644, st_size=233380912, ...}) = 0 <0.000008>
+1798376011.035253 mmap(NULL, 233380912, PROT_READ, MAP_PRIVATE, 3</usr/lib/locale/locale-archive>, 0) = 0x7f4e6cc00000 <0.000011>
+1798376011.035298 close(3</usr/lib/locale/locale-archive>) = 0 <0.000008>
+1798376011.035359 openat(AT_FDCWD</home/demo>, "/usr/lib64/gconv/gconv-modules.cache", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/gconv/gconv-modules.cache> <0.000010>
+1798376011.035404 fstat(3</usr/lib64/gconv/gconv-modules.cache>, {st_mode=S_IFREG|0644, st_size=27012, ...}) = 0 <0.000008>
+1798376011.035444 mmap(NULL, 27012, PROT_READ, MAP_SHARED, 3</usr/lib64/gconv/gconv-modules.cache>, 0) = 0x7f4e7b628000 <0.000011>
+1798376011.035485 close(3</usr/lib64/gconv/gconv-modules.cache>) = 0 <0.000007>
+1798376011.035525 futex(0x7f4e7adf76ec, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000008>
+1798376011.035583 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0 <0.000008>
+1798376011.035623 mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_DROPPABLE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b627000 <0.000010>
+1798376011.035665 mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b626000 <0.000009>
+1798376011.035707 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0 <0.000008>
+1798376011.035748 getrandom("\xac\xd1\x02\x71\x1e\xa0\x0c\xac\x67\xe4\x6b\x88\xa3\xb8\xf3\xb7\xf2\x3b\x26\xca\xb0\x1f\x36\x88\x18\x3a\x9a\x2b\x08\xdf\x71\x8d", 32, 0) = 32 <0.000008>
+1798376011.035846 gettid()              = 33726 <0.000008>
+1798376011.035881 openat(AT_FDCWD</home/demo>, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3</proc/33726/maps> <0.000020>
+1798376011.035936 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0 <0.000008>
+1798376011.035971 fstat(3</proc/33726/maps>, {st_mode=S_IFREG|0444, st_size=0, ...}) = 0 <0.000008>
+1798376011.036036 read(3</proc/33726/maps>, "5593de58c000-5593de58d000 r-xp 00000000 00:23 316078                     /usr/bin/python3.14\n5593de58d000-5593de58e000 r--p 0000"..., 1024) = 1024 <0.000032>
+1798376011.036159 read(3</proc/33726/maps>, "23 314403                     /usr/lib64/libpython3.14.so.1.0\n7f4e7b16d000-7f4e7b350000 r--p 0036d000 00:23 314403              "..., 1024) = 1024 <0.000022>
+1798376011.036240 read(3</proc/33726/maps>, "sr/lib64/gconv/gconv-modules.cache\n7f4e7b62f000-7f4e7b631000 rw-p 00000000 00:00 0 \n7f4e7b631000-7f4e7b635000 r--p 00000000 00:0"..., 1024) = 965 <0.000022>
+1798376011.036317 lseek(3</proc/33726/maps>, 0, SEEK_CUR) = 3013 <0.000011>
+1798376011.036377 lseek(3</proc/33726/maps>, 2929, SEEK_SET) = 2929 <0.000030>
+1798376011.036456 close(3</proc/33726/maps>) = 0 <0.000012>
+1798376011.036517 sched_getaffinity(33726, 32, [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]) = 8 <0.000012>
+1798376011.036692 mmap(NULL, 1048576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7ab07000 <0.000028>
+1798376011.036766 mmap(NULL, 266240, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b4bb000 <0.000013>
+1798376011.036836 mmap(NULL, 135168, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7aae6000 <0.000013>
+1798376011.037357 brk(0x55940ef99000)   = 0x55940ef99000 <0.000010>
+1798376011.038045 mmap(NULL, 16384, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7b622000 <0.000021>
+1798376011.038600 brk(0x55940efba000)   = 0x55940efba000 <0.000012>
+1798376011.038825 newfstatat(AT_FDCWD</home/demo>, "/home/demo/.gemini/antigravity-cli/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000013>
+1798376011.038879 newfstatat(AT_FDCWD</home/demo>, "/home/demo/.npm-global/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.038924 newfstatat(AT_FDCWD</home/demo>, "/home/demo/development/flutter/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.038966 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/cmdline-tools/latest/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.039039 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/platform-tools/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000017>
+1798376011.039104 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/emulator/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000014>
+1798376011.039157 newfstatat(AT_FDCWD</home/demo>, "/home/demo/.local/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000014>
+1798376011.039211 newfstatat(AT_FDCWD</home/demo>, "/home/demo/development/flutter/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000013>
+1798376011.039262 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/cmdline-tools/latest/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.039310 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/platform-tools/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.039364 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/emulator/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.039417 newfstatat(AT_FDCWD</home/demo>, "/home/demo/.local/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.039464 newfstatat(AT_FDCWD</home/demo>, "/home/demo/development/flutter/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000013>
+1798376011.039517 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/cmdline-tools/latest/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.039577 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/platform-tools/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.039635 newfstatat(AT_FDCWD</home/demo>, "/home/demo/Android/Sdk/emulator/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000015>
+1798376011.039697 newfstatat(AT_FDCWD</home/demo>, "/home/demo/.local/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000014>
+1798376011.039758 newfstatat(AT_FDCWD</home/demo>, "/usr/local/bin/python3", 0x7ffd20c2f0a8, 0) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.039812 newfstatat(AT_FDCWD</home/demo>, "/usr/bin/python3", {st_mode=S_IFREG|0755, st_size=11544, ...}, 0) = 0 <0.000013>
+1798376011.039876 openat(AT_FDCWD</home/demo>, "/usr/pyvenv.cfg", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.039932 openat(AT_FDCWD</home/demo>, "/usr/bin/pyvenv.cfg", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.039990 readlink("/usr/bin/python3", "python3.14", 4096) = 10 <0.000010>
+1798376011.040046 readlink("/usr/bin/python3.14", 0x7ffd20c2a0c0, 4096) = -1 EINVAL (Invalid argument) <0.000009>
+1798376011.040093 openat(AT_FDCWD</home/demo>, "/lib64/libpython3.14.so.1.0._pth", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.040146 openat(AT_FDCWD</home/demo>, "/usr/bin/python3._pth", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.040197 openat(AT_FDCWD</home/demo>, "/usr/bin/python3.14._pth", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.040249 openat(AT_FDCWD</home/demo>, "/usr/bin/pybuilddir.txt", O_RDONLY) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.040301 newfstatat(AT_FDCWD</home/demo>, "/lib64/lib64/python314.zip", 0x7ffd20c2ed70, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.040345 newfstatat(AT_FDCWD</home/demo>, "/lib64/lib64/python3.14/os.py", 0x7ffd20c2ed70, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.040386 newfstatat(AT_FDCWD</home/demo>, "/lib64/lib64/python3.14/os.pyc", 0x7ffd20c2f0a0, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.040429 newfstatat(AT_FDCWD</home/demo>, "/usr/bin/lib64/python314.zip", 0x7ffd20c2f0a0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.040472 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python314.zip", 0x7ffd20c2f0a0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.040516 newfstatat(AT_FDCWD</home/demo>, "/usr/bin/lib64/python3.14/os.py", 0x7ffd20c2f0a0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.040558 newfstatat(AT_FDCWD</home/demo>, "/usr/bin/lib64/python3.14/os.pyc", 0x7ffd20c2f0a0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.040600 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/os.py", {st_mode=S_IFREG|0644, st_size=41958, ...}, 0) = 0 <0.000010>
+1798376011.040646 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000010>
+1798376011.040689 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000008>
+1798376011.041498 mmap(NULL, 1048576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e6cb00000 <0.000049>
+1798376011.041788 brk(0x55940efdb000)   = 0x55940efdb000 <0.000022>
+1798376011.042543 openat(AT_FDCWD</home/demo>, "/etc/localtime", O_RDONLY|O_CLOEXEC) = 3</usr/share/zoneinfo/Asia/Kolkata> <0.000028>
+1798376011.042618 fstat(3</usr/share/zoneinfo/Asia/Kolkata>, {st_mode=S_IFREG|0644, st_size=285, ...}) = 0 <0.000013>
+1798376011.042669 fstat(3</usr/share/zoneinfo/Asia/Kolkata>, {st_mode=S_IFREG|0644, st_size=285, ...}) = 0 <0.000012>
+1798376011.042718 read(3</usr/share/zoneinfo/Asia/Kolkata>, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\4\0\0\0\22\200\0\0\0\207\235\274\272\312\333\214(\314\5q\30\314\2252\250\322t\22\230\1\2\3\2\3\2\0\0R\330\0\0\0\0KF\0\4\0\0MX\0\10\0\0[h\1\fLMT\0MMT\0IST\0+0630\0TZif2\0\0\0\0\0\0\0"..., 4096) = 285 <0.000012>
+1798376011.042765 lseek(3</usr/share/zoneinfo/Asia/Kolkata>, -169, SEEK_CUR) = 116 <0.000010>
+1798376011.042808 read(3</usr/share/zoneinfo/Asia/Kolkata>, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\7\0\0\0\5\0\0\0\26\377\377\377\377&\272\30(\377\377\377\377C\347\3530\377\377\377\377\207\235\274\272\377\377\377\377\312\333\214(\377\377\377\377\314\5q\30\377\377\377\377\314\2252\250\377\377\377\377\322t\22\230\1\2\3\4\3\4\3\0\0R\330\0\0\0\0R\320\0\4\0\0KF\0\10\0\0M"..., 4096) = 169 <0.000011>
+1798376011.042855 lseek(3</usr/share/zoneinfo/Asia/Kolkata>, 284, SEEK_SET) = 284 <0.000014>
+1798376011.042906 close(3</usr/share/zoneinfo/Asia/Kolkata>) = 0 <0.000013>
+1798376011.043145 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python314.zip", 0x7ffd20c2e930, 0) = -1 ENOENT (No such file or directory) <0.000015>
+1798376011.043213 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64", {st_mode=S_IFDIR|0555, st_size=160020, ...}, 0) = 0 <0.000014>
+1798376011.043277 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python314.zip", 0x7ffd20c2eda0, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.043334 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000012>
+1798376011.043387 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000012>
+1798376011.043451 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000012>
+1798376011.043503 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib64/python3.14> <0.000016>
+1798376011.043557 fstat(3</usr/lib64/python3.14>, {st_mode=S_IFDIR|0755, st_size=4078, ...}) = 0 <0.000010>
+1798376011.043606 getdents64(3</usr/lib64/python3.14>, 0x55940efc4e90 /* 197 entries */, 32768) = 6640 <0.000081>
+1798376011.043794 getdents64(3</usr/lib64/python3.14>, 0x55940efc4e90 /* 0 entries */, 32768) = 0 <0.000013>
+1798376011.043839 close(3</usr/lib64/python3.14>) = 0 <0.000012>
+1798376011.043917 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__init__.cpython-314-x86_64-linux-gnu.so", 0x7ffd20c2eda0, 0) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.043971 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__init__.abi3.so", 0x7ffd20c2eda0, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.044032 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__init__.so", 0x7ffd20c2eda0, 0) = -1 ENOENT (No such file or directory) <0.000012>
+1798376011.044083 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__init__.py", {st_mode=S_IFREG|0644, st_size=5945, ...}, 0) = 0 <0.000013>
+1798376011.044182 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__init__.py", {st_mode=S_IFREG|0644, st_size=5945, ...}, 0) = 0 <0.000012>
+1798376011.044243 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc> <0.000016>
+1798376011.044298 fcntl(3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc>, F_GETFD) = 0x1 (flags FD_CLOEXEC) <0.000010>
+1798376011.044351 fstat(3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=6740, ...}) = 0 <0.000010>
+1798376011.044400 mmap(NULL, 135168, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7aac5000 <0.000014>
+1798376011.044444 lseek(3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.044488 read(3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj9\27\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\0\0\0\0s\364\0\0\0\200\0R\0t\0^\0R\1I\1t\1^\0R\1I\2t\2^\1R\2I\3H\4t\4\37\0/\0t\5R\3t\6R\4t\7R\5.\1t\10]\4P\10\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0t\t\25\0!\0R\6\27\0R\7"..., 6741) = 6740 <0.000012>
+1798376011.044532 read(3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.044574 close(3</usr/lib64/python3.14/encodings/__pycache__/__init__.cpython-314.pyc>) = 0 <0.000008>
+1798376011.044612 munmap(0x7f4e7aac5000, 135168) = 0 <0.000017>
+1798376011.045216 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings", {st_mode=S_IFDIR|0755, st_size=2784, ...}, 0) = 0 <0.000017>
+1798376011.045287 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings", {st_mode=S_IFDIR|0755, st_size=2784, ...}, 0) = 0 <0.000013>
+1798376011.045355 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings", {st_mode=S_IFDIR|0755, st_size=2784, ...}, 0) = 0 <0.000013>
+1798376011.045409 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib64/python3.14/encodings> <0.000016>
+1798376011.045462 fstat(3</usr/lib64/python3.14/encodings>, {st_mode=S_IFDIR|0755, st_size=2784, ...}) = 0 <0.000010>
+1798376011.045513 getdents64(3</usr/lib64/python3.14/encodings>, 0x55940efd0bf0 /* 126 entries */, 32768) = 4368 <0.000054>
+1798376011.045647 getdents64(3</usr/lib64/python3.14/encodings>, 0x55940efd0bf0 /* 0 entries */, 32768) = 0 <0.000013>
+1798376011.045693 close(3</usr/lib64/python3.14/encodings>) = 0 <0.000012>
+1798376011.045773 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/aliases.py", {st_mode=S_IFREG|0644, st_size=16255, ...}, 0) = 0 <0.000013>
+1798376011.045864 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/aliases.py", {st_mode=S_IFREG|0644, st_size=16255, ...}, 0) = 0 <0.000012>
+1798376011.045926 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc> <0.000015>
+1798376011.045979 fstat(3</usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=12969, ...}) = 0 <0.000014>
+1798376011.046032 brk(0x55940f014000)   = 0x55940f014000 <0.000014>
+1798376011.046079 lseek(3</usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.046128 read(3</usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\177?\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\4\0\0\0\0\0\0\0s\234\n\0\0\200\0R\0t\0/\0R\1R\2b\1R\3R\2b\1R\4R\2b\1R\5R\2b\1R\6R\2b\1R\7R\2b\1R\10R\2b\1R\tR\2b\1R\nR\2b\1R\vR\2b\1R\fR\2b\1R\rR\2b\1R\16R\17b\1"..., 12970) = 12969 <0.000019>
+1798376011.046183 read(3</usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc>, "", 1) = 0 <0.000010>
+1798376011.046228 close(3</usr/lib64/python3.14/encodings/__pycache__/aliases.cpython-314.pyc>) = 0 <0.000011>
+1798376011.046562 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings", {st_mode=S_IFDIR|0755, st_size=2784, ...}, 0) = 0 <0.000015>
+1798376011.046626 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/utf_8.py", {st_mode=S_IFREG|0644, st_size=1005, ...}, 0) = 0 <0.000013>
+1798376011.046705 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/utf_8.py", {st_mode=S_IFREG|0644, st_size=1005, ...}, 0) = 0 <0.000012>
+1798376011.046767 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc> <0.000016>
+1798376011.046822 fstat(3</usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=2332, ...}) = 0 <0.000008>
+1798376011.046867 lseek(3</usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000007>
+1798376011.046907 read(3</usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\355\3\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0s\342\0\0\0\200\0R\0t\0^\0R\1I\1t\1]\1P\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0t\3R\fR\2\27\0l\1t\4\25\0!\0R\3\27\0R\4]\1P\n\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0004\3\0\0\0\0"..., 2333) = 2332 <0.000009>
+1798376011.046948 read(3</usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.046987 close(3</usr/lib64/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc>) = 0 <0.000012>
+1798376011.047109 rt_sigaction(SIGPIPE, {sa_handler=SIG_IGN, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047147 rt_sigaction(SIGXFSZ, {sa_handler=SIG_IGN, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047243 rt_sigaction(SIGHUP, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047278 rt_sigaction(SIGINT, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047312 rt_sigaction(SIGQUIT, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047346 rt_sigaction(SIGILL, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047380 rt_sigaction(SIGTRAP, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000009>
+1798376011.047415 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0 <0.000007>
+1798376011.047463 rt_sigaction(SIGABRT, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047498 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0 <0.000007>
+1798376011.047533 rt_sigaction(SIGBUS, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047567 rt_sigaction(SIGFPE, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000007>
+1798376011.047600 rt_sigaction(SIGKILL, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047638 rt_sigaction(SIGUSR1, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000009>
+1798376011.047681 rt_sigaction(SIGSEGV, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047725 rt_sigaction(SIGUSR2, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.047769 rt_sigaction(SIGPIPE, NULL, {sa_handler=SIG_IGN, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, 8) = 0 <0.000008>
+1798376011.047811 rt_sigaction(SIGALRM, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.047855 rt_sigaction(SIGTERM, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047899 rt_sigaction(SIGSTKFLT, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047940 rt_sigaction(SIGCHLD, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.047981 rt_sigaction(SIGCONT, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000013>
+1798376011.048030 rt_sigaction(SIGSTOP, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.048074 rt_sigaction(SIGTSTP, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048115 rt_sigaction(SIGTTIN, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048158 rt_sigaction(SIGTTOU, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048213 rt_sigaction(SIGURG, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048258 rt_sigaction(SIGXCPU, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048300 rt_sigaction(SIGXFSZ, NULL, {sa_handler=SIG_IGN, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, 8) = 0 <0.000008>
+1798376011.048342 rt_sigaction(SIGVTALRM, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048385 rt_sigaction(SIGPROF, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048426 rt_sigaction(SIGWINCH, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048469 rt_sigaction(SIGIO, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048511 rt_sigaction(SIGPWR, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000009>
+1798376011.048554 rt_sigaction(SIGSYS, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048597 rt_sigaction(SIGRT_2, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048639 rt_sigaction(SIGRT_3, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.048683 rt_sigaction(SIGRT_4, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.048729 rt_sigaction(SIGRT_5, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000013>
+1798376011.048778 rt_sigaction(SIGRT_6, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000011>
+1798376011.048821 rt_sigaction(SIGRT_7, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000011>
+1798376011.048865 rt_sigaction(SIGRT_8, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.048905 rt_sigaction(SIGRT_9, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.048943 rt_sigaction(SIGRT_10, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.048982 rt_sigaction(SIGRT_11, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000015>
+1798376011.049028 rt_sigaction(SIGRT_12, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049067 rt_sigaction(SIGRT_13, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049108 rt_sigaction(SIGRT_14, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049147 rt_sigaction(SIGRT_15, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049185 rt_sigaction(SIGRT_16, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049225 rt_sigaction(SIGRT_17, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049263 rt_sigaction(SIGRT_18, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049302 rt_sigaction(SIGRT_19, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049341 rt_sigaction(SIGRT_20, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000009>
+1798376011.049380 rt_sigaction(SIGRT_21, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049418 rt_sigaction(SIGRT_22, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049457 rt_sigaction(SIGRT_23, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049496 rt_sigaction(SIGRT_24, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049535 rt_sigaction(SIGRT_25, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049581 rt_sigaction(SIGRT_26, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049629 rt_sigaction(SIGRT_27, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000011>
+1798376011.049678 rt_sigaction(SIGRT_28, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000021>
+1798376011.049738 rt_sigaction(SIGRT_29, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000011>
+1798376011.049793 rt_sigaction(SIGRT_30, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000010>
+1798376011.049842 rt_sigaction(SIGRT_31, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000009>
+1798376011.049888 rt_sigaction(SIGRT_32, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000009>
+1798376011.049935 rt_sigaction(SIGINT, {sa_handler=0x7f4e7aea767d, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0 <0.000008>
+1798376011.049988 fstat(0</dev/pts/4<char 136:4>>, {st_mode=S_IFCHR|0600, st_rdev=makedev(0x88, 0x4), ...}) = 0 <0.000011>
+1798376011.050065 fcntl(0</dev/pts/4<char 136:4>>, F_GETFD) = 0 <0.000008>
+1798376011.050127 fstat(0</dev/pts/4<char 136:4>>, {st_mode=S_IFCHR|0600, st_rdev=makedev(0x88, 0x4), ...}) = 0 <0.000008>
+1798376011.050172 ioctl(0</dev/pts/4<char 136:4>>, TCGETS2, {c_iflag=ICRNL|IXON, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|OPOST|ONLCR, c_cflag=B38400|CS8|CREAD, c_lflag=ISIG|ICANON|ECHO|ECHOE|ECHOK|IEXTEN|ECHOCTL|ECHOKE, ...}) = 0 <0.000011>
+1798376011.050232 lseek(0</dev/pts/4<char 136:4>>, 0, SEEK_CUR) = -1 ESPIPE (Illegal seek) <0.000010>
+1798376011.050290 ioctl(0</dev/pts/4<char 136:4>>, TCGETS2, {c_iflag=ICRNL|IXON, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|OPOST|ONLCR, c_cflag=B38400|CS8|CREAD, c_lflag=ISIG|ICANON|ECHO|ECHOE|ECHOK|IEXTEN|ECHOCTL|ECHOKE, ...}) = 0 <0.000010>
+1798376011.050407 fcntl(1</dev/null<char 1:3>>, F_GETFD) = 0 <0.000012>
+1798376011.050475 fstat(1</dev/null<char 1:3>>, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0 <0.000012>
+1798376011.050528 ioctl(1</dev/null<char 1:3>>, TCGETS2, 0x7ffd20c2f2e0) = -1 ENOTTY (Inappropriate ioctl for device) <0.000011>
+1798376011.050578 brk(0x55940f03a000)   = 0x55940f03a000 <0.000015>
+1798376011.050627 lseek(1</dev/null<char 1:3>>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.050672 ioctl(1</dev/null<char 1:3>>, TCGETS2, 0x7ffd20c2f590) = -1 ENOTTY (Inappropriate ioctl for device) <0.000010>
+1798376011.050723 lseek(1</dev/null<char 1:3>>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.050766 fcntl(2</dev/null<char 1:3>>, F_GETFD) = 0 <0.000010>
+1798376011.050812 fstat(2</dev/null<char 1:3>>, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0 <0.000010>
+1798376011.050859 ioctl(2</dev/null<char 1:3>>, TCGETS2, 0x7ffd20c2f2e0) = -1 ENOTTY (Inappropriate ioctl for device) <0.000010>
+1798376011.050906 lseek(2</dev/null<char 1:3>>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.050949 ioctl(2</dev/null<char 1:3>>, TCGETS2, 0x7ffd20c2f590) = -1 ENOTTY (Inappropriate ioctl for device) <0.000010>
+1798376011.050997 lseek(2</dev/null<char 1:3>>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.051187 brk(0x55940f05b000)   = 0x55940f05b000 <0.000013>
+1798376011.052859 brk(0x55940f07c000)   = 0x55940f07c000 <0.000017>
+1798376011.053707 newfstatat(AT_FDCWD</home/demo>, "/usr/bin/pyvenv.cfg", 0x7ffd20c2e570, 0) = -1 ENOENT (No such file or directory) <0.000024>
+1798376011.053803 newfstatat(AT_FDCWD</home/demo>, "/usr/pyvenv.cfg", 0x7ffd20c2e570, 0) = -1 ENOENT (No such file or directory) <0.000011>
+1798376011.053875 geteuid()             = 1000 <0.000011>
+1798376011.053927 getuid()              = 1000 <0.000011>
+1798376011.053979 getegid()             = 1000 <0.000018>
+1798376011.054039 getgid()              = 1000 <0.000011>
+1798376011.054117 newfstatat(AT_FDCWD</home/demo>, "/home/demo/.local/lib/python3.14/site-packages", 0x7ffd20c2e8b0, 0) = -1 ENOENT (No such file or directory) <0.000014>
+1798376011.054199 newfstatat(AT_FDCWD</home/demo>, "/usr/local/lib64/python3.14/site-packages", 0x7ffd20c2e8b0, 0) = -1 ENOENT (No such file or directory) <0.000013>
+1798376011.054264 newfstatat(AT_FDCWD</home/demo>, "/usr/local/lib/python3.14/site-packages", 0x7ffd20c2e8b0, 0) = -1 ENOENT (No such file or directory) <0.000013>
+1798376011.054327 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000014>
+1798376011.054410 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib64/python3.14/site-packages> <0.000018>
+1798376011.054496 fstat(3</usr/lib64/python3.14/site-packages>, {st_mode=S_IFDIR|0755, st_size=3714, ...}) = 0 <0.000011>
+1798376011.054564 getdents64(3</usr/lib64/python3.14/site-packages>, 0x55940f068660 /* 105 entries */, 32768) = 4328 <0.000035>
+1798376011.054670 getdents64(3</usr/lib64/python3.14/site-packages>, 0x55940f068660 /* 0 entries */, 32768) = 0 <0.000012>
+1798376011.054733 close(3</usr/lib64/python3.14/site-packages>) = 0 <0.000013>
+1798376011.054803 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000019>
+1798376011.054883 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib/python3.14/site-packages> <0.000014>
+1798376011.054953 fstat(3</usr/lib/python3.14/site-packages>, {st_mode=S_IFDIR|0755, st_size=5344, ...}) = 0 <0.000011>
+1798376011.055026 getdents64(3</usr/lib/python3.14/site-packages>, 0x55940f068660 /* 164 entries */, 32768) = 6536 <0.000045>
+1798376011.055139 getdents64(3</usr/lib/python3.14/site-packages>, 0x55940f068660 /* 0 entries */, 32768) = 0 <0.000012>
+1798376011.055203 close(3</usr/lib/python3.14/site-packages>) = 0 <0.000011>
+1798376011.055267 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth", {st_mode=S_IFREG|0644, st_size=462, ...}, AT_SYMLINK_NOFOLLOW) = 0 <0.000010>
+1798376011.055316 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth", O_RDONLY|O_CLOEXEC) = 3</usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth> <0.000010>
+1798376011.055361 fstat(3</usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth>, {st_mode=S_IFREG|0644, st_size=462, ...}) = 0 <0.000008>
+1798376011.055403 brk(0x55940f0a9000)   = 0x55940f0a9000 <0.000011>
+1798376011.055482 lseek(3</usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth>, 0, SEEK_CUR) = 0 <0.000013>
+1798376011.055571 read(3</usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth>, "import sys, types, os;p = os.path.join(sys._getframe(1).f_locals['sitedir'], *('paste',));importlib = __import__('importlib.util"..., 463) = 462 <0.000010>
+1798376011.055620 read(3</usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth>, "", 1) = 0 <0.000008>
+1798376011.055663 close(3</usr/lib/python3.14/site-packages/Paste-3.10.1-py3.14-nspkg.pth>) = 0 <0.000009>
+1798376011.055738 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings", {st_mode=S_IFDIR|0755, st_size=2784, ...}, 0) = 0 <0.000012>
+1798376011.055794 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/utf_8_sig.py", {st_mode=S_IFREG|0644, st_size=4133, ...}, 0) = 0 <0.000009>
+1798376011.055861 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/utf_8_sig.py", {st_mode=S_IFREG|0644, st_size=4133, ...}, 0) = 0 <0.000009>
+1798376011.055910 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc> <0.000012>
+1798376011.055960 fstat(3</usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=6910, ...}) = 0 <0.000008>
+1798376011.056006 lseek(3</usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.056051 read(3</usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj%\20\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0s\324\0\0\0\200\0R\0t\0^\0R\1I\1t\1R\rR\2\27\0l\1t\2R\rR\3\27\0l\1t\3\25\0!\0R\4\27\0R\5]\1P\10\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0004\3\0\0\0\0\0\0t\4\25\0!\0R\6\27\0R\7"..., 6911) = 6910 <0.000011>
+1798376011.056095 read(3</usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.056140 close(3</usr/lib64/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc>) = 0 <0.000008>
+1798376011.056517 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000012>
+1798376011.056571 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/types.py", {st_mode=S_IFREG|0644, st_size=11464, ...}, 0) = 0 <0.000009>
+1798376011.056631 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/types.py", {st_mode=S_IFREG|0644, st_size=11464, ...}, 0) = 0 <0.000009>
+1798376011.056676 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/types.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/types.cpython-314.pyc> <0.000012>
+1798376011.056723 fstat(3</usr/lib64/python3.14/__pycache__/types.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=15627, ...}) = 0 <0.000008>
+1798376011.056777 lseek(3</usr/lib64/python3.14/__pycache__/types.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.056820 read(3</usr/lib64/python3.14/__pycache__/types.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\310,\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\0\0\0\0s\256\4\0\0\200\0R\0t\0\33\0^\0R\1I\0015\2\37\0R\27R\f\27\0l\1t;R\r\27\0t<R\30R\16\27\0l\1t=R\17\27\0t>R\20\27\0t?\25\0!\0R\21\27\0R\0224\2\0\0\0\0\0\0t@\25\0!\0R\23\27\0R\24"..., 15628) = 15627 <0.000015>
+1798376011.056868 read(3</usr/lib64/python3.14/__pycache__/types.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.056907 close(3</usr/lib64/python3.14/__pycache__/types.cpython-314.pyc>) = 0 <0.000008>
+1798376011.057305 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000011>
+1798376011.057355 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__init__.cpython-314-x86_64-linux-gnu.so", 0x7ffd20c2d5f0, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.057401 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__init__.abi3.so", 0x7ffd20c2d5f0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.057443 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__init__.so", 0x7ffd20c2d5f0, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.057483 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__init__.py", {st_mode=S_IFREG|0644, st_size=4767, ...}, 0) = 0 <0.000009>
+1798376011.057541 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__init__.py", {st_mode=S_IFREG|0644, st_size=4767, ...}, 0) = 0 <0.000009>
+1798376011.057586 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc> <0.000012>
+1798376011.057637 fstat(3</usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=4617, ...}) = 0 <0.000009>
+1798376011.057681 lseek(3</usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.057733 read(3</usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\237\22\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0s8\2\0\0\200\0R\0t\0.\0R\16O\1t\1^\0R\1I\2t\2^\0R\1I\3t\3\33\0^\0R\1I\4t\5R\2]\5n\6\0\0\0\0\0\0\0\0R\3]\5n\7\0\0\0\0\0\0\0\0\33\0]\10P\23\0\0\0\0\0\0\0\0\0\0\0\0"..., 4618) = 4617 <0.000014>
+1798376011.057785 read(3</usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc>, "", 1) = 0 <0.000012>
+1798376011.057836 close(3</usr/lib64/python3.14/importlib/__pycache__/__init__.cpython-314.pyc>) = 0 <0.000014>
+1798376011.058125 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib", {st_mode=S_IFDIR|0755, st_size=250, ...}, 0) = 0 <0.000016>
+1798376011.058189 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib", {st_mode=S_IFDIR|0755, st_size=250, ...}, 0) = 0 <0.000012>
+1798376011.058253 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib", {st_mode=S_IFDIR|0755, st_size=250, ...}, 0) = 0 <0.000012>
+1798376011.058306 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib64/python3.14/importlib> <0.000017>
+1798376011.058363 fstat(3</usr/lib64/python3.14/importlib>, {st_mode=S_IFDIR|0755, st_size=250, ...}) = 0 <0.000010>
+1798376011.058412 getdents64(3</usr/lib64/python3.14/importlib>, 0x55940f07bcf0 /* 14 entries */, 32768) = 456 <0.000022>
+1798376011.058470 getdents64(3</usr/lib64/python3.14/importlib>, 0x55940f07bcf0 /* 0 entries */, 32768) = 0 <0.000013>
+1798376011.058516 close(3</usr/lib64/python3.14/importlib>) = 0 <0.000012>
+1798376011.058574 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/_abc.py", {st_mode=S_IFREG|0644, st_size=1354, ...}, 0) = 0 <0.000013>
+1798376011.058654 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/_abc.py", {st_mode=S_IFREG|0644, st_size=1354, ...}, 0) = 0 <0.000012>
+1798376011.058709 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc> <0.000015>
+1798376011.058760 fstat(3</usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=1667, ...}) = 0 <0.000008>
+1798376011.058802 lseek(3</usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.058841 read(3</usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sjJ\5\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\0\0\0\0sJ\0\0\0\200\0R\0t\0^\1R\1I\1H\2t\2\37\0^\0R\2I\3t\3\25\0!\0R\3\27\0R\4]\3P\10\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0R\0057\3\0\0\0\0\0\0t\5R\2#\0)\6z>Subset o"..., 1668) = 1667 <0.000009>
+1798376011.058882 read(3</usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.058921 close(3</usr/lib64/python3.14/importlib/__pycache__/_abc.cpython-314.pyc>) = 0 <0.000008>
+1798376011.059137 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000011>
+1798376011.059185 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000009>
+1798376011.059235 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000009>
+1798376011.059276 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib/python3.14/site-packages> <0.000011>
+1798376011.059322 fstat(3</usr/lib/python3.14/site-packages>, {st_mode=S_IFDIR|0755, st_size=5344, ...}) = 0 <0.000008>
+1798376011.059364 getdents64(3</usr/lib/python3.14/site-packages>, 0x55940f07d710 /* 164 entries */, 32768) = 6536 <0.000049>
+1798376011.059469 getdents64(3</usr/lib/python3.14/site-packages>, 0x55940f07d710 /* 0 entries */, 32768) = 0 <0.000009>
+1798376011.059508 close(3</usr/lib/python3.14/site-packages>) = 0 <0.000009>
+1798376011.059558 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/paste/__init__.cpython-314-x86_64-linux-gnu.so", 0x7ffd20c2e2f0, 0) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.059603 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/paste/__init__.abi3.so", 0x7ffd20c2e2f0, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.059645 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/paste/__init__.so", 0x7ffd20c2e2f0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.059684 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/paste/__init__.py", 0x7ffd20c2e2f0, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.059724 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/paste/__init__.pyc", 0x7ffd20c2e2f0, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.059763 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/paste", {st_mode=S_IFDIR|0755, st_size=786, ...}, 0) = 0 <0.000009>
+1798376011.059845 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/abrt3.pth", {st_mode=S_IFREG|0644, st_size=31, ...}, AT_SYMLINK_NOFOLLOW) = 0 <0.000009>
+1798376011.059893 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/abrt3.pth", O_RDONLY|O_CLOEXEC) = 3</usr/lib/python3.14/site-packages/abrt3.pth> <0.000015>
+1798376011.059947 fstat(3</usr/lib/python3.14/site-packages/abrt3.pth>, {st_mode=S_IFREG|0644, st_size=31, ...}) = 0 <0.000008>
+1798376011.059991 lseek(3</usr/lib/python3.14/site-packages/abrt3.pth>, 0, SEEK_CUR) = 0 <0.000009>
+1798376011.060039 read(3</usr/lib/python3.14/site-packages/abrt3.pth>, "import abrt_exception_handler3\n", 32) = 31 <0.000009>
+1798376011.060082 read(3</usr/lib/python3.14/site-packages/abrt3.pth>, "", 1) = 0 <0.000008>
+1798376011.060122 close(3</usr/lib/python3.14/site-packages/abrt3.pth>) = 0 <0.000008>
+1798376011.060217 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.060270 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000010>
+1798376011.060316 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000009>
+1798376011.060361 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000009>
+1798376011.060402 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib64/python3.14/lib-dynload> <0.000012>
+1798376011.060448 fstat(3</usr/lib64/python3.14/lib-dynload>, {st_mode=S_IFDIR|0755, st_size=5026, ...}) = 0 <0.000008>
+1798376011.060491 getdents64(3</usr/lib64/python3.14/lib-dynload>, 0x55940f07ff30 /* 65 entries */, 32768) = 4080 <0.000028>
+1798376011.060563 getdents64(3</usr/lib64/python3.14/lib-dynload>, 0x55940f07ff30 /* 0 entries */, 32768) = 0 <0.000009>
+1798376011.060603 close(3</usr/lib64/python3.14/lib-dynload>) = 0 <0.000009>
+1798376011.060651 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000009>
+1798376011.060694 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000009>
+1798376011.060738 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000009>
+1798376011.060779 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</usr/lib64/python3.14/site-packages> <0.000010>
+1798376011.060824 fstat(3</usr/lib64/python3.14/site-packages>, {st_mode=S_IFDIR|0755, st_size=3714, ...}) = 0 <0.000008>
+1798376011.060864 getdents64(3</usr/lib64/python3.14/site-packages>, 0x55940f07ff30 /* 105 entries */, 32768) = 4328 <0.000029>
+1798376011.060939 getdents64(3</usr/lib64/python3.14/site-packages>, 0x55940f07ff30 /* 0 entries */, 32768) = 0 <0.000009>
+1798376011.060978 close(3</usr/lib64/python3.14/site-packages>) = 0 <0.000013>
+1798376011.061036 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000009>
+1798376011.061082 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/abrt_exception_handler3.py", {st_mode=S_IFREG|0644, st_size=6815, ...}, 0) = 0 <0.000010>
+1798376011.061144 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/abrt_exception_handler3.py", {st_mode=S_IFREG|0644, st_size=6815, ...}, 0) = 0 <0.000009>
+1798376011.061190 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc> <0.000013>
+1798376011.061238 fstat(3</usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=7966, ...}) = 0 <0.000008>
+1798376011.061288 lseek(3</usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.061328 read(3</usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc>, "+\16\r\n\0\0\0\0\0\332oj\237\32\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\4\0\0\0\0\0\0\0s\266\0\0\0\200\0R\0t\0^\0R\1I\1t\1R\2\27\0t\2R\3\27\0t\3R\4\27\0t\4R\5\27\0t\5R\6\27\0t\6R\7\27\0t\7\33\0]\7!\0004\0\0\0\0\0\0\0\37\0]\nR\108X\0\0d\36\0\0\34\0^\1^\0,\v"..., 7967) = 7966 <0.000011>
+1798376011.061372 read(3</usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.061414 close(3</usr/lib/python3.14/site-packages/__pycache__/abrt_exception_handler3.cpython-314.pyc>) = 0 <0.000008>
+1798376011.061520 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/distutils-precedence.pth", {st_mode=S_IFREG|0644, st_size=151, ...}, AT_SYMLINK_NOFOLLOW) = 0 <0.000011>
+1798376011.061569 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/distutils-precedence.pth", O_RDONLY|O_CLOEXEC) = 3</usr/lib/python3.14/site-packages/distutils-precedence.pth> <0.000010>
+1798376011.061615 fstat(3</usr/lib/python3.14/site-packages/distutils-precedence.pth>, {st_mode=S_IFREG|0644, st_size=151, ...}) = 0 <0.000008>
+1798376011.061657 lseek(3</usr/lib/python3.14/site-packages/distutils-precedence.pth>, 0, SEEK_CUR) = 0 <0.000007>
+1798376011.061696 read(3</usr/lib/python3.14/site-packages/distutils-precedence.pth>, "import os; var = 'SETUPTOOLS_USE_DISTUTILS'; enabled = os.environ.get(var, 'local') == 'local'; enabled and __import__('_distuti"..., 152) = 151 <0.000009>
+1798376011.061737 read(3</usr/lib/python3.14/site-packages/distutils-precedence.pth>, "", 1) = 0 <0.000007>
+1798376011.061776 close(3</usr/lib/python3.14/site-packages/distutils-precedence.pth>) = 0 <0.000008>
+1798376011.061934 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000011>
+1798376011.061986 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000012>
+1798376011.062038 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000009>
+1798376011.062083 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000009>
+1798376011.062126 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/_distutils_hack/__init__.cpython-314-x86_64-linux-gnu.so", 0x7ffd20c2dc70, 0) = -1 ENOENT (No such file or directory) <0.000010>
+1798376011.062173 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/_distutils_hack/__init__.abi3.so", 0x7ffd20c2dc70, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.062216 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/_distutils_hack/__init__.so", 0x7ffd20c2dc70, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.062257 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/_distutils_hack/__init__.py", {st_mode=S_IFREG|0644, st_size=6755, ...}, 0) = 0 <0.000011>
+1798376011.062320 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/_distutils_hack/__init__.py", {st_mode=S_IFREG|0644, st_size=6755, ...}, 0) = 0 <0.000009>
+1798376011.062364 openat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc> <0.000014>
+1798376011.062417 fstat(3</usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=11625, ...}) = 0 <0.000008>
+1798376011.062459 lseek(3</usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.062512 read(3</usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc>, "+\16\r\n\0\0\0\0\0_\257ic\32\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\0\0\0\0s\22\1\0\0\200\0^\0R\1I\0t\0^\0R\1I\1t\1R\2t\2R\3\27\0t\3R\4\27\0t\4R\5\27\0t\5R\6\27\0t\6R\7\27\0t\7\25\0!\0R\10\27\0R\t4\2\0\0\0\0\0\0t\10\25\0!\0R\n\27\0R\v4\2\0\0"..., 11626) = 11625 <0.000020>
+1798376011.062566 read(3</usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.062606 close(3</usr/lib/python3.14/site-packages/_distutils_hack/__pycache__/__init__.cpython-314.pyc>) = 0 <0.000009>
+1798376011.062823 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.062873 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000009>
+1798376011.062918 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000009>
+1798376011.062961 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000009>
+1798376011.063077 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000015>
+1798376011.063206 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000010>
+1798376011.063269 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000009>
+1798376011.063316 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000009>
+1798376011.063557 getcwd("/home/demo", 1024) = 13 <0.000016>
+1798376011.063616 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000017>
+1798376011.063694 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000012>
+1798376011.063761 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000013>
+1798376011.063815 openat(AT_FDCWD</home/demo>, "/home/demo", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</home/demo> <0.000018>
+1798376011.063873 fstat(3</home/demo>, {st_mode=S_IFDIR|0700, st_size=2742, ...}) = 0 <0.000011>
+1798376011.063920 getdents64(3</home/demo>, 0x55940f07ff30 /* 111 entries */, 32768) = 3984 <0.000053>
+1798376011.064057 getdents64(3</home/demo>, 0x55940f07ff30 /* 0 entries */, 32768) = 0 <0.000014>
+1798376011.064105 close(3</home/demo>) = 0 <0.000013>
+1798376011.064177 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000013>
+1798376011.064236 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/linecache.py", {st_mode=S_IFREG|0644, st_size=8044, ...}, 0) = 0 <0.000013>
+1798376011.064323 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/linecache.py", {st_mode=S_IFREG|0644, st_size=8044, ...}, 0) = 0 <0.000012>
+1798376011.064381 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc> <0.000018>
+1798376011.064438 fstat(3</usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=9496, ...}) = 0 <0.000009>
+1798376011.064483 lseek(3</usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.064524 read(3</usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sjl\37\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0sr\0\0\0\200\0R\0t\0.\0R\16O\1t\1/\0t\2/\0t\3R\1\27\0t\4R\17R\3\27\0l\1t\5R\17R\4\27\0l\1t\6R\5\27\0t\7R\6\27\0t\10R\7\27\0t\tR\10\27\0t\nR\17R\t\27\0l\1t\vR\17R\n"..., 9497) = 9496 <0.000011>
+1798376011.064574 read(3</usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.064619 close(3</usr/lib64/python3.14/__pycache__/linecache.cpython-314.pyc>) = 0 <0.000009>
+1798376011.064758 getcwd("/home/demo", 1024) = 13 <0.000009>
+1798376011.064799 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.064849 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.064893 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/subprocess.py", {st_mode=S_IFREG|0644, st_size=90732, ...}, 0) = 0 <0.000009>
+1798376011.064955 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/subprocess.py", {st_mode=S_IFREG|0644, st_size=90732, ...}, 0) = 0 <0.000009>
+1798376011.065000 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc> <0.000013>
+1798376011.065083 fstat(3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=84629, ...}) = 0 <0.000008>
+1798376011.065130 lseek(3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.065171 lseek(3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.065209 brk(0x55940f0d5000)   = 0x55940f0d5000 <0.000012>
+1798376011.065249 read(3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sjlb\1\0c\0\0\0\0\0\0\0\0\0\0\0\0\10\0\0\0\0\0\0\0s\276\3\0\0\200\0R\0t\0^\0R\1I\1t\1^\0R\1I\2t\2^\0R\1I\3t\3^\0R\1I\4t\4^\0R\1I\5t\5^\0R\1I\6t\6^\0R\1I\7t\7^\0R\1I\10t\10^\0R\1I\tt\t^\0R\1I\nt\n"..., 84630) = 84629 <0.000043>
+1798376011.065326 read(3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.065365 close(3</usr/lib64/python3.14/__pycache__/subprocess.cpython-314.pyc>) = 0 <0.000009>
+1798376011.065664 brk(0x55940f0ad000)   = 0x55940f0ad000 <0.000021>
+1798376011.065930 getcwd("/home/demo", 1024) = 13 <0.000010>
+1798376011.065968 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.066026 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.066071 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/locale.py", {st_mode=S_IFREG|0644, st_size=87190, ...}, 0) = 0 <0.000009>
+1798376011.066130 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/locale.py", {st_mode=S_IFREG|0644, st_size=87190, ...}, 0) = 0 <0.000009>
+1798376011.066175 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc> <0.000011>
+1798376011.066222 fstat(3</usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=65533, ...}) = 0 <0.000008>
+1798376011.066263 brk(0x55940f0cf000)   = 0x55940f0cf000 <0.000010>
+1798376011.066301 lseek(3</usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.066343 read(3</usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\226T\1\0c\0\0\0\0\0\0\0\0\0\0\0\0\37\0\0\0\0\0\0\0s\356*\0\0\200\0R\0t\0^\0R\1I\1t\1^\0R\1I\2t\2^\0R\1I\3t\2^\0R\1I\4t\4^\0R\2I\5H\6t\7\37\0^\0R\1I\10t\10.\0E\6R\203O\1t\tR\5\27\0t\nR\6\27\0t\v\33\0^\0R\7"..., 65534) = 65533 <0.000042>
+1798376011.066418 read(3</usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.066458 close(3</usr/lib64/python3.14/__pycache__/locale.cpython-314.pyc>) = 0 <0.000009>
+1798376011.066830 getcwd("/home/demo", 1024) = 13 <0.000009>
+1798376011.066868 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.066917 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000015>
+1798376011.066982 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/functools.py", {st_mode=S_IFREG|0644, st_size=43564, ...}, 0) = 0 <0.000016>
+1798376011.067048 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/functools.py", {st_mode=S_IFREG|0644, st_size=43564, ...}, 0) = 0 <0.000009>
+1798376011.067093 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc> <0.000011>
+1798376011.067140 fstat(3</usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=47005, ...}) = 0 <0.000008>
+1798376011.067181 lseek(3</usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000007>
+1798376011.067225 read(3</usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj,\252\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\v\0\0\0\0\0\0\0s:\3\0\0\200\0R\0t\0.\0R=O\1t\1^\0R\5I\2H\3t\3\37\0^\0R\6I\4H\5t\5\37\0^\0R\7I\6H\7t\7\37\0^\0R\10I\10H\tt\t\37\0^\0R\tI\nH\vt\vH\ft\fH\rt\rH\16t\16\37\0"..., 47006) = 47005 <0.000027>
+1798376011.067284 read(3</usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc>, "", 1) = 0 <0.000007>
+1798376011.067323 close(3</usr/lib64/python3.14/__pycache__/functools.cpython-314.pyc>) = 0 <0.000008>
+1798376011.067439 mmap(NULL, 1048576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e6ca00000 <0.000014>
+1798376011.067627 getcwd("/home/demo", 1024) = 13 <0.000008>
+1798376011.067665 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.067713 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.067756 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/collections/__init__.cpython-314-x86_64-linux-gnu.so", 0x7ffd20c2cb50, 0) = -1 ENOENT (No such file or directory) <0.000009>
+1798376011.067803 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/collections/__init__.abi3.so", 0x7ffd20c2cb50, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.067845 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/collections/__init__.so", 0x7ffd20c2cb50, 0) = -1 ENOENT (No such file or directory) <0.000008>
+1798376011.067886 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/collections/__init__.py", {st_mode=S_IFREG|0644, st_size=53021, ...}, 0) = 0 <0.000009>
+1798376011.067961 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/collections/__init__.py", {st_mode=S_IFREG|0644, st_size=53021, ...}, 0) = 0 <0.000013>
+1798376011.068039 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc> <0.000041>
+1798376011.068119 fstat(3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=70379, ...}) = 0 <0.000008>
+1798376011.068173 lseek(3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.068219 lseek(3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000010>
+1798376011.068262 brk(0x55940f0f1000)   = 0x55940f0f1000 <0.000014>
+1798376011.068310 read(3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\35\317\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\0\0\0\0sX\3\0\0\200\0R\0t\0.\0R,O\1t\1^\0R\7I\2t\2^\0R\7I\3t\4]\2]\4P\n\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0R\10&\0\0\0]\2t\6^\0R\tI\7H\10t\t\37\0^\0R\nI\7H\nt\v"..., 70380) = 70379 <0.000044>
+1798376011.068389 read(3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.068430 close(3</usr/lib64/python3.14/collections/__pycache__/__init__.cpython-314.pyc>) = 0 <0.000009>
+1798376011.068750 brk(0x55940f0c4000)   = 0x55940f0c4000 <0.000024>
+1798376011.068935 getcwd("/home/demo", 1024) = 13 <0.000010>
+1798376011.068973 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.069028 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.069077 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/keyword.py", {st_mode=S_IFREG|0644, st_size=1073, ...}, 0) = 0 <0.000010>
+1798376011.069142 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/keyword.py", {st_mode=S_IFREG|0644, st_size=1073, ...}, 0) = 0 <0.000009>
+1798376011.069190 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc> <0.000012>
+1798376011.069237 fstat(3</usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=1533, ...}) = 0 <0.000008>
+1798376011.069279 brk(0x55940f0ea000)   = 0x55940f0ea000 <0.000010>
+1798376011.069317 lseek(3</usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.069359 read(3</usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj1\4\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\0\0\0\0s\362\0\0\0\200\0R\0t\0.\0R%O\1t\1.\0R\1N\1R\2N\1R\3N\1R\4N\1R\5N\1R\6N\1R\7N\1R\10N\1R\tN\1R\nN\1R\vN\1R\fN\1R\rN\1R\16N\1R\17N\1R\20N\1R\21N\1R\22"..., 1534) = 1533 <0.000009>
+1798376011.069401 read(3</usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.069444 close(3</usr/lib64/python3.14/__pycache__/keyword.cpython-314.pyc>) = 0 <0.000009>
+1798376011.069576 getcwd("/home/demo", 1024) = 13 <0.000009>
+1798376011.069615 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.069666 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.069712 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/operator.py", {st_mode=S_IFREG|0644, st_size=11158, ...}, 0) = 0 <0.000009>
+1798376011.069770 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/operator.py", {st_mode=S_IFREG|0644, st_size=11158, ...}, 0) = 0 <0.000009>
+1798376011.069815 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc> <0.000012>
+1798376011.069862 fstat(3</usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=18447, ...}) = 0 <0.000008>
+1798376011.069903 lseek(3</usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000007>
+1798376011.069946 read(3</usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\226+\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\4\0\0\0\0\0\0\0sj\3\0\0\200\0R\0t\0.\0R\1N\1R\2N\1R\3N\1R\4N\1R\5N\1R\6N\1R\7N\1R\10N\1R\tN\1R\nN\1R\vN\1R\fN\1R\rN\1R\16N\1R\17N\1R\20N\1R\21N\1R\22N\1R\23N\1R\24"..., 18448) = 18447 <0.000016>
+1798376011.069996 read(3</usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc>, "", 1) = 0 <0.000009>
+1798376011.070056 close(3</usr/lib64/python3.14/__pycache__/operator.cpython-314.pyc>) = 0 <0.000013>
+1798376011.070131 mmap(NULL, 208896, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4e7aab3000 <0.000018>
+1798376011.070875 getcwd("/home/demo", 1024) = 13 <0.000011>
+1798376011.070917 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.070975 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.071028 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/reprlib.py", {st_mode=S_IFREG|0644, st_size=8064, ...}, 0) = 0 <0.000010>
+1798376011.071096 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/reprlib.py", {st_mode=S_IFREG|0644, st_size=8064, ...}, 0) = 0 <0.000009>
+1798376011.071154 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc> <0.000014>
+1798376011.071203 fstat(3</usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=11481, ...}) = 0 <0.000008>
+1798376011.071246 lseek(3</usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.071286 read(3</usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\200\37\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\4\0\0\0\0\0\0\0s|\0\0\0\200\0R\0t\0.\0R\10O\1t\1^\0R\2I\2t\2^\0R\3I\3H\4t\4\37\0^\0R\4I\5H\6t\6\37\0R\tR\5\27\0l\1t\7\25\0!\0R\6\27\0R\0014\2\0\0\0\0\0\0t\10R\7\27\0t\t]\10!\0"..., 11482) = 11481 <0.000011>
+1798376011.071330 read(3</usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.071370 close(3</usr/lib64/python3.14/__pycache__/reprlib.cpython-314.pyc>) = 0 <0.000009>
+1798376011.072356 getcwd("/home/demo", 1024) = 13 <0.000011>
+1798376011.072429 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.072494 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.072547 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/signal.py", {st_mode=S_IFREG|0644, st_size=2495, ...}, 0) = 0 <0.000011>
+1798376011.072616 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/signal.py", {st_mode=S_IFREG|0644, st_size=2495, ...}, 0) = 0 <0.000009>
+1798376011.072664 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc> <0.000013>
+1798376011.072716 fstat(3</usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=4371, ...}) = 0 <0.000008>
+1798376011.072766 lseek(3</usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.072809 read(3</usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\277\t\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0s,\2\0\0\200\0^\0R\1I\0t\0^\0R\2I\0005\2\37\0^\0R\3I\1H\2t\3\37\0]\4!\0004\0\0\0\0\0\0\0t\5]\3P\f\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0!\0R\4]\7R\5\27\0004\3\0\0\0\0\0\0"..., 4372) = 4371 <0.000012>
+1798376011.072854 read(3</usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.072894 close(3</usr/lib64/python3.14/__pycache__/signal.cpython-314.pyc>) = 0 <0.000009>
+1798376011.073023 getcwd("/home/demo", 1024) = 13 <0.000008>
+1798376011.073062 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000009>
+1798376011.073114 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.073163 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/enum.py", {st_mode=S_IFREG|0644, st_size=85450, ...}, 0) = 0 <0.000011>
+1798376011.073228 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/enum.py", {st_mode=S_IFREG|0644, st_size=85450, ...}, 0) = 0 <0.000009>
+1798376011.073275 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc> <0.000014>
+1798376011.073326 fstat(3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=87296, ...}) = 0 <0.000008>
+1798376011.073369 lseek(3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.073408 lseek(3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000009>
+1798376011.073460 read(3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\312M\1\0c\0\0\0\0\0\0\0\0\0\0\0\0\t\0\0\0\0\0\0\0s\340\2\0\0\200\0^\0R\1I\0t\0^\0R\1I\1t\2^\0R\2I\3H\4t\4H\5t\5\37\0.\0RAO\1t\6R\1;\1t\7;\1t\10;\1t\t;\1t\nt\v\25\0!\0R\22\27\0R\17]\f4\3\0\0\0\0\0\0t\r\25\0"..., 87297) = 87296 <0.000103>
+1798376011.073620 read(3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc>, "", 1) = 0 <0.000010>
+1798376011.073684 close(3</usr/lib64/python3.14/__pycache__/enum.cpython-314.pyc>) = 0 <0.000010>
+1798376011.075278 getcwd("/home/demo", 1024) = 13 <0.000012>
+1798376011.075345 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.075409 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.075460 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/threading.py", {st_mode=S_IFREG|0644, st_size=56923, ...}, 0) = 0 <0.000012>
+1798376011.075532 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/threading.py", {st_mode=S_IFREG|0644, st_size=56923, ...}, 0) = 0 <0.000009>
+1798376011.075582 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc> <0.000018>
+1798376011.075638 fstat(3</usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=65522, ...}) = 0 <0.000008>
+1798376011.075683 lseek(3</usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.075723 brk(0x55940f10b000)   = 0x55940f10b000 <0.000017>
+1798376011.075773 read(3</usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj[\336\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0sd\5\0\0\200\0R\0t\0^\0R\1I\1t\2^\0R\1I\3t\4^\0R\1I\5t\5^\0R\1I\6t\6^\0R\2I\7H\10t\t\37\0^\0R\3I\nH\vt\v\37\0^\0R\4I\fH\rt\16\37\0\33\0^\0R\5I\17H\20t\21"..., 65523) = 65522 <0.000058>
+1798376011.075866 read(3</usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.075908 close(3</usr/lib64/python3.14/__pycache__/threading.cpython-314.pyc>) = 0 <0.000008>
+1798376011.076360 brk(0x55940f0e1000)   = 0x55940f0e1000 <0.000040>
+1798376011.076505 getcwd("/home/demo", 1024) = 13 <0.000010>
+1798376011.076556 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000011>
+1798376011.076627 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000011>
+1798376011.076691 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/_weakrefset.py", {st_mode=S_IFREG|0644, st_size=3962, ...}, 0) = 0 <0.000014>
+1798376011.076768 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/_weakrefset.py", {st_mode=S_IFREG|0644, st_size=3962, ...}, 0) = 0 <0.000009>
+1798376011.076819 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc> <0.000012>
+1798376011.076867 fstat(3</usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=8825, ...}) = 0 <0.000008>
+1798376011.076911 lseek(3</usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.076952 brk(0x55940f103000)   = 0x55940f103000 <0.000010>
+1798376011.076992 read(3</usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sjz\17\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\4\0\0\0\0\0\0\0s8\0\0\0\200\0^\0R\1I\0H\1t\1\37\0^\0R\2I\2H\3t\3\37\0R\3.\1t\4\25\0!\0R\4\27\0R\0034\2\0\0\0\0\0\0t\5R\5#\0)\6\351\0\0\0\0\251\1\332\3ref)\1\332\fGenericAlias"..., 8826) = 8825 <0.000014>
+1798376011.077107 read(3</usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc>, "", 1) = 0 <0.000017>
+1798376011.077213 close(3</usr/lib64/python3.14/__pycache__/_weakrefset.cpython-314.pyc>) = 0 <0.000015>
+1798376011.077364 brk(0x55940f0e1000)   = 0x55940f0e1000 <0.000023>
+1798376011.077658 gettid()              = 33726 <0.000015>
+1798376011.077767 getcwd("/home/demo", 1024) = 13 <0.000015>
+1798376011.077862 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000016>
+1798376011.077963 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000014>
+1798376011.078037 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/warnings.py", {st_mode=S_IFREG|0644, st_size=1966, ...}, 0) = 0 <0.000010>
+1798376011.078382 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/warnings.py", {st_mode=S_IFREG|0644, st_size=1966, ...}, 0) = 0 <0.000013>
+1798376011.078434 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc> <0.000013>
+1798376011.078483 fstat(3</usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=2498, ...}) = 0 <0.000008>
+1798376011.078526 brk(0x55940f106000)   = 0x55940f106000 <0.000011>
+1798376011.078567 lseek(3</usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.078611 read(3</usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\256\7\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\4\0\0\0\0\0\0\0s\270\1\0\0\200\0^\0R\1I\0t\0.\0R\10O\1t\1^\0R\2I\2H\3t\3H\4t\4H\5t\5H\6t\6H\7t\7H\10t\10H\tt\tH\nt\nH\vt\vH\ft\fH\rt\rH\16t\16H\17t\17H\20t\20H\21t\21H\22"..., 2499) = 2498 <0.000009>
+1798376011.078653 read(3</usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.078694 close(3</usr/lib64/python3.14/__pycache__/warnings.cpython-314.pyc>) = 0 <0.000010>
+1798376011.078790 getcwd("/home/demo", 1024) = 13 <0.000008>
+1798376011.078827 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000009>
+1798376011.078877 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.078924 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/_py_warnings.py", {st_mode=S_IFREG|0644, st_size=30631, ...}, 0) = 0 <0.000010>
+1798376011.078986 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/_py_warnings.py", {st_mode=S_IFREG|0644, st_size=30631, ...}, 0) = 0 <0.000017>
+1798376011.079040 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc> <0.000012>
+1798376011.079088 fstat(3</usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=36901, ...}) = 0 <0.000008>
+1798376011.079130 lseek(3</usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.079174 read(3</usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\247w\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0sP\2\0\0\200\0R\0t\0^\0R\1I\1t\1^\0R\1I\2t\2^\0R\1I\3t\3.\0R3O\1t\4R\1s\5R\4\27\0t\6.\0t\7R\5t\10/\0t\t]\3P\24\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0!\0004\0"..., 36902) = 36901 <0.000031>
+1798376011.079238 read(3</usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.079278 close(3</usr/lib64/python3.14/__pycache__/_py_warnings.cpython-314.pyc>) = 0 <0.000009>
+1798376011.079606 getcwd("/home/demo", 1024) = 13 <0.000009>
+1798376011.079645 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.079698 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.079744 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/contextlib.py", {st_mode=S_IFREG|0644, st_size=27801, ...}, 0) = 0 <0.000010>
+1798376011.079806 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/contextlib.py", {st_mode=S_IFREG|0644, st_size=27801, ...}, 0) = 0 <0.000009>
+1798376011.079853 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc> <0.000012>
+1798376011.079906 fstat(3</usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=30158, ...}) = 0 <0.000008>
+1798376011.079949 lseek(3</usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.079992 read(3</usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\231l\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\7\0\0\0\0\0\0\0s$\2\0\0\200\0R\0t\0^\0R\1I\1t\1^\0R\1I\2t\2^\0R\1I\3t\3^\0R\1I\4t\4^\0R\2I\5H\6t\6\37\0^\0R\3I\7H\10t\10\37\0^\0R\4I\tH\nt\nH\vt\v\37\0.\0R+O\1t\f"..., 30159) = 30158 <0.000017>
+1798376011.080048 read(3</usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.080088 close(3</usr/lib64/python3.14/__pycache__/contextlib.cpython-314.pyc>) = 0 <0.000009>
+1798376011.080512 getcwd("/home/demo", 1024) = 13 <0.000010>
+1798376011.080554 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000009>
+1798376011.080606 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.080654 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000010>
+1798376011.080698 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so", {st_mode=S_IFREG|0755, st_size=24096, ...}, 0) = 0 <0.000010>
+1798376011.080765 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so> <0.000012>
+1798376011.080813 read(3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\240V\0\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0\36\0\35\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\311\33\0\0\0\0\0\0\311\33\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000010>
+1798376011.080856 fstat(3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so>, {st_mode=S_IFREG|0755, st_size=24096, ...}) = 0 <0.000008>
+1798376011.080899 mmap(NULL, 24912, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so>, 0) = 0x7f4e7b61b000 <0.000034>
+1798376011.080966 mmap(0x7f4e7b61d000, 12288, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so>, 0x2000) = 0x7f4e7b61d000 <0.000059>
+1798376011.081085 mmap(0x7f4e7b620000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so>, 0x4000) = 0x7f4e7b620000 <0.000021>
+1798376011.081204 close(3</usr/lib64/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so>) = 0 <0.000011>
+1798376011.081333 mprotect(0x7f4e7b620000, 4096, PROT_READ) = 0 <0.000029>
+1798376011.081490 getcwd("/home/demo", 1024) = 13 <0.000014>
+1798376011.081553 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000013>
+1798376011.081632 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000013>
+1798376011.081704 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000011>
+1798376011.081773 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=3714, ...}, 0) = 0 <0.000013>
+1798376011.081841 newfstatat(AT_FDCWD</home/demo>, "/usr/lib/python3.14/site-packages", {st_mode=S_IFDIR|0755, st_size=5344, ...}, 0) = 0 <0.000013>
+1798376011.081935 getcwd("/home/demo", 1024) = 13 <0.000010>
+1798376011.082000 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000012>
+1798376011.082113 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.082168 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000010>
+1798376011.082218 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so", {st_mode=S_IFREG|0755, st_size=32312, ...}, 0) = 0 <0.000011>
+1798376011.082280 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so> <0.000013>
+1798376011.082337 read(3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\270v\0\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0\36\0\35\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\2310\0\0\0\0\0\0\2310\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000011>
+1798376011.082387 fstat(3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so>, {st_mode=S_IFREG|0755, st_size=32312, ...}) = 0 <0.000009>
+1798376011.082437 mmap(NULL, 33008, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so>, 0) = 0x7f4e7b4b2000 <0.000019>
+1798376011.082493 mmap(0x7f4e7b4b6000, 12288, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so>, 0x4000) = 0x7f4e7b4b6000 <0.000021>
+1798376011.082550 mmap(0x7f4e7b4b9000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so>, 0x6000) = 0x7f4e7b4b9000 <0.000014>
+1798376011.082618 close(3</usr/lib64/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so>) = 0 <0.000010>
+1798376011.082707 mprotect(0x7f4e7b4b9000, 4096, PROT_READ) = 0 <0.000021>
+1798376011.082845 getcwd("/home/demo", 1024) = 13 <0.000010>
+1798376011.082888 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.082944 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000010>
+1798376011.082995 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000010>
+1798376011.083049 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so", {st_mode=S_IFREG|0755, st_size=38008, ...}, 0) = 0 <0.000010>
+1798376011.083110 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so> <0.000013>
+1798376011.083173 read(3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\370\214\0\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0\36\0\35\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3350\0\0\0\0\0\0\3350\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000010>
+1798376011.083242 fstat(3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so>, {st_mode=S_IFREG|0755, st_size=38008, ...}) = 0 <0.000008>
+1798376011.083286 mmap(NULL, 38456, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so>, 0) = 0x7f4e7aaa9000 <0.000016>
+1798376011.083333 mmap(0x7f4e7aaad000, 16384, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so>, 0x4000) = 0x7f4e7aaad000 <0.000018>
+1798376011.083390 mmap(0x7f4e7aab1000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so>, 0x7000) = 0x7f4e7aab1000 <0.000011>
+1798376011.083445 close(3</usr/lib64/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so>) = 0 <0.000008>
+1798376011.083507 mprotect(0x7f4e7aab1000, 4096, PROT_READ) = 0 <0.000012>
+1798376011.083601 getcwd("/home/demo", 1024) = 13 <0.000009>
+1798376011.083638 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000010>
+1798376011.083687 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.083731 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/selectors.py", {st_mode=S_IFREG|0644, st_size=19457, ...}, 0) = 0 <0.000009>
+1798376011.083790 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/selectors.py", {st_mode=S_IFREG|0644, st_size=19457, ...}, 0) = 0 <0.000009>
+1798376011.083836 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc> <0.000011>
+1798376011.083883 fstat(3</usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc>, {st_mode=S_IFREG|0644, st_size=26600, ...}) = 0 <0.000008>
+1798376011.083927 lseek(3</usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc>, 0, SEEK_CUR) = 0 <0.000008>
+1798376011.083969 read(3</usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc>, "+\16\r\n\0\0\0\0\235\20sj\1L\0\0c\0\0\0\0\0\0\0\0\0\0\0\0\6\0\0\0\0\0\0\0s\22\3\0\0\200\0R\0t\0^\0R\1I\1H\2t\2H\3t\3\37\0^\0R\2I\4H\5t\5\37\0^\0R\3I\6H\7t\7\37\0^\0R\4I\10t\10^\0R\4I\tt\t^\0R\4I\nt\n^\1t\v^\2t\fR\5\27\0t\r]\5"..., 26601) = 26600 <0.000034>
+1798376011.084035 read(3</usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc>, "", 1) = 0 <0.000008>
+1798376011.084076 close(3</usr/lib64/python3.14/__pycache__/selectors.cpython-314.pyc>) = 0 <0.000009>
+1798376011.084248 getcwd("/home/demo", 1024) = 13 <0.000009>
+1798376011.084284 newfstatat(AT_FDCWD</home/demo>, "/home/demo", {st_mode=S_IFDIR|0700, st_size=2742, ...}, 0) = 0 <0.000009>
+1798376011.084334 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14", {st_mode=S_IFDIR|0755, st_size=4078, ...}, 0) = 0 <0.000009>
+1798376011.084379 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload", {st_mode=S_IFDIR|0755, st_size=5026, ...}, 0) = 0 <0.000009>
+1798376011.084421 newfstatat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so", {st_mode=S_IFREG|0755, st_size=80336, ...}, 0) = 0 <0.000009>
+1798376011.084472 openat(AT_FDCWD</home/demo>, "/usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so> <0.000011>
+1798376011.084517 read(3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0P2\1\0\0\0\0\0\0\0\0\0@\08\0\v\0@\0\36\0\35\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0E\244\0\0\0\0\0\0E\244\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0"..., 832) = 832 <0.000009>
+1798376011.084557 fstat(3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so>, {st_mode=S_IFREG|0755, st_size=80336, ...}) = 0 <0.000008>
+1798376011.084598 mmap(NULL, 80144, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so>, 0) = 0x7f4e7aa95000 <0.000013>
+1798376011.084641 mmap(0x7f4e7aaa0000, 28672, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so>, 0xb000) = 0x7f4e7aaa0000 <0.000015>
+1798376011.084686 mmap(0x7f4e7aaa7000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so>, 0x11000) = 0x7f4e7aaa7000 <0.000010>
+1798376011.084746 close(3</usr/lib64/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so>) = 0 <0.000008>
+1798376011.084816 mprotect(0x7f4e7aaa7000, 4096, PROT_READ) = 0 <0.000011>
+1798376011.085119 epoll_create1(EPOLL_CLOEXEC) = 3<anon_inode:[eventpoll]> <0.000013>
+1798376011.085166 close(3<anon_inode:[eventpoll]>) = 0 <0.000009>
+1798376011.085369 pipe2([3<pipe:[97827]>, 4<pipe:[97827]>], O_CLOEXEC) = 0 <0.000023>
+1798376011.085486 rt_sigprocmask(SIG_BLOCK, ~[RTMIN RT_1], [], 8) = 0 <0.000008>
+1798376011.085530 vfork()               = 33727 <0.003837>
+1798376011.089395 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0 <0.000011>
+1798376011.089441 close(4<pipe:[97827]>) = 0 <0.000011>
+1798376011.089512 read(3<pipe:[97827]>, "", 50000) = 0 <0.000009>
+1798376011.089554 close(3<pipe:[97827]>) = 0 <0.000017>
+1798376011.089619 wait4(33727, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 33727 <0.006105>
+1798376011.095758 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=33727, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+1798376011.095835 rt_sigaction(SIGINT, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, {sa_handler=0x7f4e7aea767d, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK, sa_restorer=0x7f4e7ac20fb0}, 8) = 0 <0.000012>
+1798376011.099896 munmap(0x7f4e6ca00000, 1048576) = 0 <0.000127>
+1798376011.100095 munmap(0x7f4e7aab3000, 208896) = 0 <0.000031>
+1798376011.100215 munmap(0x7f4e7ab07000, 1048576) = 0 <0.000130>
+1798376011.100378 munmap(0x7f4e7b622000, 16384) = 0 <0.000014>
+1798376011.100441 exit_group(0)         = ?
+1798376011.101151 +++ exited with 0 +++
