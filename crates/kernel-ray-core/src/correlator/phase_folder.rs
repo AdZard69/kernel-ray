@@ -44,6 +44,12 @@ fn classify_process_events(
     let mut seen_core = false;
     let mut seen_elf_done = false;
 
+    let first_exec_idx = events.iter().position(|e| {
+        matches!(
+            &e.kind,
+            TraceEventKind::Syscall { name, .. } if name == "execve" || name == "execveat"
+        )
+    });
     let teardown_start = find_teardown_start(events);
 
     for (idx, event) in events.iter().enumerate() {
@@ -52,9 +58,15 @@ fn classify_process_events(
             continue;
         }
 
+        // Everything from child fork/vfork up to and including execve is spawn preparation.
+        if first_exec_idx.is_some_and(|exec_idx| idx <= exec_idx) {
+            phases.push(ExecutionPhaseKind::SpawnAndElfLoading);
+            continue;
+        }
+
         let phase = if seen_core {
             ExecutionPhaseKind::CoreExecution
-        } else if is_elf_loader_event(event) && !seen_elf_done {
+        } else if !seen_elf_done && is_elf_loader_event(event) {
             ExecutionPhaseKind::SpawnAndElfLoading
         } else if is_interpreter && is_runtime_init_event(event) {
             seen_elf_done = true;
@@ -77,11 +89,11 @@ fn find_teardown_start(events: &[&TraceEvent]) -> usize {
             TraceEventKind::ProcessExit { .. } => true,
             TraceEventKind::Syscall { name, raw_args, .. } => {
                 matches!(name.as_str(), "exit" | "exit_group" | "munmap")
-                    || (name == "close" && matches!(raw_args.trim(), "0" | "1" | "2" | "1<" | "2<"))
                     || (name == "close"
-                        && (raw_args.starts_with("1<")
-                            || raw_args.starts_with("2<")
-                            || raw_args.starts_with("0<")))
+                        && (matches!(raw_args.trim(), "0" | "1" | "2")
+                            || raw_args.starts_with("0<")
+                            || raw_args.starts_with("1<")
+                            || raw_args.starts_with("2<")))
             }
             _ => false,
         };
@@ -119,46 +131,31 @@ fn is_elf_loader_event(event: &TraceEvent) -> bool {
             | "mmap"
             | "munmap"
             | "pread64"
-            | "fstat"
-            | "newfstatat"
-            | "close"
-            | "read"
             | "getrandom"
             | "access"
     ) {
-        let touches_non_loader = raw_args.contains("/home/")
-            || raw_args.contains("/tmp")
-            || raw_args.contains("getdents")
-            || fd_annotations.iter().any(|ann| {
-                ann.target.starts_with("/tmp")
-                    || ann.target.starts_with("/home")
-                    || ann.target.starts_with("TCP:")
-                    || ann.target.starts_with("pipe:")
-            });
-        let explicitly_loader = raw_args.contains("ld.so")
-            || raw_args.contains(".so")
-            || matches!(
-                name.as_str(),
-                "execve"
-                    | "execveat"
-                    | "brk"
-                    | "arch_prctl"
-                    | "set_tid_address"
-                    | "set_robust_list"
-                    | "rseq"
-                    | "prlimit64"
-                    | "mmap"
-                    | "mprotect"
-                    | "munmap"
-                    | "getrandom"
-            );
-        return explicitly_loader || !touches_non_loader;
+        return true;
     }
 
-    name == "openat"
-        && (raw_args.contains("/etc/ld.so")
-            || raw_args.contains("/lib")
-            || raw_args.contains("/usr/lib"))
+    let touches_shared_lib_or_cache = raw_args.contains("/etc/ld.so")
+        || raw_args.contains(".so")
+        || raw_args.contains("/usr/lib")
+        || raw_args.contains("/lib")
+        || fd_annotations.iter().any(|ann| {
+            ann.target.contains("/etc/ld.so")
+                || ann.target.contains(".so")
+                || ann.target.starts_with("/usr/lib")
+                || ann.target.starts_with("/lib")
+        });
+
+    if matches!(
+        name.as_str(),
+        "openat" | "open" | "fstat" | "newfstatat" | "read" | "close"
+    ) {
+        return touches_shared_lib_or_cache;
+    }
+
+    false
 }
 
 fn is_runtime_init_event(event: &TraceEvent) -> bool {
@@ -167,11 +164,31 @@ fn is_runtime_init_event(event: &TraceEvent) -> bool {
     };
     matches!(
         name.as_str(),
-        "rt_sigaction" | "rt_sigprocmask" | "sigaltstack" | "futex" | "ioctl"
-    ) || raw_args.contains("/usr/lib/python")
-        || raw_args.contains("/usr/lib64/python")
+        "rt_sigaction"
+            | "rt_sigprocmask"
+            | "sigaltstack"
+            | "futex"
+            | "ioctl"
+            | "getuid"
+            | "geteuid"
+            | "getgid"
+            | "getegid"
+            | "readlink"
+            | "getcwd"
+            | "getdents64"
+            | "lseek"
+            | "fstat"
+            | "close"
+            | "getrandom"
+    ) || raw_args.contains("pyvenv")
+        || raw_args.contains("python")
         || raw_args.contains("site-packages")
         || raw_args.contains("node_modules")
+        || raw_args.contains("locale")
+        || raw_args.contains("gconv")
+        || raw_args.contains("zoneinfo")
+        || raw_args.contains("overcommit_memory")
+        || raw_args.contains("maps")
 }
 
 fn looks_like_interpreter(exe: &str) -> bool {
@@ -241,25 +258,26 @@ mod tests {
     }
 
     #[test]
-    fn folds_elf_loader_core_work_and_teardown_phases() {
+    fn folds_pre_exec_elf_loader_core_work_and_teardown_phases() {
         let events = vec![
-            mk_sys(1, "execve", r#""/bin/ls", ["ls"], 0x0"#),
-            mk_sys(2, "openat", r#"AT_FDCWD, "/etc/ld.so.cache", O_RDONLY"#),
-            mk_sys(3, "mmap", "NULL, 8192, PROT_READ"),
-            mk_sys(4, "getdents64", "3</tmp>, 0x1000, 32768"),
-            mk_sys(5, "write", "1, \"a.txt\", 5"),
-            mk_sys(6, "exit_group", "0"),
+            mk_sys(1, "close_range", "3, 4294967295, 0"),
+            mk_sys(2, "execve", r#""/bin/ls", ["ls"], 0x0"#),
+            mk_sys(3, "openat", r#"AT_FDCWD, "/etc/ld.so.cache", O_RDONLY"#),
+            mk_sys(4, "mmap", "NULL, 8192, PROT_READ"),
+            mk_sys(5, "getdents64", "3</tmp>, 0x1000, 32768"),
+            mk_sys(6, "write", "1, \"a.txt\", 5"),
+            mk_sys(7, "exit_group", "0"),
             TraceEvent {
-                id: 7,
+                id: 8,
                 tid: 1,
                 pid: Some(1),
-                timestamp_ns: 70,
+                timestamp_ns: 80,
                 duration_ns: None,
                 kind: TraceEventKind::ProcessExit {
                     status: ProcessExitStatus::Exited(0),
                 },
                 epistemic: EpistemicTag::Observed,
-                raw_line_seq: 7,
+                raw_line_seq: 8,
             },
         ];
 
@@ -269,7 +287,7 @@ mod tests {
             executable: Some("/usr/bin/ls".to_string()),
             argv: vec!["ls".to_string()],
             start_ns: 10,
-            end_ns: Some(70),
+            end_ns: Some(80),
             exit_status: Some(ProcessExitStatus::Exited(0)),
             tids: vec![1],
             epistemic: EpistemicTag::Observed,
@@ -278,7 +296,7 @@ mod tests {
         let phases = fold_execution_phases(&events, &procs);
         assert_eq!(phases.len(), 3);
         assert_eq!(phases[0].kind, ExecutionPhaseKind::SpawnAndElfLoading);
-        assert_eq!(phases[0].event_count, 3);
+        assert_eq!(phases[0].event_count, 4);
         assert_eq!(phases[1].kind, ExecutionPhaseKind::CoreExecution);
         assert_eq!(phases[1].event_count, 2);
         assert_eq!(phases[2].kind, ExecutionPhaseKind::Teardown);
