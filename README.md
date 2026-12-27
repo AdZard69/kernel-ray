@@ -12,7 +12,7 @@
 
 **Observe arbitrary Linux commands at the kernel boundary and explore every process, file descriptor, and syscall through synchronized visuals and plain-English explanations.**
 
-[Quickstart](#-quickstart) · [CLI Demo](#-cli-in-action-kray) · [Visualizer UI](#-interactive-visualizer-ui) · [Architecture](#-how-it-works) · [Epistemic Model](#-observed-vs-inferred-vs-explained) · [Development](#-development--testing)
+[Quickstart](#-quickstart) · [CLI Demo](#-cli-in-action-kray) · [Visualizer UI](#-interactive-visualizer-studio) · [Architecture](#-how-it-works) · [Epistemic Model](#-observed-vs-inferred-vs-explained) · [Development](#-development--testing)
 
 </div>
 
@@ -43,26 +43,37 @@ Existing tools like `strace`, `perf`, and `bpftrace` expose raw kernel telemetry
 
 ---
 
-## 🎨 Interactive Visualizer UI
+## 🎨 Interactive Visualizer Studio
 
-Launch `kray ui <session.kray.db>` to explore any recorded session across four synchronized views and four switchable color themes (**Neon Cyber**, **Tokyo Night**, **Solar Flare**, and **Emerald Matrix**):
+Launch `kray ui <session.kray.db>` to explore any recorded session across **5 synchronized views**, a docked **Inspector & Execution Replay** rail, and a **16-preset Theme & Developer UX Studio** (dark, light, and blueprint presets with configurable grid styles, border geometry, monospace typography, and animated flows):
 
 <div align="center">
-  <img src="docs/assets/ui-dashboard.png" alt="kernel-ray interactive 4-view dashboard" width="960"/>
+  <img src="docs/assets/ui-dashboard.png" alt="kernel-ray Interactive Visualizer Studio showing Execution Graph and Inspector Rail" width="960"/>
 </div>
 
-### 4 Views + 4 Themes
+### 5 Synchronized Views + 16 Studio Themes
 
 | View | Technology | What It Shows |
 | :--- | :--- | :--- |
-| **Execution Graph** | React Flow (`@xyflow/react`) | Entity-only nodes (`Process`, `Executable`, `File`, `Directory`, `Pipe`, `Socket`, `Signal`, `ExternalDaemon`) with aggregated syscall edges (`reads ×4`, `opens ×2`) |
-| **Timeline Canvas** | Custom HTML5 Canvas | 60fps zoomable/pannable per-PID swimlanes, phase bands, subsystem colors, and synchronized replay playhead |
-| **Process Explorer** | Hierarchical Tree + FD Table | Parent-child PID tree, thread counts, folded phase counts, and open/closed/`CLOEXEC` file descriptors |
-| **Syscall Inspector** | Structured Args + Knowledge Base | Parsed arguments, return/errno banner, `OBSERVED` vs `EXPLAINED` provenance separation, kernel subsystem, and `man7.org` links |
+| **Execution Graph** | React Flow (`@xyflow/react`) | Entity-only dashed cards (`Process`, `Executable`, `File`, `Directory`, `Pipe`, `Socket`, `Signal`, `ExternalDaemon`) with synchronous layered layout, automatic `ld.so` runtime clustering (`Clean Architecture`), aggregated syscall edges (`reads ×85`), `<MiniMap />`, and `? Guide / Legend` |
+| **Sequence** | Interactive SVG Lifelines | Chronological userspace-to-kernel hops across `Userspace`, `Scheduler`, `VFS / FS`, `Virtual Mem`, `IPC / Signals`, and `Net / Sockets` with `ld.so` folding and errno filtering |
+| **Timeline Canvas** | Custom HTML5 Canvas | Smooth zoomable/pannable per-PID swimlanes, subsystem colors, `ld.so` startup shading, and synchronized replay cursor |
+| **Processes & FDs** | Hierarchical Tree + FD Table | Parent-child PID hierarchy (`OBSERVED`), folded execution phases (`INFERRED`), and per-PID file descriptors (open, closed, `O_CLOEXEC`) |
+| **Raw & Stdio** | Stream Inspector + Output Panes | Searchable raw `strace` event log synced to the active replay cursor alongside separated captured `STDOUT` and `STDERR` streams |
+| **Inspector & Replay Rail** | Docked Right Panel + Knowledge Base | Collapsible **Execution Time-Slider** (play/pause, step, scrub, `Copy MD`, `JSON` download), structured syscall args, `OBSERVED` / `INFERRED` / `EXPLAINED` provenance badges, and `man7.org` references |
 
 <div align="center">
-  <img src="docs/assets/ui-themes.gif" alt="Switching between Neon Cyber, Tokyo Night, Solar Flare, and Emerald Matrix themes" width="900"/>
+  <img src="docs/assets/ui-themes.gif" alt="Tour across Execution Graph Dark, Clean Light, Sequence Lifelines, Timeline Canvas, Processes & FDs, and Raw & Stdio" width="900"/>
 </div>
+
+<details>
+<summary><strong>16 Built-in Studio Themes &amp; Developer UX Controls</strong></summary>
+
+- **Dark & Signature Palettes**: `Obsidian Cyan`, `Architecture Navy`, `GitHub Primer Dark`, `Tokyo Night`, `Catppuccin Mocha`, `Gruvbox Dark`, `Dracula`, `Nord Frost`, `Kanagawa Wave`, `Rose Pine`, `Matrix`, `Solar Flare`
+- **Light & Sketch Palettes**: `Clean Light`, `GitHub Primer Light`, `Catppuccin Latte`, `Sketch Blueprint`
+- **Studio UX Controls**: Grid (`dots`, `lines`, `cross`, `none`), Shape (`rounded`, `sharp`, `sketch`), Font (`sans`, `mono`, `sketch`), and `Animated Flows` toggle
+
+</details>
 
 ---
 
@@ -109,7 +120,7 @@ flowchart LR
     Correlator --> SQLite["SQLite WAL (.kray.db)"]
     Correlator --> Perfetto["Perfetto Trace JSON"]
     SQLite --> CLI["kray inspect --explain"]
-    SQLite --> UI["kray ui (React Flow + Canvas Timeline)"]
+    SQLite --> UI["kray ui (5-View Visualizer Studio)"]
 ```
 
 </details>
