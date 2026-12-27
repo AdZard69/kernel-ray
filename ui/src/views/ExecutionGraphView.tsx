@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Background,
   Controls,
@@ -6,6 +6,8 @@ import {
   MarkerType,
   Position,
   ReactFlow,
+  useEdgesState,
+  useNodesState,
   type Edge,
   type Node,
   type NodeProps,
@@ -24,7 +26,7 @@ interface EntityNodeData extends Record<string, unknown> {
 }
 
 function EntityIcon({ kind, color }: { kind: EntityKind; color: string }) {
-  const props = { size: 15, style: { color } };
+  const props = { size: 14, style: { color } };
   switch (kind) {
     case 'process':
     case 'shell':
@@ -51,11 +53,11 @@ function EntityCardNode({ data }: NodeProps<Node<EntityNodeData>>) {
   const { entity, accent, selected, edgeCount } = data;
   return (
     <div
-      className="min-w-[185px] max-w-[260px] rounded-lg px-3 py-2 shadow-lg transition-all"
+      className="w-[215px] rounded-lg px-3 py-2 shadow-lg transition-all"
       style={{
         backgroundColor: 'var(--kr-surface-2)',
-        border: `2px solid ${selected ? accent : `${accent}66`}`,
-        boxShadow: selected ? `0 0 18px ${accent}55` : '0 4px 14px rgba(0,0,0,0.35)',
+        border: `2px solid ${selected ? accent : `${accent}88`}`,
+        boxShadow: selected ? `0 0 18px ${accent}66` : '0 4px 14px rgba(0,0,0,0.45)',
       }}
     >
       <Handle type="target" position={Position.Left} style={{ background: accent, width: 8, height: 8 }} />
@@ -64,7 +66,7 @@ function EntityCardNode({ data }: NodeProps<Node<EntityNodeData>>) {
           <EntityIcon kind={entity.kind} color={accent} />
           {entity.kind.replace('_', ' ')}
         </span>
-        <span className="rounded px-1.5 py-0.5 text-[10px]" style={{ backgroundColor: `${accent}20`, color: accent }}>
+        <span className="rounded px-1.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: `${accent}24`, color: accent }}>
           {edgeCount} rel
         </span>
       </div>
@@ -79,12 +81,12 @@ function EntityCardNode({ data }: NodeProps<Node<EntityNodeData>>) {
 const nodeTypes = { entityCard: EntityCardNode };
 
 function shortLabel(label: string): string {
-  if (label.length <= 30) return label;
+  if (label.length <= 26) return label;
   const parts = label.split('/');
   if (parts.length > 2) {
     return `…/${parts.slice(-2).join('/')}`;
   }
-  return `${label.slice(0, 28)}…`;
+  return `${label.slice(0, 24)}…`;
 }
 
 export function ExecutionGraphView() {
@@ -95,8 +97,14 @@ export function ExecutionGraphView() {
   const selectEvent = useSessionStore((s) => s.selectEvent);
   const [showAllNodes, setShowAllNodes] = useState(false);
 
-  const { flowNodes, flowEdges, totalEntities } = useMemo(() => {
-    if (!session) return { flowNodes: [] as Node<EntityNodeData>[], flowEdges: [] as Edge[], totalEntities: 0 };
+  const { computedNodes, computedEdges, totalEntities } = useMemo(() => {
+    if (!session) {
+      return {
+        computedNodes: [] as Node<EntityNodeData>[],
+        computedEdges: [] as Edge[],
+        totalEntities: 0,
+      };
+    }
 
     const traffic = new Map<string, number>();
     for (const edge of session.edges) {
@@ -110,7 +118,7 @@ export function ExecutionGraphView() {
       .filter((n) => n.kind !== 'process' && n.kind !== 'shell' && n.kind !== 'executable')
       .sort((a, b) => (traffic.get(b.id) ?? 0) - (traffic.get(a.id) ?? 0));
 
-    const maxResources = showAllNodes ? resourceNodes.length : 18;
+    const maxResources = showAllNodes ? resourceNodes.length : 12;
     const keptResources = resourceNodes.slice(0, maxResources);
     const visibleIds = new Set([...processNodes, ...execNodes, ...keptResources].map((n) => n.id));
 
@@ -129,7 +137,9 @@ export function ExecutionGraphView() {
       nodes.push({
         id: n.id,
         type: 'entityCard',
-        position: { x: 40, y: 80 + idx * 140 },
+        initialWidth: 215,
+        initialHeight: 62,
+        position: { x: 20, y: 80 + idx * 140 },
         data: {
           entity: { ...n, label: shortLabel(n.label) },
           accent: entityColor(n.kind, palette),
@@ -143,7 +153,9 @@ export function ExecutionGraphView() {
       nodes.push({
         id: n.id,
         type: 'entityCard',
-        position: { x: 350, y: 40 + idx * 105 },
+        initialWidth: 215,
+        initialHeight: 62,
+        position: { x: 320, y: 40 + idx * 100 },
         data: {
           entity: { ...n, label: shortLabel(n.label) },
           accent: entityColor(n.kind, palette),
@@ -153,14 +165,16 @@ export function ExecutionGraphView() {
       });
     });
 
-    const cols = keptResources.length > 10 ? 2 : 1;
+    const cols = keptResources.length > 7 ? 2 : 1;
     keptResources.forEach((n, idx) => {
       const col = idx % cols;
       const row = Math.floor(idx / cols);
       nodes.push({
         id: n.id,
         type: 'entityCard',
-        position: { x: 660 + col * 300, y: 40 + row * 95 },
+        initialWidth: 215,
+        initialHeight: 62,
+        position: { x: 610 + col * 260, y: 40 + row * 92 },
         data: {
           entity: { ...n, label: shortLabel(n.label) },
           accent: entityColor(n.kind, palette),
@@ -186,7 +200,7 @@ export function ExecutionGraphView() {
         animated: isActive,
         style: {
           stroke,
-          strokeWidth: isActive ? 2.6 : Math.min(3, 1.2 + Math.log2(e.syscall_count + 1) * 0.45),
+          strokeWidth: isActive ? 2.6 : Math.min(3, 1.3 + Math.log2(e.syscall_count + 1) * 0.45),
         },
         labelStyle: {
           fill: palette.vars.text,
@@ -195,7 +209,7 @@ export function ExecutionGraphView() {
         },
         labelBgStyle: {
           fill: palette.vars.surface,
-          fillOpacity: 0.9,
+          fillOpacity: 0.92,
         },
         markerEnd: {
           type: MarkerType.ArrowClosed,
@@ -205,8 +219,16 @@ export function ExecutionGraphView() {
       };
     });
 
-    return { flowNodes: nodes, flowEdges: edges, totalEntities: session.nodes.length };
+    return { computedNodes: nodes, computedEdges: edges, totalEntities: session.nodes.length };
   }, [session, palette, selectedNodeId, showAllNodes]);
+
+  const [nodes, setNodes, onNodesChange] = useNodesState(computedNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(computedEdges);
+
+  useEffect(() => {
+    setNodes(computedNodes);
+    setEdges(computedEdges);
+  }, [computedNodes, computedEdges, setNodes, setEdges]);
 
   if (!session) return null;
 
@@ -218,9 +240,9 @@ export function ExecutionGraphView() {
         </span>
         <ProvenanceBadge tag="inferred" />
         <span className="text-[11px]" style={{ color: 'var(--kr-muted)' }}>
-          {flowNodes.length}/{totalEntities} entities · {flowEdges.length} aggregated edges
+          {nodes.length}/{totalEntities} entities · {edges.length} edges
         </span>
-        {totalEntities > flowNodes.length && (
+        {totalEntities > nodes.length && (
           <button
             type="button"
             onClick={() => setShowAllNodes(true)}
@@ -230,7 +252,7 @@ export function ExecutionGraphView() {
             Show all
           </button>
         )}
-        {showAllNodes && totalEntities > 20 && (
+        {showAllNodes && totalEntities > 15 && (
           <button
             type="button"
             onClick={() => setShowAllNodes(false)}
@@ -243,10 +265,13 @@ export function ExecutionGraphView() {
       </div>
 
       <ReactFlow
-        nodes={flowNodes}
-        edges={flowEdges}
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
+        fitViewOptions={{ padding: 0.16 }}
         minZoom={0.25}
         maxZoom={2}
         onNodeClick={(_, node) => selectNode(node.id)}

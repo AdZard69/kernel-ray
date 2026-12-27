@@ -34,3 +34,31 @@ body,
 .font-mono-code {
   font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--kr-border) transparent;
+}
+
+.react-flow__controls {
+  background: var(--kr-surface-2) !important;
+  border: 1px solid var(--kr-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--kr-surface-2) !important;
+  color: var(--kr-text) !important;
+  border-bottom: 1px solid var(--kr-border) !important;
+  fill: var(--kr-text) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--kr-surface) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: var(--kr-text) !important;
+}
