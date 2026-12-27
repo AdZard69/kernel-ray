@@ -3,6 +3,7 @@
 pub mod backend;
 pub mod correlator;
 pub mod error;
+pub mod explain;
 pub mod model;
 pub mod storage;
 
