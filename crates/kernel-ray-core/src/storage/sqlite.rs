@@ -27,8 +27,7 @@ impl SessionStore {
                 std::fs::create_dir_all(parent)?;
             }
         }
-        let conn =
-            Connection::open(path).map_err(|err| CoreError::Storage(err.to_string()))?;
+        let conn = Connection::open(path).map_err(|err| CoreError::Storage(err.to_string()))?;
         initialize_database(&conn)?;
         Ok(Self { conn })
     }
@@ -76,7 +75,7 @@ impl SessionStore {
                 i32::from(meta.truncated),
             ],
         )
-        .map_err(map_sqlite)?;
+        .storage_err()?;
 
         {
             let mut warn_stmt = tx
@@ -84,7 +83,7 @@ impl SessionStore {
                     "INSERT INTO warnings (session_id, tid, line_number, raw, reason)
                      VALUES (?1, ?2, ?3, ?4, ?5)",
                 )
-                .map_err(map_sqlite)?;
+                .storage_err()?;
             for warning in &meta.warnings {
                 warn_stmt
                     .execute(params![
@@ -94,7 +93,7 @@ impl SessionStore {
                         warning.raw,
                         warning.reason,
                     ])
-                    .map_err(map_sqlite)?;
+                    .storage_err()?;
             }
         }
 
@@ -104,7 +103,7 @@ impl SessionStore {
                     "INSERT INTO raw_lines (session_id, seq, tid, line_number, raw, status_json)
                      VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
                 )
-                .map_err(map_sqlite)?;
+                .storage_err()?;
             for line in &bundle.raw_lines {
                 let status_json = serde_json::to_string(&line.status)?;
                 raw_stmt
@@ -116,7 +115,7 @@ impl SessionStore {
                         line.raw,
                         status_json,
                     ])
-                    .map_err(map_sqlite)?;
+                    .storage_err()?;
             }
         }
 
@@ -128,7 +127,7 @@ impl SessionStore {
                         event_type, syscall_name, kind_json, epistemic, raw_line_seq
                     ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
                 )
-                .map_err(map_sqlite)?;
+                .storage_err()?;
             for event in &bundle.events {
                 let kind_json = serde_json::to_string(&event.kind)?;
                 let duration = event.duration_ns.map(u64_to_i64).transpose()?;
@@ -146,11 +145,11 @@ impl SessionStore {
                         event.epistemic.as_str(),
                         u64_to_i64(event.raw_line_seq)?,
                     ])
-                    .map_err(map_sqlite)?;
+                    .storage_err()?;
             }
         }
 
-        tx.commit().map_err(map_sqlite)?;
+        tx.commit().storage_err()?;
         Ok(())
     }
 
@@ -183,7 +182,7 @@ impl SessionStore {
                 },
             )
             .optional()
-            .map_err(map_sqlite)?;
+            .storage_err()?;
 
         let Some((
             backend,
@@ -241,7 +240,7 @@ impl SessionStore {
                 |row| row.get(0),
             )
             .optional()
-            .map_err(map_sqlite)
+            .storage_err()
     }
 
     fn load_warnings(&self, session_id: &str) -> Result<Vec<ParseWarning>> {
@@ -251,7 +250,7 @@ impl SessionStore {
                 "SELECT tid, line_number, raw, reason
                  FROM warnings WHERE session_id = ?1 ORDER BY id ASC",
             )
-            .map_err(map_sqlite)?;
+            .storage_err()?;
         let rows = stmt
             .query_map([session_id], |row| {
                 Ok((
@@ -261,11 +260,11 @@ impl SessionStore {
                     row.get::<_, String>(3)?,
                 ))
             })
-            .map_err(map_sqlite)?;
+            .storage_err()?;
 
         let mut out = Vec::new();
         for item in rows {
-            let (tid, line_number, raw, reason) = item.map_err(map_sqlite)?;
+            let (tid, line_number, raw, reason) = item.storage_err()?;
             out.push(ParseWarning {
                 tid: i64_to_u32(tid)?,
                 line_number: i64_to_u64(line_number)?,
@@ -283,7 +282,7 @@ impl SessionStore {
                 "SELECT seq, tid, line_number, raw, status_json
                  FROM raw_lines WHERE session_id = ?1 ORDER BY seq ASC",
             )
-            .map_err(map_sqlite)?;
+            .storage_err()?;
         let rows = stmt
             .query_map([session_id], |row| {
                 Ok((
@@ -294,11 +293,11 @@ impl SessionStore {
                     row.get::<_, String>(4)?,
                 ))
             })
-            .map_err(map_sqlite)?;
+            .storage_err()?;
 
         let mut out = Vec::new();
         for item in rows {
-            let (seq, tid, line_number, raw, status_json) = item.map_err(map_sqlite)?;
+            let (seq, tid, line_number, raw, status_json) = item.storage_err()?;
             let status: ParseStatus = serde_json::from_str(&status_json)?;
             out.push(RawTraceLine {
                 seq: i64_to_u64(seq)?,
@@ -318,7 +317,7 @@ impl SessionStore {
                 "SELECT id, tid, pid, timestamp_ns, duration_ns, kind_json, epistemic, raw_line_seq
                  FROM events WHERE session_id = ?1 ORDER BY id ASC",
             )
-            .map_err(map_sqlite)?;
+            .storage_err()?;
         let rows = stmt
             .query_map([session_id], |row| {
                 Ok((
@@ -332,12 +331,12 @@ impl SessionStore {
                     row.get::<_, i64>(7)?,
                 ))
             })
-            .map_err(map_sqlite)?;
+            .storage_err()?;
 
         let mut out = Vec::new();
         for item in rows {
             let (id, tid, pid, timestamp_ns, duration_ns, kind_json, epistemic_str, raw_line_seq) =
-                item.map_err(map_sqlite)?;
+                item.storage_err()?;
             out.push(TraceEvent {
                 id: i64_to_u64(id)?,
                 tid: i64_to_u32(tid)?,
@@ -362,8 +361,14 @@ const fn event_type_label(kind: &TraceEventKind) -> &'static str {
     }
 }
 
-fn map_sqlite(err: rusqlite::Error) -> CoreError {
-    CoreError::Storage(err.to_string())
+trait SqliteResultExt<T> {
+    fn storage_err(self) -> Result<T>;
+}
+
+impl<T> SqliteResultExt<T> for std::result::Result<T, rusqlite::Error> {
+    fn storage_err(self) -> Result<T> {
+        self.map_err(|err| CoreError::Storage(err.to_string()))
+    }
 }
 
 fn u64_to_i64(val: u64) -> Result<i64> {
