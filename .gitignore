@@ -28,3 +28,5 @@ ui/dist/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+*.tsbuildinfo
