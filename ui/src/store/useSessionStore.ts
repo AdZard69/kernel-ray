@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { applyTheme, THEMES, type ThemeId, type ThemePalette } from '../themes/palettes';
+import { findTheme } from '../themes/presets';
+import { applyStudioPrefs, DEFAULT_PREFS, type StudioPrefs, type StudioTheme } from '../themes/themeRegistry';
 import type { UiSessionDocument } from '../types/session';
 
-export type ViewTab = 'split' | 'graph' | 'timeline' | 'tree';
+export type ViewTab = 'graph' | 'sequence' | 'timeline' | 'tree' | 'raw' | 'split';
 
 interface SessionState {
   session: UiSessionDocument | null;
@@ -10,6 +12,8 @@ interface SessionState {
   error: string | null;
   themeId: ThemeId;
   palette: ThemePalette;
+  prefs: StudioPrefs;
+  studioTheme: StudioTheme;
   activeTab: ViewTab;
   selectedEventId: number | null;
   selectedPid: number | null;
@@ -21,6 +25,7 @@ interface SessionState {
   replayIndex: number;
 
   setTheme: (id: ThemeId) => void;
+  updatePrefs: (patch: Partial<StudioPrefs>) => void;
   setActiveTab: (tab: ViewTab) => void;
   setSession: (doc: UiSessionDocument) => void;
   loadFromEndpointOrDemo: () => Promise<void>;
@@ -47,14 +52,23 @@ function initialThemeFromUrl(): ThemeId {
 function initialTabFromUrl(): ViewTab {
   if (typeof window === 'undefined') return 'split';
   const param = new URLSearchParams(window.location.search).get('tab') as ViewTab | null;
-  if (param && ['split', 'graph', 'timeline', 'tree'].includes(param)) {
+  if (param && ['graph', 'sequence', 'timeline', 'tree', 'raw', 'split'].includes(param)) {
     return param;
   }
-  return 'split';
+  return 'graph';
 }
 
 const BOOT_THEME = initialThemeFromUrl();
 const BOOT_PALETTE = typeof document !== 'undefined' ? applyTheme(BOOT_THEME) : THEMES[BOOT_THEME];
+function initialPrefsFromUrl(): StudioPrefs {
+  if (typeof window === 'undefined') return DEFAULT_PREFS;
+  const param = new URLSearchParams(window.location.search).get('studioTheme');
+  if (param) return { ...DEFAULT_PREFS, themeId: param };
+  return DEFAULT_PREFS;
+}
+const BOOT_PREFS = initialPrefsFromUrl();
+const BOOT_STUDIO_THEME = findTheme(BOOT_PREFS.themeId);
+if (typeof document !== 'undefined') { applyStudioPrefs(BOOT_STUDIO_THEME, BOOT_PREFS); }
 const BOOT_TAB = initialTabFromUrl();
 
 export const useSessionStore = create<SessionState>((set, get) => ({
@@ -63,6 +77,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   error: null,
   themeId: BOOT_THEME,
   palette: BOOT_PALETTE,
+  prefs: BOOT_PREFS,
+  studioTheme: BOOT_STUDIO_THEME,
   activeTab: BOOT_TAB,
   selectedEventId: null,
   selectedPid: null,
@@ -76,6 +92,13 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   setTheme: (id) => {
     const palette = applyTheme(id);
     set({ themeId: id, palette });
+  },
+
+  updatePrefs: (patch) => {
+    const next = { ...get().prefs, ...patch };
+    const theme = findTheme(next.themeId);
+    applyStudioPrefs(theme, next);
+    set({ prefs: next, studioTheme: theme });
   },
 
   setActiveTab: (activeTab) => set({ activeTab }),
