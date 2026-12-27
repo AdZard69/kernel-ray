@@ -152,7 +152,7 @@ export function TimelineView() {
     ctx.lineWidth = 1;
     ctx.fillStyle = palette.vars.muted;
     ctx.font = '10px ui-monospace, monospace';
-    for (let i = 0; i <= 6; i += 1) {
+    for (let i = 0; i < 6; i += 1) {
       const frac = panRatio + i / (6 * zoom);
       const x = leftGutter + (i / 6) * plotW;
       ctx.beginPath();

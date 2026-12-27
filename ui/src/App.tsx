@@ -85,7 +85,7 @@ export function App() {
     <div className="flex h-screen w-screen flex-col overflow-hidden" style={{ backgroundColor: 'var(--kr-bg)', color: 'var(--kr-text)' }}>
       {/* Top Navbar */}
       <header
-        className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5"
+        className="flex items-center justify-between gap-2 border-b px-3 py-2"
         style={{ borderColor: 'var(--kr-border)', backgroundColor: 'var(--kr-surface)' }}
       >
         <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export function App() {
               style={{ borderColor: 'var(--kr-border)', backgroundColor: 'var(--kr-bg)' }}
             >
               <span style={{ color: 'var(--kr-accent)' }}>$</span>
-              <span className="max-w-xs truncate" style={{ color: 'var(--kr-text)' }}>
+              <span className="max-w-[175px] truncate" style={{ color: 'var(--kr-text)' }}>
                 {session.metadata.command.program} {session.metadata.command.args.join(' ')}
               </span>
               <span
@@ -187,7 +187,7 @@ export function App() {
                       />
                     ))}
                   </span>
-                  <span className="hidden xl:inline">{t.name}</span>
+                  <span className="hidden 2xl:inline">{t.name}</span>
                 </button>
               );
             })}

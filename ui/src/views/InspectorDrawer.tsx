@@ -175,7 +175,7 @@ export function InspectorDrawer() {
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold" style={{ color: 'var(--kr-explained)' }}>
                   <BookOpen size={12} />
-                  {explanation.subsystem}
+                  {explanation.subsystem.replaceAll("_", " ").toUpperCase()}
                 </span>
                 <ProvenanceBadge tag="explained" />
               </div>
