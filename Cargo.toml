@@ -15,6 +15,7 @@ keywords = ["linux", "observability", "strace", "tracing", "visualization"]
 categories = ["command-line-utilities", "development-tools::debugging", "os::linux-apis"]
 
 [workspace.dependencies]
+clap = { version = "4", features = ["derive"] }
 owo-colors = { version = "4", features = ["supports-colors"] }
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }

@@ -16,5 +16,6 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
+clap.workspace = true
 kernel-ray-core = { path = "../kernel-ray-core" }
 owo-colors.workspace = true
