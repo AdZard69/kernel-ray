@@ -3,6 +3,7 @@
 pub mod epistemic;
 pub mod event;
 pub mod fd;
+pub mod session;
 
 pub use epistemic::EpistemicTag;
 pub use event::{
@@ -10,3 +11,7 @@ pub use event::{
     TraceEventKind,
 };
 pub use fd::{FdAnnotation, FdTargetKind};
+pub use session::{
+    CommandSummary, ExecutionPhaseKind, ParseWarning, PhaseSegment, ProcessNode, SessionMetadata,
+    TrackedFd,
+};
