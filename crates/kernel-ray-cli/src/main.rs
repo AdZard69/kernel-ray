@@ -3,8 +3,9 @@ use std::process::ExitCode;
 
 use clap::Parser;
 use kernel_ray_cli::cli::{Cli, Command, InspectArgs};
-use kernel_ray_cli::render::{print_inspect_bundle, print_observation_summary, print_preflight};
+use kernel_ray_cli::render::{print_correlated_summary, print_inspect_session, print_preflight};
 use kernel_ray_cli::theme::{paint_bold, palette};
+use kernel_ray_core::correlator::correlate_session;
 use kernel_ray_core::storage::SessionStore;
 use kernel_ray_core::{CoreError, ObservationRequest, Result, TraceBackend};
 use kernel_ray_strace::StraceBackend;
@@ -49,27 +50,30 @@ fn handle_observe(cli: &Cli, backend: StraceBackend, cmdline: &[String]) -> Resu
     request.string_limit = cli.string_limit;
 
     let bundle = backend.observe(&request)?;
+    let correlated = correlate_session(bundle);
+
     let db_path = cli.out.clone().unwrap_or_else(|| {
         PathBuf::from(format!(
             ".kernel-ray/sessions/{}.kray.db",
-            bundle.metadata.session_id
+            correlated.bundle.metadata.session_id
         ))
     });
 
     let mut store = SessionStore::open(&db_path)?;
-    store.save_observation(&bundle)?;
+    store.save_correlated(&correlated)?;
 
-    print_observation_summary(
-        &bundle,
+    print_correlated_summary(
+        &correlated,
         Some(&db_path),
         false,
         None,
         cli.limit,
-        cli.view.show_output,
+        cli.view,
         false,
     );
 
-    let exit_u8 = bundle
+    let exit_u8 = correlated
+        .bundle
         .metadata
         .command
         .exit_code
@@ -87,10 +91,10 @@ fn handle_inspect(args: &InspectArgs) -> Result<ExitCode> {
         })?,
     };
 
-    let bundle = store
-        .load_observation(&session_id)?
+    let session = store
+        .load_correlated(&session_id)?
         .ok_or_else(|| CoreError::Storage(format!("session `{session_id}` not found")))?;
 
-    print_inspect_bundle(&bundle, &args.session_db, args);
+    print_inspect_session(&session, &args.session_db, args);
     Ok(ExitCode::SUCCESS)
 }

@@ -1,12 +1,15 @@
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::Path;
 
+use kernel_ray_core::correlator::CorrelatedSession;
+use kernel_ray_core::explain::{build_session_narrative, explain_syscall};
 use kernel_ray_core::model::{
-    EpistemicTag, FdAnnotation, SyscallReturn, TraceEvent, TraceEventKind,
+    EpistemicTag, ExecutionPhaseKind, ProcessExitStatus, ProcessNode, SyscallReturn, TraceEvent,
+    TraceEventKind,
 };
-use kernel_ray_core::{ObservationBundle, PreflightReport};
+use kernel_ray_core::PreflightReport;
 
-use crate::cli::InspectArgs;
+use crate::cli::{InspectArgs, ViewFlags};
 use crate::theme::{
     fd_kind_color, format_check_badge, format_epistemic_badge, paint, paint_bold, palette,
 };
@@ -31,16 +34,48 @@ pub fn print_preflight(report: &PreflightReport) {
     println!();
 }
 
-/// Prints a rich colorized overview of an observed execution session.
-pub fn print_observation_summary(
-    bundle: &ObservationBundle,
+/// Prints a rich colorized correlated view (process tree, folded phases, FDs, graph, timeline).
+pub fn print_correlated_summary(
+    session: &CorrelatedSession,
     saved_path: Option<&Path>,
     errors_only: bool,
     syscall_filter: Option<&str>,
     limit: usize,
-    show_output: bool,
+    view: ViewFlags,
     show_raw: bool,
 ) {
+    let bundle = &session.bundle;
+    print_session_header(session, saved_path);
+    print_process_tree(session);
+    print_phases(session, view.show_startup);
+    print_top_syscalls(&bundle.events);
+    print_fd_highlights(session);
+    print_graph_edges(session);
+
+    let hidden_ids = if view.show_startup {
+        HashSet::new()
+    } else {
+        folded_startup_event_ids(session)
+    };
+    print_events_table(
+        &bundle.events,
+        &hidden_ids,
+        errors_only,
+        syscall_filter,
+        limit,
+    );
+
+    if view.explain {
+        print_explanations(session);
+    }
+    if show_raw {
+        print_raw_lines(bundle, limit);
+    }
+    print_warnings_and_stdio(session, view.show_output);
+}
+
+fn print_session_header(session: &CorrelatedSession, saved_path: Option<&Path>) {
+    let bundle = &session.bundle;
     let meta = &bundle.metadata;
     let total_ns = meta
         .command
@@ -63,13 +98,15 @@ pub fn print_observation_summary(
     };
 
     println!(
-        "  {} {}   {} {}   {} {}   {} {}",
+        "  {} {}   {} {}   {} {}   {} {}   {} {}",
         paint("session:", palette::MUTED_SLATE),
         paint_bold(&meta.session_id, palette::BRAND_CYAN),
         paint("status:", palette::MUTED_SLATE),
         exit_str,
         paint("events:", palette::MUTED_SLATE),
         paint_bold(&bundle.events.len().to_string(), palette::INFERRED_AMBER),
+        paint("procs:", palette::MUTED_SLATE),
+        paint_bold(&session.processes.len().to_string(), palette::PROCESS_PINK),
         paint("wall:", palette::MUTED_SLATE),
         paint(
             &total_ns.map_or_else(|| "n/a".to_string(), format_duration_ns),
@@ -84,23 +121,20 @@ pub fn print_observation_summary(
         );
     }
     println!(
-        "  {} {}  {}",
+        "  {} {}  {}  {}   {}",
         paint("provenance:", palette::MUTED_SLATE),
         format_epistemic_badge(EpistemicTag::Observed),
+        format_epistemic_badge(EpistemicTag::Inferred),
+        format_epistemic_badge(EpistemicTag::Explained),
         paint(
             &format!("backend={} warnings={}", meta.backend, meta.warnings.len()),
             palette::MUTED_SLATE
         )
     );
+}
 
-    print_top_syscalls(&bundle.events);
-    print_touched_resources(&bundle.events);
-    print_events_table(&bundle.events, errors_only, syscall_filter, limit);
-
-    if show_raw {
-        print_raw_lines(bundle, limit);
-    }
-
+fn print_warnings_and_stdio(session: &CorrelatedSession, show_output: bool) {
+    let meta = &session.bundle.metadata;
     if !meta.warnings.is_empty() {
         println!(
             "\n{}",
@@ -131,17 +165,146 @@ pub fn print_observation_summary(
     println!();
 }
 
-/// Convenience wrapper rendering a loaded session for `kray inspect`.
-pub fn print_inspect_bundle(bundle: &ObservationBundle, path: &Path, args: &InspectArgs) {
-    print_observation_summary(
-        bundle,
+/// Convenience wrapper rendering a loaded correlated session for `kray inspect`.
+pub fn print_inspect_session(session: &CorrelatedSession, path: &Path, args: &InspectArgs) {
+    print_correlated_summary(
+        session,
         Some(path),
         args.errors_only,
         args.syscall.as_deref(),
         args.limit,
-        args.view.show_output,
+        args.view,
         args.raw,
     );
+}
+
+fn print_process_tree(session: &CorrelatedSession) {
+    if session.processes.is_empty() {
+        return;
+    }
+    println!(
+        "\n{} {}",
+        paint_bold("Process Tree", palette::PROCESS_PINK),
+        format_epistemic_badge(EpistemicTag::Observed)
+    );
+
+    let mut children: HashMap<Option<u32>, Vec<&ProcessNode>> = HashMap::new();
+    let known_pids: HashSet<u32> = session.processes.iter().map(|p| p.pid).collect();
+    for proc_node in &session.processes {
+        let parent_key = proc_node.ppid.filter(|ppid| known_pids.contains(ppid));
+        children.entry(parent_key).or_default().push(proc_node);
+    }
+
+    if let Some(roots) = children.get(&None) {
+        for (idx, root) in roots.iter().enumerate() {
+            let is_last = idx + 1 == roots.len();
+            render_process_branch(root, &children, "", is_last, true);
+        }
+    }
+}
+
+fn render_process_branch(
+    node: &ProcessNode,
+    children: &HashMap<Option<u32>, Vec<&ProcessNode>>,
+    prefix: &str,
+    is_last: bool,
+    is_root: bool,
+) {
+    let connector = if is_root {
+        "  "
+    } else if is_last {
+        "└─"
+    } else {
+        "├─"
+    };
+    let exe = node.executable.as_deref().unwrap_or("<forked>");
+    let exit_badge = match &node.exit_status {
+        Some(ProcessExitStatus::Exited(0)) => paint("exit 0", palette::OBSERVED_GREEN),
+        Some(ProcessExitStatus::Exited(c)) => paint(&format!("exit {c}"), palette::ERROR_CORAL),
+        Some(ProcessExitStatus::Killed { signal }) => {
+            paint(&format!("killed {signal}"), palette::ERROR_CORAL)
+        }
+        Some(ProcessExitStatus::Detached) => paint("detached", palette::INFERRED_AMBER),
+        None => paint("running/unknown", palette::MUTED_SLATE),
+    };
+    let tids_info = if node.tids.len() > 1 {
+        paint(
+            &format!(" [{} threads]", node.tids.len()),
+            palette::BRAND_PURPLE,
+        )
+    } else {
+        String::new()
+    };
+
+    println!(
+        "{prefix}{} {} {}{}  ({})",
+        paint(connector, palette::MUTED_SLATE),
+        paint_bold(&format!("pid:{}", node.pid), palette::PROCESS_PINK),
+        paint_bold(exe, palette::BRAND_CYAN),
+        tids_info,
+        exit_badge
+    );
+
+    if let Some(kids) = children.get(&Some(node.pid)) {
+        let next_prefix = if is_root {
+            "    ".to_string()
+        } else if is_last {
+            format!("{prefix}   ")
+        } else {
+            format!("{prefix}│  ")
+        };
+        for (idx, kid) in kids.iter().enumerate() {
+            render_process_branch(kid, children, &next_prefix, idx + 1 == kids.len(), false);
+        }
+    }
+}
+
+fn print_phases(session: &CorrelatedSession, show_startup: bool) {
+    if session.phases.is_empty() {
+        return;
+    }
+    println!(
+        "\n{} {}",
+        paint_bold("Execution Phases", palette::INFERRED_AMBER),
+        format_epistemic_badge(EpistemicTag::Inferred)
+    );
+    for phase in &session.phases {
+        let color = match phase.kind {
+            ExecutionPhaseKind::SpawnAndElfLoading => palette::MUTED_SLATE,
+            ExecutionPhaseKind::RuntimeInit => palette::BRAND_PURPLE,
+            ExecutionPhaseKind::CoreExecution => palette::OBSERVED_GREEN,
+            ExecutionPhaseKind::Teardown => palette::PIPE_GOLD,
+        };
+        let folded_note = if phase.kind == ExecutionPhaseKind::SpawnAndElfLoading && !show_startup {
+            " [folded in timeline; --show-startup to expand]"
+        } else {
+            ""
+        };
+        println!(
+            "  {}  {:<22} {:>4} syscalls{}",
+            paint(&format!("pid:{:<6}", phase.pid), palette::PROCESS_PINK),
+            paint_bold(phase.kind.label(), color),
+            phase.event_count,
+            paint(folded_note, palette::MUTED_SLATE)
+        );
+    }
+}
+
+fn folded_startup_event_ids(session: &CorrelatedSession) -> HashSet<u64> {
+    let mut hidden = HashSet::new();
+    for phase in &session.phases {
+        if phase.kind == ExecutionPhaseKind::SpawnAndElfLoading {
+            for event in &session.bundle.events {
+                if event.pid == Some(phase.pid)
+                    && event.id >= phase.start_event_id
+                    && event.id <= phase.end_event_id
+                {
+                    hidden.insert(event.id);
+                }
+            }
+        }
+    }
+    hidden
 }
 
 fn print_top_syscalls(events: &[TraceEvent]) {
@@ -194,39 +357,86 @@ fn print_top_syscalls(events: &[TraceEvent]) {
     }
 }
 
-fn print_touched_resources(events: &[TraceEvent]) {
-    let mut seen: BTreeMap<String, &FdAnnotation> = BTreeMap::new();
-    for ev in events {
-        if let TraceEventKind::Syscall { fd_annotations, .. } = &ev.kind {
-            for ann in fd_annotations {
-                seen.entry(ann.target.clone()).or_insert(ann);
-            }
-        }
-    }
-    if seen.is_empty() {
+fn print_fd_highlights(session: &CorrelatedSession) {
+    let mut non_stdio: Vec<_> = session
+        .fds
+        .iter()
+        .filter(|fd| fd.fd > 2 || fd.opened_at_event_id.is_some())
+        .collect();
+    if non_stdio.is_empty() {
         return;
     }
+    non_stdio.dedup_by(|a, b| a.pid == b.pid && a.fd == b.fd && a.target == b.target);
 
     println!(
         "\n{} {}",
-        paint_bold("Observed Resources", palette::FILE_TEAL),
-        format_epistemic_badge(EpistemicTag::Observed)
+        paint_bold("Tracked File Descriptors", palette::FILE_TEAL),
+        format_epistemic_badge(EpistemicTag::Inferred)
     );
-    for ann in seen.into_values().take(10) {
-        let color = fd_kind_color(ann.kind);
+    for entry in non_stdio.into_iter().take(10) {
+        let color = fd_kind_color(entry.kind);
+        let flags = if entry.close_on_exec {
+            " [CLOEXEC]"
+        } else {
+            ""
+        };
+        let state = if entry.closed_at_event_id.is_some() {
+            "closed"
+        } else {
+            "open"
+        };
         println!(
-            "  {}  {}",
+            "  {}  fd:{:<3}  {:<10}  {}{}",
+            paint(&format!("pid:{}", entry.pid), palette::PROCESS_PINK),
+            entry.fd,
+            paint(&format!("{:?}", entry.kind).to_lowercase(), color),
+            paint(&truncate(&entry.target, 48), color),
+            paint(&format!("{flags} ({state})"), palette::MUTED_SLATE)
+        );
+    }
+}
+
+fn print_graph_edges(session: &CorrelatedSession) {
+    if session.edges.is_empty() {
+        return;
+    }
+    let mut sorted: Vec<_> = session.edges.iter().collect();
+    sorted.sort_by_key(|a| std::cmp::Reverse(a.syscall_count));
+
+    println!(
+        "\n{} {}",
+        paint_bold(
+            "Entity Interactions (Aggregated Graph)",
+            palette::SOCKET_BLUE
+        ),
+        format_epistemic_badge(EpistemicTag::Inferred)
+    );
+    for edge in sorted.into_iter().take(10) {
+        let err_suffix = if edge.error_count > 0 {
             paint(
-                &format!("{:<10}", format!("{:?}", ann.kind).to_lowercase()),
-                color
+                &format!(" [{} err]", edge.error_count),
+                palette::ERROR_CORAL,
+            )
+        } else {
+            String::new()
+        };
+        println!(
+            "  {} {} {} ({}x){}",
+            paint(&edge.source, palette::PROCESS_PINK),
+            paint(
+                &format!("──{:?}──▶", edge.relation).to_lowercase(),
+                palette::INFERRED_AMBER
             ),
-            paint(&ann.target, color)
+            paint(&truncate(&edge.target, 44), palette::FILE_TEAL),
+            edge.syscall_count,
+            err_suffix
         );
     }
 }
 
 fn print_events_table(
     events: &[TraceEvent],
+    hidden_ids: &HashSet<u64>,
     errors_only: bool,
     syscall_filter: Option<&str>,
     limit: usize,
@@ -234,15 +444,20 @@ fn print_events_table(
     let base_ts = events.first().map_or(0, |e| e.timestamp_ns);
     let filtered: Vec<&TraceEvent> = events
         .iter()
-        .filter(|ev| match &ev.kind {
-            TraceEventKind::Syscall {
-                name, return_value, ..
-            } => {
-                let err_ok = !errors_only || return_value.is_error();
-                let name_ok = syscall_filter.is_none_or(|f| name.contains(f));
-                err_ok && name_ok
+        .filter(|ev| {
+            if hidden_ids.contains(&ev.id) && !errors_only && syscall_filter.is_none() {
+                return false;
             }
-            _ => !errors_only && syscall_filter.is_none(),
+            match &ev.kind {
+                TraceEventKind::Syscall {
+                    name, return_value, ..
+                } => {
+                    let err_ok = !errors_only || return_value.is_error();
+                    let name_ok = syscall_filter.is_none_or(|f| name.contains(f));
+                    err_ok && name_ok
+                }
+                _ => !errors_only && syscall_filter.is_none(),
+            }
         })
         .collect();
 
@@ -256,7 +471,10 @@ fn print_events_table(
     for ev in filtered.into_iter().take(limit) {
         let rel_ns = u64::try_from((ev.timestamp_ns - base_ts).max(0)).unwrap_or(0);
         let offset_str = format!("+{:>9}", format_duration_ns(rel_ns));
-        let tid_str = paint(&format!("tid:{}", ev.tid), palette::PROCESS_PINK);
+        let pid_str = paint(
+            &format!("pid:{}", ev.pid.unwrap_or(ev.tid)),
+            palette::PROCESS_PINK,
+        );
 
         match &ev.kind {
             TraceEventKind::Syscall {
@@ -265,7 +483,7 @@ fn print_events_table(
                 return_value,
                 ..
             } => {
-                let args_preview = truncate(raw_args, 46);
+                let args_preview = truncate(raw_args, 44);
                 let return_text = format_return(return_value);
                 let dur_str = ev
                     .duration_ns
@@ -273,7 +491,7 @@ fn print_events_table(
                 println!(
                     "  {}  {:<10} {}({}) = {} {}",
                     paint(&offset_str, palette::MUTED_SLATE),
-                    tid_str,
+                    pid_str,
                     paint_bold(name, palette::BRAND_CYAN),
                     paint(&args_preview, palette::MUTED_SLATE),
                     return_text,
@@ -284,7 +502,7 @@ fn print_events_table(
                 println!(
                     "  {}  {:<10} {} {}",
                     paint(&offset_str, palette::MUTED_SLATE),
-                    tid_str,
+                    pid_str,
                     paint_bold(signal, palette::BRAND_PURPLE),
                     paint(&truncate(detail, 54), palette::MUTED_SLATE)
                 );
@@ -293,7 +511,7 @@ fn print_events_table(
                 println!(
                     "  {}  {:<10} {}",
                     paint(&offset_str, palette::MUTED_SLATE),
-                    tid_str,
+                    pid_str,
                     paint_bold(&format!("{status:?}"), palette::INFERRED_AMBER)
                 );
             }
@@ -301,7 +519,7 @@ fn print_events_table(
                 println!(
                     "  {}  {:<10} {} ({})",
                     paint(&offset_str, palette::MUTED_SLATE),
-                    tid_str,
+                    pid_str,
                     paint_bold("UNPARSED", palette::ERROR_CORAL),
                     truncate(&format!("{reason}: {raw}"), 54)
                 );
@@ -310,7 +528,42 @@ fn print_events_table(
     }
 }
 
-fn print_raw_lines(bundle: &ObservationBundle, limit: usize) {
+fn print_explanations(session: &CorrelatedSession) {
+    println!(
+        "\n{} {}",
+        paint_bold(
+            "Execution Walkthrough & Kernel Context",
+            palette::EXPLAINED_VIOLET
+        ),
+        format_epistemic_badge(EpistemicTag::Explained)
+    );
+    for (tag, note) in build_session_narrative(session) {
+        println!("  {} {}", format_epistemic_badge(tag), note);
+    }
+
+    let mut unique_calls = BTreeSet::new();
+    for ev in &session.bundle.events {
+        if let Some(name) = ev.syscall_name() {
+            unique_calls.insert(name);
+        }
+    }
+
+    println!(
+        "\n{}",
+        paint_bold("Key Syscalls Explained", palette::EXPLAINED_VIOLET)
+    );
+    for name in unique_calls.into_iter().take(12) {
+        let info = explain_syscall(name);
+        println!(
+            "  {:<15} [{}] {}",
+            paint_bold(&info.syscall, palette::BRAND_CYAN),
+            paint(info.subsystem.label(), palette::EXPLAINED_VIOLET),
+            info.summary
+        );
+    }
+}
+
+fn print_raw_lines(bundle: &kernel_ray_core::ObservationBundle, limit: usize) {
     println!("\n{}", paint_bold("Raw Trace Lines", palette::MUTED_SLATE));
     for line in bundle.raw_lines.iter().take(limit) {
         println!(
