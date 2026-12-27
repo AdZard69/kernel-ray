@@ -35,13 +35,35 @@ interface SessionState {
   stepReplay: (delta: number) => void;
 }
 
+function initialThemeFromUrl(): ThemeId {
+  if (typeof window === 'undefined') return 'neon-cyber';
+  const param = new URLSearchParams(window.location.search).get('theme') as ThemeId | null;
+  if (param && param in THEMES) {
+    return param;
+  }
+  return 'neon-cyber';
+}
+
+function initialTabFromUrl(): ViewTab {
+  if (typeof window === 'undefined') return 'split';
+  const param = new URLSearchParams(window.location.search).get('tab') as ViewTab | null;
+  if (param && ['split', 'graph', 'timeline', 'tree'].includes(param)) {
+    return param;
+  }
+  return 'split';
+}
+
+const BOOT_THEME = initialThemeFromUrl();
+const BOOT_PALETTE = typeof document !== 'undefined' ? applyTheme(BOOT_THEME) : THEMES[BOOT_THEME];
+const BOOT_TAB = initialTabFromUrl();
+
 export const useSessionStore = create<SessionState>((set, get) => ({
   session: null,
   loading: false,
   error: null,
-  themeId: 'neon-cyber',
-  palette: THEMES['neon-cyber'],
-  activeTab: 'split',
+  themeId: BOOT_THEME,
+  palette: BOOT_PALETTE,
+  activeTab: BOOT_TAB,
   selectedEventId: null,
   selectedPid: null,
   selectedNodeId: null,
