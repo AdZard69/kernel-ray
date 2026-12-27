@@ -176,15 +176,17 @@ fn print_top_syscalls(events: &[TraceEvent]) {
             .unwrap_or(1)
             .clamp(1, 20);
         let bar = "█".repeat(bar_len);
+        let track = "░".repeat(20 - bar_len);
         let err_tag = if errs > 0 {
             paint(&format!(" ({errs} err)"), palette::ERROR_CORAL)
         } else {
             String::new()
         };
         println!(
-            "  {:<16} {} {:>5}  {}{}",
+            "  {:<16} {}{} {:>5}  {}{}",
             paint_bold(name, palette::BRAND_CYAN),
             paint(&bar, palette::OBSERVED_GREEN),
+            paint(&track, palette::MUTED_SLATE),
             count,
             paint(&format_duration_ns(dur_ns), palette::MUTED_SLATE),
             err_tag
@@ -214,7 +216,10 @@ fn print_touched_resources(events: &[TraceEvent]) {
         let color = fd_kind_color(ann.kind);
         println!(
             "  {}  {}",
-            paint(&format!("{:?}", ann.kind).to_lowercase(), color),
+            paint(
+                &format!("{:<10}", format!("{:?}", ann.kind).to_lowercase()),
+                color
+            ),
             paint(&ann.target, color)
         );
     }
