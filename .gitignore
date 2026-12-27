@@ -11,6 +11,7 @@
 *.perfetto.json
 /traces/
 /sessions/
+.kernel-ray/
 
 # Frontend & Tauri
 node_modules/
