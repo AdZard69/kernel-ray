@@ -1,0 +1,30 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Captured traces and session databases
+*.kray.db
+*.kray.db-wal
+*.kray.db-shm
+*.syscope.db
+*.perfetto.json
+/traces/
+/sessions/
+
+# Frontend & Tauri
+node_modules/
+dist/
+ui/dist/
+.vite/
+
+# Environment & editors
+.env
+.env.*
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
