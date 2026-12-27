@@ -17,4 +17,4 @@ workspace = true
 
 [dependencies]
 kernel-ray-core = { path = "../kernel-ray-core" }
-kernel-ray-strace = { path = "../kernel-ray-strace" }
+owo-colors.workspace = true

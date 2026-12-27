@@ -1,3 +1,9 @@
+use kernel_ray_cli::theme::{paint_bold, palette};
+
 fn main() {
-    println!("kernel-ray (kray) v{}", env!("CARGO_PKG_VERSION"));
+    println!(
+        "{} {}",
+        paint_bold("kernel-ray", palette::BRAND_CYAN),
+        env!("CARGO_PKG_VERSION")
+    );
 }
