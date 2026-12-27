@@ -1,17 +1,50 @@
 import { create } from 'zustand';
-import { applyTheme, THEMES, type ThemeId, type ThemePalette } from '../themes/palettes';
 import { findTheme } from '../themes/presets';
-import { applyStudioPrefs, DEFAULT_PREFS, type StudioPrefs, type StudioTheme } from '../themes/themeRegistry';
+import {
+  applyStudioPrefs,
+  DEFAULT_PREFS,
+  type StudioPrefs,
+  type StudioTheme,
+} from '../themes/themeRegistry';
 import type { UiSessionDocument } from '../types/session';
 
-export type ViewTab = 'graph' | 'sequence' | 'timeline' | 'tree' | 'raw' | 'split';
+export type ViewTab = 'graph' | 'sequence' | 'timeline' | 'tree' | 'raw';
+
+function initialPrefsFromUrl(): StudioPrefs {
+  if (typeof window === 'undefined') return DEFAULT_PREFS;
+  const params = new URLSearchParams(window.location.search);
+  const themeParam = params.get('theme') ?? params.get('studioTheme');
+  const gridParam = params.get('grid') as StudioPrefs['gridStyle'] | null;
+  return {
+    ...DEFAULT_PREFS,
+    themeId: themeParam ?? DEFAULT_PREFS.themeId,
+    gridStyle:
+      gridParam && ['dots', 'lines', 'cross', 'none'].includes(gridParam)
+        ? gridParam
+        : DEFAULT_PREFS.gridStyle,
+  };
+}
+
+function initialTabFromUrl(): ViewTab {
+  if (typeof window === 'undefined') return 'graph';
+  const param = new URLSearchParams(window.location.search).get('tab') as ViewTab | null;
+  if (param && ['graph', 'sequence', 'timeline', 'tree', 'raw'].includes(param)) {
+    return param;
+  }
+  return 'graph';
+}
+
+const BOOT_PREFS = initialPrefsFromUrl();
+const BOOT_THEME = findTheme(BOOT_PREFS.themeId);
+const BOOT_TAB = initialTabFromUrl();
+if (typeof document !== 'undefined') {
+  applyStudioPrefs(BOOT_THEME, BOOT_PREFS);
+}
 
 interface SessionState {
   session: UiSessionDocument | null;
   loading: boolean;
   error: string | null;
-  themeId: ThemeId;
-  palette: ThemePalette;
   prefs: StudioPrefs;
   studioTheme: StudioTheme;
   activeTab: ViewTab;
@@ -24,7 +57,6 @@ interface SessionState {
   isPlaying: boolean;
   replayIndex: number;
 
-  setTheme: (id: ThemeId) => void;
   updatePrefs: (patch: Partial<StudioPrefs>) => void;
   setActiveTab: (tab: ViewTab) => void;
   setSession: (doc: UiSessionDocument) => void;
@@ -40,45 +72,12 @@ interface SessionState {
   stepReplay: (delta: number) => void;
 }
 
-function initialThemeFromUrl(): ThemeId {
-  if (typeof window === 'undefined') return 'neon-cyber';
-  const param = new URLSearchParams(window.location.search).get('theme') as ThemeId | null;
-  if (param && param in THEMES) {
-    return param;
-  }
-  return 'neon-cyber';
-}
-
-function initialTabFromUrl(): ViewTab {
-  if (typeof window === 'undefined') return 'split';
-  const param = new URLSearchParams(window.location.search).get('tab') as ViewTab | null;
-  if (param && ['graph', 'sequence', 'timeline', 'tree', 'raw', 'split'].includes(param)) {
-    return param;
-  }
-  return 'graph';
-}
-
-const BOOT_THEME = initialThemeFromUrl();
-const BOOT_PALETTE = typeof document !== 'undefined' ? applyTheme(BOOT_THEME) : THEMES[BOOT_THEME];
-function initialPrefsFromUrl(): StudioPrefs {
-  if (typeof window === 'undefined') return DEFAULT_PREFS;
-  const param = new URLSearchParams(window.location.search).get('studioTheme');
-  if (param) return { ...DEFAULT_PREFS, themeId: param };
-  return DEFAULT_PREFS;
-}
-const BOOT_PREFS = initialPrefsFromUrl();
-const BOOT_STUDIO_THEME = findTheme(BOOT_PREFS.themeId);
-if (typeof document !== 'undefined') { applyStudioPrefs(BOOT_STUDIO_THEME, BOOT_PREFS); }
-const BOOT_TAB = initialTabFromUrl();
-
 export const useSessionStore = create<SessionState>((set, get) => ({
   session: null,
   loading: false,
   error: null,
-  themeId: BOOT_THEME,
-  palette: BOOT_PALETTE,
   prefs: BOOT_PREFS,
-  studioTheme: BOOT_STUDIO_THEME,
+  studioTheme: BOOT_THEME,
   activeTab: BOOT_TAB,
   selectedEventId: null,
   selectedPid: null,
@@ -88,11 +87,6 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   searchQuery: '',
   isPlaying: false,
   replayIndex: 0,
-
-  setTheme: (id) => {
-    const palette = applyTheme(id);
-    set({ themeId: id, palette });
-  },
 
   updatePrefs: (patch) => {
     const next = { ...get().prefs, ...patch };
@@ -104,12 +98,13 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   setActiveTab: (activeTab) => set({ activeTab }),
 
   setSession: (doc) => {
-    const firstCoreEvent = doc.events.find((e) => {
-      const startupPhases = doc.phases.filter((p) => p.kind === 'spawn_and_elf_loading');
-      return !startupPhases.some(
-        (p) => p.pid === e.pid && e.id >= p.start_event_id && e.id <= p.end_event_id
-      );
-    });
+    const startupPhases = doc.phases.filter((p) => p.kind === 'spawn_and_elf_loading');
+    const firstCoreEvent = doc.events.find(
+      (e) =>
+        !startupPhases.some(
+          (p) => p.pid === e.pid && e.id >= p.start_event_id && e.id <= p.end_event_id
+        )
+    );
     const firstEv = firstCoreEvent ?? doc.events[0] ?? null;
     const idx = firstEv ? doc.events.findIndex((e) => e.id === firstEv.id) : 0;
     set({
@@ -131,26 +126,22 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       get().setSession(preloaded);
       return;
     }
+
     set({ loading: true, error: null });
     try {
       const apiRes = await fetch('/api/session');
-      if (apiRes.ok) {
-        const ctype = apiRes.headers.get('content-type') ?? '';
-        if (ctype.includes('application/json')) {
-          const doc = (await apiRes.json()) as UiSessionDocument;
-          get().setSession(doc);
-          return;
-        }
+      if (apiRes.ok && (apiRes.headers.get('content-type') ?? '').includes('application/json')) {
+        const doc = (await apiRes.json()) as UiSessionDocument;
+        get().setSession(doc);
+        return;
       }
     } catch {
-      // Fall back to static demo fixture when running Vite standalone
+      // Fallback to demo fixture
     }
 
     try {
       const demoRes = await fetch('/demo-session.json');
-      if (!demoRes.ok) {
-        throw new Error(`HTTP ${demoRes.status}`);
-      }
+      if (!demoRes.ok) throw new Error(`HTTP ${demoRes.status}`);
       const doc = (await demoRes.json()) as UiSessionDocument;
       get().setSession(doc);
     } catch (err) {
