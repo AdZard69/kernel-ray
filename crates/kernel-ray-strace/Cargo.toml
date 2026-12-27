@@ -13,3 +13,6 @@ workspace = true
 
 [dependencies]
 kernel-ray-core = { path = "../kernel-ray-core" }
+
+[dev-dependencies]
+tempfile.workspace = true
