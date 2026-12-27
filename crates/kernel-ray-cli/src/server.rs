@@ -2,6 +2,7 @@ use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Component, Path, PathBuf};
+use std::sync::Arc;
 
 use kernel_ray_core::correlator::CorrelatedSession;
 use kernel_ray_core::storage::build_ui_document;
@@ -19,8 +20,8 @@ pub fn serve_session_ui(
     assets_dir: Option<&Path>,
 ) -> Result<()> {
     let doc = build_ui_document(session);
-    let session_json = serde_json::to_vec(&doc)?;
-    let dist_dir = resolve_assets_dir(assets_dir);
+    let session_json = Arc::new(serde_json::to_vec(&doc)?);
+    let dist_dir = resolve_assets_dir(assets_dir).map(Arc::new);
 
     let addr = format!("127.0.0.1:{port}");
     let listener = TcpListener::bind(&addr)?;
@@ -53,7 +54,11 @@ pub fn serve_session_ui(
     for stream in listener.incoming() {
         match stream {
             Ok(sock) => {
-                let _ = handle_connection(sock, &session_json, dist_dir.as_deref());
+                let json = Arc::clone(&session_json);
+                let dir = dist_dir.clone();
+                std::thread::spawn(move || {
+                    let _ = handle_connection(sock, &json, dir.as_deref().map(PathBuf::as_path));
+                });
             }
             Err(err) => return Err(CoreError::Io(err)),
         }
@@ -70,6 +75,14 @@ fn handle_connection(
     let mut request_line = String::new();
     if reader.read_line(&mut request_line)? == 0 {
         return Ok(());
+    }
+    let mut header_line = String::new();
+    loop {
+        header_line.clear();
+        if reader.read_line(&mut header_line)? == 0 || header_line == "\r\n" || header_line == "\n"
+        {
+            break;
+        }
     }
 
     let raw_target = request_line.split_whitespace().nth(1).unwrap_or("/");
