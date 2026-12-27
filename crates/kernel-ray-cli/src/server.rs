@@ -20,7 +20,12 @@ pub fn serve_session_ui(
     assets_dir: Option<&Path>,
 ) -> Result<()> {
     let doc = build_ui_document(session);
-    let session_json = Arc::new(serde_json::to_vec(&doc)?);
+    let raw_json_str = serde_json::to_string(&doc)?;
+    let safe_script_json = raw_json_str.replace("</", "<\\/");
+    let session_json = Arc::new(raw_json_str.into_bytes());
+    let injected_script = Arc::new(format!(
+        "<script>window.__KERNEL_RAY_SESSION__={safe_script_json};</script>"
+    ));
     let dist_dir = resolve_assets_dir(assets_dir).map(Arc::new);
 
     let addr = format!("127.0.0.1:{port}");
@@ -56,8 +61,14 @@ pub fn serve_session_ui(
             Ok(sock) => {
                 let json = Arc::clone(&session_json);
                 let dir = dist_dir.clone();
+                let script = Arc::clone(&injected_script);
                 std::thread::spawn(move || {
-                    let _ = handle_connection(sock, &json, dir.as_deref().map(PathBuf::as_path));
+                    let _ = handle_connection(
+                        sock,
+                        &json,
+                        &script,
+                        dir.as_deref().map(PathBuf::as_path),
+                    );
                 });
             }
             Err(err) => return Err(CoreError::Io(err)),
@@ -69,6 +80,7 @@ pub fn serve_session_ui(
 fn handle_connection(
     mut stream: TcpStream,
     session_json: &[u8],
+    injected_script: &str,
     dist_dir: Option<&Path>,
 ) -> std::io::Result<()> {
     let mut reader = BufReader::new(stream.try_clone()?);
@@ -98,6 +110,18 @@ fn handle_connection(
     }
 
     if let Some(dir) = dist_dir {
+        if path_only == "/" {
+            let index_path = dir.join("index.html");
+            if let Ok(html) = fs::read_to_string(&index_path) {
+                let body = inject_session_into_html(&html, injected_script);
+                return write_response(
+                    &mut stream,
+                    "200 OK",
+                    "text/html; charset=utf-8",
+                    body.as_bytes(),
+                );
+            }
+        }
         if let Some(file_path) = resolve_safe_asset(dir, path_only) {
             if let Ok(bytes) = fs::read(&file_path) {
                 let mime = mime_for_path(&file_path);
@@ -105,8 +129,14 @@ fn handle_connection(
             }
         }
         let fallback_index = dir.join("index.html");
-        if let Ok(bytes) = fs::read(&fallback_index) {
-            return write_response(&mut stream, "200 OK", "text/html; charset=utf-8", &bytes);
+        if let Ok(html) = fs::read_to_string(&fallback_index) {
+            let body = inject_session_into_html(&html, injected_script);
+            return write_response(
+                &mut stream,
+                "200 OK",
+                "text/html; charset=utf-8",
+                body.as_bytes(),
+            );
         }
     }
 
@@ -173,6 +203,18 @@ fn resolve_assets_dir(explicit: Option<&Path>) -> Option<PathBuf> {
         }
     }
     None
+}
+
+fn inject_session_into_html(html: &str, script_tag: &str) -> String {
+    if let Some(pos) = html.find("</head>") {
+        let mut out = String::with_capacity(html.len() + script_tag.len());
+        out.push_str(&html[..pos]);
+        out.push_str(script_tag);
+        out.push_str(&html[pos..]);
+        out
+    } else {
+        format!("{script_tag}{html}")
+    }
 }
 
 /// Maps static asset extensions to HTTP Content-Type values.
