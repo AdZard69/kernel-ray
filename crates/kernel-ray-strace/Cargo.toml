@@ -1,0 +1,15 @@
+[package]
+name = "kernel-ray-strace"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "strace execution backend and streaming trace parser for kernel-ray"
+
+[lints]
+workspace = true
+
+[dependencies]
+kernel-ray-core = { path = "../kernel-ray-core" }

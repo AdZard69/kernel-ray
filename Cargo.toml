@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/kernel-ray-core",
+    "crates/kernel-ray-strace",
 ]
 
 [workspace.package]
