@@ -18,4 +18,5 @@ workspace = true
 [dependencies]
 clap.workspace = true
 kernel-ray-core = { path = "../kernel-ray-core" }
+kernel-ray-strace = { path = "../kernel-ray-strace" }
 owo-colors.workspace = true
