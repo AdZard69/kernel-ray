@@ -3,6 +3,7 @@
 pub mod backend;
 pub mod error;
 pub mod model;
+pub mod storage;
 
 pub use backend::{
     CheckSeverity, ObservationBundle, ObservationRequest, PreflightCheck, PreflightReport,
