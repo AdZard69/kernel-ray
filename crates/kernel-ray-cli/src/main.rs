@@ -4,11 +4,12 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::Parser;
-use kernel_ray_cli::cli::{Cli, Command, ExportArgs, ExportFormat, InspectArgs};
+use kernel_ray_cli::cli::{Cli, Command, ExportArgs, ExportFormat, InspectArgs, UiArgs};
 use kernel_ray_cli::render::{print_correlated_summary, print_inspect_session, print_preflight};
+use kernel_ray_cli::server::serve_session_ui;
 use kernel_ray_cli::theme::{paint, paint_bold, palette};
-use kernel_ray_core::correlator::correlate_session;
-use kernel_ray_core::storage::{write_perfetto_json, SessionStore};
+use kernel_ray_core::correlator::{correlate_session, CorrelatedSession};
+use kernel_ray_core::storage::{write_perfetto_json, write_ui_json, SessionStore};
 use kernel_ray_core::{CoreError, ObservationRequest, Result, TraceBackend};
 use kernel_ray_strace::StraceBackend;
 
@@ -38,6 +39,7 @@ fn execute(cli: &Cli) -> Result<ExitCode> {
         }
         Command::Inspect(args) => handle_inspect(args),
         Command::Export(args) => handle_export(args),
+        Command::Ui(args) => handle_ui(args),
         Command::Run { argv } | Command::External(argv) => handle_observe(cli, backend, argv),
     }
 }
@@ -86,34 +88,13 @@ fn handle_observe(cli: &Cli, backend: StraceBackend, cmdline: &[String]) -> Resu
 }
 
 fn handle_inspect(args: &InspectArgs) -> Result<ExitCode> {
-    let store = SessionStore::open(&args.session_db)?;
-    let session_id = match &args.session_id {
-        Some(id) => id.clone(),
-        None => store.latest_session_id()?.ok_or_else(|| {
-            CoreError::Storage("session database contains no sessions".to_string())
-        })?,
-    };
-
-    let session = store
-        .load_correlated(&session_id)?
-        .ok_or_else(|| CoreError::Storage(format!("session `{session_id}` not found")))?;
-
+    let (_, session) = load_session(&args.session_db, args.session_id.as_deref())?;
     print_inspect_session(&session, &args.session_db, args);
     Ok(ExitCode::SUCCESS)
 }
 
 fn handle_export(args: &ExportArgs) -> Result<ExitCode> {
-    let store = SessionStore::open(&args.session_db)?;
-    let session_id = match &args.session_id {
-        Some(id) => id.clone(),
-        None => store.latest_session_id()?.ok_or_else(|| {
-            CoreError::Storage("session database contains no sessions".to_string())
-        })?,
-    };
-
-    let session = store
-        .load_correlated(&session_id)?
-        .ok_or_else(|| CoreError::Storage(format!("session `{session_id}` not found")))?;
+    let (session_id, session) = load_session(&args.session_db, args.session_id.as_deref())?;
 
     if let Some(parent) = args.output.parent() {
         if !parent.as_os_str().is_empty() {
@@ -125,6 +106,7 @@ fn handle_export(args: &ExportArgs) -> Result<ExitCode> {
 
     match args.format {
         ExportFormat::Perfetto => write_perfetto_json(&session, writer)?,
+        ExportFormat::Json => write_ui_json(&session, writer)?,
     }
 
     println!(
@@ -135,4 +117,28 @@ fn handle_export(args: &ExportArgs) -> Result<ExitCode> {
         paint(&args.output.display().to_string(), palette::FILE_TEAL),
     );
     Ok(ExitCode::SUCCESS)
+}
+
+fn handle_ui(args: &UiArgs) -> Result<ExitCode> {
+    let (_, session) = load_session(&args.session_db, args.session_id.as_deref())?;
+    serve_session_ui(&session, args.port, args.assets_dir.as_deref())?;
+    Ok(ExitCode::SUCCESS)
+}
+
+fn load_session(
+    db_path: &std::path::Path,
+    explicit_id: Option<&str>,
+) -> Result<(String, CorrelatedSession)> {
+    let store = SessionStore::open(db_path)?;
+    let session_id = match explicit_id {
+        Some(id) => id.to_string(),
+        None => store.latest_session_id()?.ok_or_else(|| {
+            CoreError::Storage("session database contains no sessions".to_string())
+        })?,
+    };
+
+    let session = store
+        .load_correlated(&session_id)?
+        .ok_or_else(|| CoreError::Storage(format!("session `{session_id}` not found")))?;
+    Ok((session_id, session))
 }

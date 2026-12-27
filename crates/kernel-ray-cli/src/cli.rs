@@ -8,7 +8,7 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
     name = "kray",
     version,
     about = "Universal Linux command execution observer and visualizer",
-    long_about = "Observe arbitrary Linux executables, inspect syscalls, process trees, and file descriptors.\n\nExamples:\n  kray ls -la /tmp\n  kray --explain grep -rn \"TODO\" src/\n  kray --out trace.kray.db python3 script.py\n  kray inspect trace.kray.db --explain\n  kray export trace.kray.db -o trace.perfetto.json",
+    long_about = "Observe arbitrary Linux executables, inspect syscalls, process trees, and file descriptors.\n\nExamples:\n  kray ls -la /tmp\n  kray --explain grep -rn \"TODO\" src/\n  kray --out trace.kray.db python3 script.py\n  kray inspect trace.kray.db --explain\n  kray export trace.kray.db --format perfetto -o trace.perfetto.json\n  kray ui trace.kray.db",
     subcommand_precedence_over_arg = true
 )]
 pub struct Cli {
@@ -59,8 +59,11 @@ pub enum Command {
     /// Inspect a previously saved `.kray.db` execution session.
     Inspect(InspectArgs),
 
-    /// Export a saved `.kray.db` session for external timeline tools (e.g., Perfetto).
+    /// Export a saved `.kray.db` session for Perfetto or UI JSON consumption.
     Export(ExportArgs),
+
+    /// Launch the interactive local web visualizer for a saved `.kray.db` session.
+    Ui(UiArgs),
 
     /// Explicitly run and observe a command (useful when the command name matches a subcommand).
     Run {
@@ -108,6 +111,7 @@ pub struct InspectArgs {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum ExportFormat {
     Perfetto,
+    Json,
 }
 
 /// Options for `kray export`.
@@ -127,6 +131,25 @@ pub struct ExportArgs {
     /// Output file path.
     #[arg(short, long, value_name = "PATH")]
     pub output: PathBuf,
+}
+
+/// Options for `kray ui`.
+#[derive(Debug, Args)]
+pub struct UiArgs {
+    /// Path to the `.kray.db` SQLite file.
+    pub session_db: PathBuf,
+
+    /// Optional session ID if the database holds multiple captures.
+    #[arg(long)]
+    pub session_id: Option<String>,
+
+    /// Localhost TCP port to serve the visualizer on.
+    #[arg(long, default_value_t = 7420)]
+    pub port: u16,
+
+    /// Optional directory containing built frontend `dist` assets.
+    #[arg(long, value_name = "DIR")]
+    pub assets_dir: Option<PathBuf>,
 }
 
 #[cfg(test)]
@@ -178,11 +201,21 @@ mod tests {
             Command::Inspect(ref a) if a.errors_only && a.view.explain
         ));
 
-        let exp = Cli::try_parse_from(["kray", "export", "s.kray.db", "-o", "trace.json"])
-            .expect("parse export");
-        assert!(
-            matches!(exp.command, Command::Export(ref e) if e.format == ExportFormat::Perfetto)
-        );
+        let exp = Cli::try_parse_from([
+            "kray",
+            "export",
+            "s.kray.db",
+            "--format",
+            "json",
+            "-o",
+            "trace.json",
+        ])
+        .expect("parse export");
+        assert!(matches!(exp.command, Command::Export(ref e) if e.format == ExportFormat::Json));
+
+        let ui =
+            Cli::try_parse_from(["kray", "ui", "s.kray.db", "--port", "8080"]).expect("parse ui");
+        assert!(matches!(ui.command, Command::Ui(ref u) if u.port == 8080));
     }
 
     #[test]

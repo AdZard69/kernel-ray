@@ -262,7 +262,10 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "kernel-ray-core",
+ "kernel-ray-strace",
  "owo-colors",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
