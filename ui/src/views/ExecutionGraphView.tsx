@@ -30,7 +30,7 @@ import { LegendOverlay } from '../components/LegendOverlay';
 import { useSessionStore } from '../store/useSessionStore';
 import { isLightTheme } from '../themes/themeRegistry';
 import type { EntityKind, GraphEdge } from '../types/session';
-import { runElkLayout } from '../utils/elkLayout';
+import { computeLayeredPositions } from '../utils/elkLayout';
 import { buildClusteredGraph, type ClusteredGraphNode } from '../utils/graphCluster';
 
 interface EntityNodeData extends Record<string, unknown> {
@@ -182,98 +182,82 @@ export function ExecutionGraphView() {
       return;
     }
 
-    let cancelled = false;
     const q = focusQuery.trim().toLowerCase();
+    const positions = computeLayeredPositions(clustered.nodes, visibleEdges);
 
-    runElkLayout(
-      clustered.nodes.map((n) => ({ id: n.id, width: 226, height: 86 })),
-      visibleEdges.map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
-      'RIGHT'
-    )
-      .then((positions) => {
-        if (cancelled) return;
+    const matchedIds = new Set(
+      q
+        ? clustered.nodes
+            .filter((n) => `${n.label} ${n.subtitle}`.toLowerCase().includes(q))
+            .map((n) => n.id)
+        : []
+    );
 
-        const matchedIds = new Set(
-          q
-            ? clustered.nodes
-                .filter((n) => `${n.label} ${n.subtitle}`.toLowerCase().includes(q))
-                .map((n) => n.id)
-            : []
-        );
+    const nextNodes: Node<EntityNodeData>[] = clustered.nodes.map((n, idx) => {
+      const pos = positions.get(n.id) ?? {
+        x: (idx % 3) * 280,
+        y: Math.floor(idx / 3) * 120,
+      };
+      return {
+        id: n.id,
+        type: 'entityCard',
+        position: pos,
+        initialWidth: 226,
+        initialHeight: 86,
+        data: {
+          entity: { ...n, label: compactLabel(n.label) },
+          accent: entityAccent(n.kind, n.clusteredCount),
+          selected: selectedNodeId === n.id,
+          dimmed: q.length > 0 && !matchedIds.has(n.id),
+        },
+      };
+    });
 
-        const nextNodes: Node<EntityNodeData>[] = clustered.nodes.map((n, idx) => {
-          const pos = positions.get(n.id) ?? {
-            x: (idx % 3) * 280,
-            y: Math.floor(idx / 3) * 120,
-          };
-          return {
-            id: n.id,
-            type: 'entityCard',
-            position: pos,
-            initialWidth: 226,
-            initialHeight: 86,
-            data: {
-              entity: { ...n, label: compactLabel(n.label) },
-              accent: entityAccent(n.kind, n.clusteredCount),
-              selected: selectedNodeId === n.id,
-              dimmed: q.length > 0 && !matchedIds.has(n.id),
-            },
-          };
-        });
+    const nextEdges: Edge[] = visibleEdges.map((e) => {
+      const hasErr = e.error_count > 0;
+      const active = selectedNodeId === e.source || selectedNodeId === e.target;
+      const stroke = hasErr
+        ? studioTheme.tokens.red
+        : active
+          ? studioTheme.tokens.accent
+          : studioTheme.tokens.muted;
+      const dimmed = q.length > 0 && !matchedIds.has(e.source) && !matchedIds.has(e.target);
 
-        const nextEdges: Edge[] = visibleEdges.map((e) => {
-          const hasErr = e.error_count > 0;
-          const active = selectedNodeId === e.source || selectedNodeId === e.target;
-          const stroke = hasErr
-            ? studioTheme.tokens.red
-            : active
-              ? studioTheme.tokens.accent
-              : studioTheme.tokens.muted;
-          const dimmed = q.length > 0 && !matchedIds.has(e.source) && !matchedIds.has(e.target);
+      return {
+        id: e.id,
+        source: e.source,
+        target: e.target,
+        label: `${e.relation} ×${e.syscall_count}${hasErr ? ` (${e.error_count} err)` : ''}`,
+        animated: prefs.animateEdges && (active || e.relation === 'creates' || e.relation === 'communicates_with'),
+        style: {
+          stroke,
+          strokeWidth: active ? 2.4 : 1.5,
+          opacity: dimmed ? 0.16 : 0.88,
+          strokeDasharray: e.relation === 'opens' || e.relation === 'closes' ? '5 4' : undefined,
+        },
+        labelStyle: {
+          fill: studioTheme.tokens.text,
+          fontSize: 10,
+          fontWeight: 600,
+          opacity: dimmed ? 0.2 : 1,
+        },
+        labelBgStyle: {
+          fill: studioTheme.tokens.panel,
+          fillOpacity: 0.9,
+        },
+        markerEnd: {
+          type: MarkerType.ArrowClosed,
+          color: stroke,
+        },
+        data: e as unknown as Record<string, unknown>,
+      };
+    });
 
-          return {
-            id: e.id,
-            source: e.source,
-            target: e.target,
-            label: `${e.relation} ×${e.syscall_count}${hasErr ? ` (${e.error_count} err)` : ''}`,
-            animated: prefs.animateEdges && (active || e.relation === 'creates' || e.relation === 'communicates_with'),
-            style: {
-              stroke,
-              strokeWidth: active ? 2.4 : 1.5,
-              opacity: dimmed ? 0.16 : 0.88,
-              strokeDasharray: e.relation === 'opens' || e.relation === 'closes' ? '5 4' : undefined,
-            },
-            labelStyle: {
-              fill: studioTheme.tokens.text,
-              fontSize: 10,
-              fontWeight: 600,
-              opacity: dimmed ? 0.2 : 1,
-            },
-            labelBgStyle: {
-              fill: studioTheme.tokens.panel,
-              fillOpacity: 0.9,
-            },
-            markerEnd: {
-              type: MarkerType.ArrowClosed,
-              color: stroke,
-            },
-            data: e as unknown as Record<string, unknown>,
-          };
-        });
-
-        setNodes(nextNodes);
-        setEdges(nextEdges);
-        window.requestAnimationFrame(() => {
-          rfRef.current?.fitView({ padding: 0.14, duration: 180 });
-        });
-      })
-      .catch(() => {
-        // Ignore transient ELK layout cancellation
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    setNodes(nextNodes);
+    setEdges(nextEdges);
+    window.requestAnimationFrame(() => {
+      rfRef.current?.fitView({ padding: 0.12, duration: 150 });
+    });
   }, [session, clustered.nodes, visibleEdges, focusQuery, selectedNodeId, prefs.animateEdges, studioTheme, setNodes, setEdges]);
 
   if (!session) return null;
