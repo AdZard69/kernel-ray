@@ -1,6 +1,7 @@
 //! Core event model, execution correlator, explanation layer, and storage for `kernel-ray`.
 
 pub mod backend;
+pub mod correlator;
 pub mod error;
 pub mod model;
 pub mod storage;
