@@ -1,12 +1,14 @@
+use std::fs::File;
+use std::io::BufWriter;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::Parser;
-use kernel_ray_cli::cli::{Cli, Command, InspectArgs};
+use kernel_ray_cli::cli::{Cli, Command, ExportArgs, ExportFormat, InspectArgs};
 use kernel_ray_cli::render::{print_correlated_summary, print_inspect_session, print_preflight};
-use kernel_ray_cli::theme::{paint_bold, palette};
+use kernel_ray_cli::theme::{paint, paint_bold, palette};
 use kernel_ray_core::correlator::correlate_session;
-use kernel_ray_core::storage::SessionStore;
+use kernel_ray_core::storage::{write_perfetto_json, SessionStore};
 use kernel_ray_core::{CoreError, ObservationRequest, Result, TraceBackend};
 use kernel_ray_strace::StraceBackend;
 
@@ -35,6 +37,7 @@ fn execute(cli: &Cli) -> Result<ExitCode> {
             }
         }
         Command::Inspect(args) => handle_inspect(args),
+        Command::Export(args) => handle_export(args),
         Command::Run { argv } | Command::External(argv) => handle_observe(cli, backend, argv),
     }
 }
@@ -96,5 +99,40 @@ fn handle_inspect(args: &InspectArgs) -> Result<ExitCode> {
         .ok_or_else(|| CoreError::Storage(format!("session `{session_id}` not found")))?;
 
     print_inspect_session(&session, &args.session_db, args);
+    Ok(ExitCode::SUCCESS)
+}
+
+fn handle_export(args: &ExportArgs) -> Result<ExitCode> {
+    let store = SessionStore::open(&args.session_db)?;
+    let session_id = match &args.session_id {
+        Some(id) => id.clone(),
+        None => store.latest_session_id()?.ok_or_else(|| {
+            CoreError::Storage("session database contains no sessions".to_string())
+        })?,
+    };
+
+    let session = store
+        .load_correlated(&session_id)?
+        .ok_or_else(|| CoreError::Storage(format!("session `{session_id}` not found")))?;
+
+    if let Some(parent) = args.output.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    let file = File::create(&args.output)?;
+    let writer = BufWriter::new(file);
+
+    match args.format {
+        ExportFormat::Perfetto => write_perfetto_json(&session, writer)?,
+    }
+
+    println!(
+        "{} exported {} events for session {} to {}",
+        paint_bold("ok:", palette::OBSERVED_GREEN),
+        session.bundle.events.len(),
+        paint(&session_id, palette::BRAND_CYAN),
+        paint(&args.output.display().to_string(), palette::FILE_TEAL),
+    );
     Ok(ExitCode::SUCCESS)
 }
