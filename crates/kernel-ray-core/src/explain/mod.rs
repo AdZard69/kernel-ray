@@ -327,6 +327,67 @@ const SYSCALL_KB: &[Entry] = &[
         summary: "Registers a restartable sequence area for lock-free per-CPU optimizations.",
         man_page: "rseq.2",
     },
+    Entry {
+        name: "close_range",
+        subsystem: KernelSubsystem::VfsAndFilesystem,
+        summary: "Closes a range of open file descriptors in one syscall (commonly before execve).",
+        man_page: "close_range.2",
+    },
+    Entry {
+        name: "lseek",
+        subsystem: KernelSubsystem::VfsAndFilesystem,
+        summary: "Repositions the read/write file offset of an open file descriptor.",
+        man_page: "lseek.2",
+    },
+    Entry {
+        name: "epoll_create1",
+        subsystem: KernelSubsystem::EventLoopAndTime,
+        summary: "Creates an epoll I/O event notification instance and returns its FD.",
+        man_page: "epoll_create.2",
+    },
+    Entry {
+        name: "prlimit64",
+        subsystem: KernelSubsystem::ProcessAndScheduler,
+        summary: "Queries or updates process resource limits (stack size, open files, memory).",
+        man_page: "prlimit.2",
+    },
+    Entry {
+        name: "set_robust_list",
+        subsystem: KernelSubsystem::ProcessAndScheduler,
+        summary: "Registers a robust futex list so the kernel can clean up locks on thread crash.",
+        man_page: "set_robust_list.2",
+    },
+    Entry {
+        name: "getuid",
+        subsystem: KernelSubsystem::SystemAndSecurity,
+        summary: "Returns the real user ID (UID) of the calling process.",
+        man_page: "getuid.2",
+    },
+    Entry {
+        name: "geteuid",
+        subsystem: KernelSubsystem::SystemAndSecurity,
+        summary: "Returns the effective user ID (EUID) used for permission checks.",
+        man_page: "geteuid.2",
+    },
+    Entry {
+        name: "uname",
+        subsystem: KernelSubsystem::SystemAndSecurity,
+        summary: "Retrieves kernel version, architecture, and host operating system metadata.",
+        man_page: "uname.2",
+    },
+    Entry {
+        name: "statfs",
+        subsystem: KernelSubsystem::VfsAndFilesystem,
+        summary:
+            "Queries mounted filesystem statistics (block size, free blocks, filesystem type).",
+        man_page: "statfs.2",
+    },
+    Entry {
+        name: "clock_gettime",
+        subsystem: KernelSubsystem::EventLoopAndTime,
+        summary: "Reads high-resolution wall-clock or monotonic time from the kernel.",
+        man_page: "clock_gettime.2",
+    },
 ];
 
 /// Looks up educational explanation metadata for a Linux system call name.
