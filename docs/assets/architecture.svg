@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440">
+  <defs>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="440" rx="16" fill="#070b14"/>
+  <rect x="1.5" y="1.5" width="1157" height="437" rx="15" fill="none" stroke="#26334d" stroke-width="2"/>
+
+  <text x="36" y="42" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f1f5f9">
+    Observe First · Interpret Second · Visualize Third
+  </text>
+  <text x="36" y="66" font-family="ui-monospace, monospace" font-size="13" fill="#94a3b8">
+    Every datum preserves its epistemic tag so raw kernel events never blend silently with heuristics or tutorials.
+  </text>
+
+  <!-- Stage 1: Capture -->
+  <g transform="translate(36, 98)">
+    <rect width="235" height="190" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+    <rect x="14" y="14" width="94" height="22" rx="6" fill="#34d39922" stroke="#34d399"/>
+    <text x="61" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#34d399">OBSERVED</text>
+    <text x="14" y="62" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">1. Trace Capture</text>
+    <text x="14" y="88" font-family="ui-monospace, monospace" font-size="12" fill="#38bdf8">kernel-ray-strace</text>
+    <text x="14" y="114" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• strace -ff -ttt -T -yy</text>
+    <text x="14" y="136" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Isolated stdout &amp; stderr</text>
+    <text x="14" y="158" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• SUID &amp; Yama preflight</text>
+    <text x="14" y="178" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Streaming winnow parser</text>
+  </g>
+
+  <line x1="271" y1="193" x2="313" y2="193" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+
+  <!-- Stage 2: Correlate -->
+  <g transform="translate(321, 98)">
+    <rect width="250" height="190" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="14" y="14" width="94" height="22" rx="6" fill="#fbbf2422" stroke="#fbbf24"/>
+    <text x="61" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbbf24">INFERRED</text>
+    <text x="14" y="62" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">2. State Correlator</text>
+    <text x="14" y="88" font-family="ui-monospace, monospace" font-size="12" fill="#fbbf24">kernel-ray-core</text>
+    <text x="14" y="114" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• TGID/TID tree (clone3/vfork)</text>
+    <text x="14" y="136" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• FD lifecycle + O_CLOEXEC</text>
+    <text x="14" y="158" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• ld.so startup phase folding</text>
+    <text x="14" y="178" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Aggregated entity edges</text>
+  </g>
+
+  <line x1="571" y1="193" x2="613" y2="193" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 3: Persist & Explain -->
+  <g transform="translate(621, 98)">
+    <rect width="235" height="190" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="14" y="14" width="104" height="22" rx="6" fill="#a78bfa22" stroke="#a78bfa"/>
+    <text x="66" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#a78bfa">EXPLAINED</text>
+    <text x="14" y="62" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">3. Store &amp; Explain</text>
+    <text x="14" y="88" font-family="ui-monospace, monospace" font-size="12" fill="#a78bfa">SQLite + Knowledge Base</text>
+    <text x="14" y="114" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• WAL .kray.db replay store</text>
+    <text x="14" y="136" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Perfetto trace JSON export</text>
+    <text x="14" y="158" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Kernel subsystem mapping</text>
+    <text x="14" y="178" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Linux man7 references</text>
+  </g>
+
+  <line x1="856" y1="193" x2="898" y2="193" stroke="#c084fc" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+
+  <!-- Stage 4: Visualize -->
+  <g transform="translate(906, 98)">
+    <rect width="218" height="190" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="14" y="14" width="114" height="22" rx="6" fill="#38bdf822" stroke="#38bdf8"/>
+    <text x="71" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#38bdf8">INTERACTIVE</text>
+    <text x="14" y="62" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">4. Multi-View UI</text>
+    <text x="14" y="88" font-family="ui-monospace, monospace" font-size="12" fill="#f472b6">kray CLI + React UI</text>
+    <text x="14" y="114" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• React Flow Entity Graph</text>
+    <text x="14" y="136" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• 60fps Canvas Timeline</text>
+    <text x="14" y="158" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• Process Tree &amp; FD Table</text>
+    <text x="14" y="178" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#cbd5e1">• 4 Color Themes + Replay</text>
+  </g>
+
+  <!-- Bottom workflow strip -->
+  <g transform="translate(36, 322)">
+    <rect width="1088" height="84" rx="10" fill="#0f172a" stroke="#26334d"/>
+    <text x="20" y="32" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#34d399">$ kray --explain python3 app.py</text>
+    <text x="360" y="32" font-family="ui-monospace, monospace" font-size="14" fill="#94a3b8">→</text>
+    <text x="392" y="32" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#fbbf24">kray inspect session.kray.db</text>
+    <text x="705" y="32" font-family="ui-monospace, monospace" font-size="14" fill="#94a3b8">→</text>
+    <text x="735" y="32" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#c084fc">kray ui session.kray.db</text>
+    <text x="20" y="62" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#94a3b8">
+      Zero per-command hardcoding · Works across ls, grep, git, curl, python3, gcc, docker CLI, and multi-process trees.
+    </text>
+  </g>
+</svg>
