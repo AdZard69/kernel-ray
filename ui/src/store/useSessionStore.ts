@@ -80,6 +80,12 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   },
 
   loadFromEndpointOrDemo: async () => {
+    const preloaded = (window as unknown as { __KERNEL_RAY_SESSION__?: UiSessionDocument })
+      .__KERNEL_RAY_SESSION__;
+    if (preloaded) {
+      get().setSession(preloaded);
+      return;
+    }
     set({ loading: true, error: null });
     try {
       const apiRes = await fetch('/api/session');

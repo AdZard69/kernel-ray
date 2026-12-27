@@ -41,9 +41,19 @@ export function App() {
   const setReplayIndex = useSessionStore((s) => s.setReplayIndex);
 
   useEffect(() => {
-    setTheme('neon-cyber');
+    const params = new URLSearchParams(window.location.search);
+    const reqTheme = params.get('theme') as ThemeId | null;
+    if (reqTheme && reqTheme in THEMES) {
+      setTheme(reqTheme);
+    } else {
+      setTheme('neon-cyber');
+    }
+    const reqTab = params.get('tab') as ViewTab | null;
+    if (reqTab && ['split', 'graph', 'timeline', 'tree'].includes(reqTab)) {
+      setActiveTab(reqTab);
+    }
     void loadFromEndpointOrDemo();
-  }, [setTheme, loadFromEndpointOrDemo]);
+  }, [setTheme, setActiveTab, loadFromEndpointOrDemo]);
 
   useEffect(() => {
     if (!isPlaying) return;
