@@ -56,7 +56,9 @@ impl FromStr for EpistemicTag {
             "observed" => Ok(Self::Observed),
             "inferred" => Ok(Self::Inferred),
             "explained" => Ok(Self::Explained),
-            other => Err(CoreError::Storage(format!("unknown epistemic tag: {other}"))),
+            other => Err(CoreError::Storage(format!(
+                "unknown epistemic tag: {other}"
+            ))),
         }
     }
 }

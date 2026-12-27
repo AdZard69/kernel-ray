@@ -98,7 +98,7 @@ pub struct SessionMetadata {
 
 #[cfg(test)]
 mod tests {
-    use super::{ExecutionPhaseKind, SessionMetadata, CommandSummary};
+    use super::{CommandSummary, ExecutionPhaseKind, SessionMetadata};
 
     #[test]
     fn phase_labels_and_session_roundtrip() {
