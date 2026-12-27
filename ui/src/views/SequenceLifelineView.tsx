@@ -138,8 +138,8 @@ export function SequenceLifelineView() {
 
   if (!session) return null;
 
-  const colWidth = 175;
-  const startX = 95;
+  const colWidth = 152;
+  const startX = 80;
   const colX = (colId: string) => {
     const idx = COLUMNS.findIndex((c) => c.id === colId);
     return startX + Math.max(0, idx) * colWidth;
@@ -223,9 +223,9 @@ export function SequenceLifelineView() {
                     strokeWidth={1.5}
                   />
                   <rect
-                    x={cx - 72}
+                    x={cx - 66}
                     y={8}
-                    width={144}
+                    width={132}
                     height={46}
                     rx={8}
                     fill="var(--panel-2)"
