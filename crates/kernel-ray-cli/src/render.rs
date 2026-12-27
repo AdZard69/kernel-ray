@@ -139,7 +139,7 @@ pub fn print_inspect_bundle(bundle: &ObservationBundle, path: &Path, args: &Insp
         args.errors_only,
         args.syscall.as_deref(),
         args.limit,
-        false,
+        args.view.show_output,
         args.raw,
     );
 }

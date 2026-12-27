@@ -65,7 +65,7 @@ fn handle_observe(cli: &Cli, backend: StraceBackend, cmdline: &[String]) -> Resu
         false,
         None,
         cli.limit,
-        cli.show_output,
+        cli.view.show_output,
         false,
     );
 

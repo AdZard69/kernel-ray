@@ -8,7 +8,7 @@ use clap::{Args, Parser, Subcommand};
     name = "kray",
     version,
     about = "Universal Linux command execution observer and visualizer",
-    long_about = "Observe arbitrary Linux executables, inspect syscalls, process trees, and file descriptors.\n\nExamples:\n  kray ls -la /tmp\n  kray grep -rn \"TODO\" src/\n  kray --out trace.kray.db python3 script.py\n  kray inspect trace.kray.db",
+    long_about = "Observe arbitrary Linux executables, inspect syscalls, process trees, and file descriptors.\n\nExamples:\n  kray ls -la /tmp\n  kray --explain grep -rn \"TODO\" src/\n  kray --out trace.kray.db python3 script.py\n  kray inspect trace.kray.db --explain",
     subcommand_precedence_over_arg = true
 )]
 pub struct Cli {
@@ -20,16 +20,31 @@ pub struct Cli {
     #[arg(long, default_value_t = 128, value_name = "BYTES")]
     pub string_limit: usize,
 
-    /// Maximum events printed in the terminal summary.
+    /// Maximum timeline events printed in the terminal summary.
     #[arg(long, default_value_t = 30, value_name = "N")]
     pub limit: usize,
+
+    #[command(flatten)]
+    pub view: ViewFlags,
+
+    #[command(subcommand)]
+    pub command: Command,
+}
+
+/// Shared display flags across `kray <cmd>` and `kray inspect`.
+#[derive(Debug, Args, Clone, Copy, Default)]
+pub struct ViewFlags {
+    /// Expand dynamic linker (`ld.so`) startup syscalls instead of folding them.
+    #[arg(long)]
+    pub show_startup: bool,
+
+    /// Print educational explanations and kernel subsystem context for observed syscalls.
+    #[arg(long)]
+    pub explain: bool,
 
     /// Print full command stdout/stderr captured during observation.
     #[arg(long)]
     pub show_output: bool,
-
-    #[command(subcommand)]
-    pub command: Command,
 }
 
 #[derive(Debug, Subcommand)]
@@ -81,6 +96,9 @@ pub struct InspectArgs {
     /// Also print raw unparsed `strace` lines.
     #[arg(long)]
     pub raw: bool,
+
+    #[command(flatten)]
+    pub view: ViewFlags,
 }
 
 #[cfg(test)]
@@ -91,8 +109,10 @@ mod tests {
 
     #[test]
     fn parses_direct_external_command_with_flags() {
-        let parsed = Cli::try_parse_from(["kray", "ls", "-la", "/tmp"]).expect("parse kray ls");
+        let parsed =
+            Cli::try_parse_from(["kray", "--explain", "ls", "-la", "/tmp"]).expect("parse kray ls");
         assert!(parsed.out.is_none());
+        assert!(parsed.view.explain);
         assert_eq!(
             match parsed.command {
                 Command::External(argv) => argv,
@@ -122,9 +142,13 @@ mod tests {
             } if t == "sudo"
         ));
 
-        let ins = Cli::try_parse_from(["kray", "inspect", "s.kray.db", "--errors-only"])
-            .expect("parse inspect");
-        assert!(matches!(ins.command, Command::Inspect(ref a) if a.errors_only));
+        let ins =
+            Cli::try_parse_from(["kray", "inspect", "s.kray.db", "--errors-only", "--explain"])
+                .expect("parse inspect");
+        assert!(matches!(
+            ins.command,
+            Command::Inspect(ref a) if a.errors_only && a.view.explain
+        ));
     }
 
     #[test]
