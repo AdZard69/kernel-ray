@@ -241,10 +241,13 @@ export function ExecutionGraphView() {
           fontWeight: 600,
           opacity: dimmed ? 0.2 : 1,
         },
+        labelShowBg: true,
         labelBgStyle: {
-          fill: studioTheme.tokens.panel,
-          fillOpacity: 0.9,
+          fill: studioTheme.tokens.bg,
+          fillOpacity: 0.92,
         },
+        labelBgPadding: [4, 2] as [number, number],
+        labelBgBorderRadius: 4,
         markerEnd: {
           type: MarkerType.ArrowClosed,
           color: stroke,
@@ -256,7 +259,7 @@ export function ExecutionGraphView() {
     setNodes(nextNodes);
     setEdges(nextEdges);
     window.requestAnimationFrame(() => {
-      rfRef.current?.fitView({ padding: 0.12, duration: 150 });
+      rfRef.current?.fitView({ padding: 0.16, duration: 150 });
     });
   }, [session, clustered.nodes, visibleEdges, focusQuery, selectedNodeId, prefs.animateEdges, studioTheme, setNodes, setEdges]);
 
@@ -336,6 +339,7 @@ export function ExecutionGraphView() {
           }}
           nodeTypes={nodeTypes}
           fitView
+          fitViewOptions={{ padding: 0.16 }}
           minZoom={0.2}
           maxZoom={2.2}
           onNodeClick={(_, node) => {
@@ -366,6 +370,7 @@ export function ExecutionGraphView() {
             <MiniMap
               pannable
               zoomable
+              style={{ width: 148, height: 96 }}
               maskColor={isLightTheme(studioTheme) ? 'rgba(241, 245, 249, 0.7)' : 'rgba(6, 9, 14, 0.72)'}
               nodeColor={(node) => {
                 const d = node.data as EntityNodeData | undefined;

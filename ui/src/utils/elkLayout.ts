@@ -43,8 +43,8 @@ export function computeLayeredPositions(
   tier0.forEach((n, idx) => rowIndex.set(n.id, idx));
 
   const sortedTiers = Array.from(columns.keys()).sort((a, b) => a - b);
-  const colXGap = 300;
-  const rowYGap = 112;
+  const colXGap = 350;
+  const rowYGap = 116;
 
   for (const tier of sortedTiers) {
     const group = columns.get(tier) ?? [];
@@ -61,12 +61,12 @@ export function computeLayeredPositions(
     const splitCol = tier === 3 && group.length > 7;
     const rowsPerSubCol = splitCol ? Math.ceil(group.length / 2) : group.length;
     const totalHeight = rowsPerSubCol * rowYGap;
-    const startY = Math.max(24, (540 - totalHeight) / 2);
+    const startY = Math.max(24, (560 - totalHeight) / 2);
 
     group.forEach((node, idx) => {
       const subCol = splitCol ? Math.floor(idx / rowsPerSubCol) : 0;
       const subRow = splitCol ? idx % rowsPerSubCol : idx;
-      const x = 32 + tier * colXGap + subCol * 265;
+      const x = 32 + tier * colXGap + subCol * 285;
       const y = startY + subRow * rowYGap;
       positions.set(node.id, { x, y });
       rowIndex.set(node.id, subRow);
