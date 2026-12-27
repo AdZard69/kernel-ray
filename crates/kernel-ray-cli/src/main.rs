@@ -129,7 +129,7 @@ fn load_session(
     db_path: &std::path::Path,
     explicit_id: Option<&str>,
 ) -> Result<(String, CorrelatedSession)> {
-    let store = SessionStore::open(db_path)?;
+    let store = SessionStore::open_existing(db_path)?;
     let session_id = match explicit_id {
         Some(id) => id.to_string(),
         None => store.latest_session_id()?.ok_or_else(|| {

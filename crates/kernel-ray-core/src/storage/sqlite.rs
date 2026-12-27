@@ -34,6 +34,22 @@ impl SessionStore {
         Ok(Self { conn })
     }
 
+    /// Opens an existing `SQLite` session database without creating a new empty file.
+    ///
+    /// # Errors
+    /// Returns [`CoreError::Storage`] if the file does not exist or cannot be opened.
+    pub fn open_existing(path: impl AsRef<Path>) -> Result<Self> {
+        let path_ref = path.as_ref();
+        if !path_ref.is_file() {
+            return Err(CoreError::Storage(format!(
+                "session database not found: {} (record one first with `kray --out {} <cmd>`)",
+                path_ref.display(),
+                path_ref.display()
+            )));
+        }
+        Self::open(path_ref)
+    }
+
     /// Opens an in-memory `SQLite` session store, useful for tests and ephemeral runs.
     ///
     /// # Errors
@@ -860,5 +876,17 @@ mod tests {
             .expect("load correlated")
             .expect("session exists");
         assert_eq!(loaded, correlated);
+    }
+
+    #[test]
+    fn open_existing_rejects_missing_file_without_creating_it() {
+        let missing = std::env::temp_dir().join("kray_missing_session_check_9999.kray.db");
+        let _ = std::fs::remove_file(&missing);
+        let err = match SessionStore::open_existing(&missing) {
+            Ok(_) => panic!("expected error for missing file"),
+            Err(err) => err,
+        };
+        assert!(err.to_string().contains("session database not found"));
+        assert!(!missing.exists());
     }
 }
