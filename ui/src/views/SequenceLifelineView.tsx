@@ -62,7 +62,7 @@ function summarizeCall(ev: TraceEvent): { label: string; retLabel: string; targe
     name === 'openat' || name === 'newfstatat'
       ? secondArg || firstArg
       : firstArg;
-  const compactArg = argPreview.length > 36 ? `${argPreview.slice(0, 34)}…` : argPreview;
+  const compactArg = argPreview.length > 26 ? `${argPreview.slice(0, 24)}…` : argPreview;
 
   let retLabel = '';
   let isError = false;
